@@ -2,10 +2,13 @@ const app = getApp();
 const account = require('../../utils/account.js');
 const { GAMES, getAvatarById } = require('../../utils/catalog.js');
 
-function greetingForHour(hour) {
-  if (hour < 6) return '夜深了';
-  if (hour < 12) return '上午好';
-  if (hour < 18) return '下午好';
+function greetingForTime(date) {
+  const minutes = date.getHours() * 60 + date.getMinutes();
+  if (minutes < 5 * 60 + 30) return '夜深了';
+  if (minutes < 9 * 60) return '早上好';
+  if (minutes < 11 * 60 + 30) return '上午好';
+  if (minutes < 13 * 60 + 30) return '中午好';
+  if (minutes < 18 * 60) return '下午好';
   return '晚上好';
 }
 
@@ -31,7 +34,7 @@ Page({
     this.setData({
       user: user,
       avatar: av,
-      greeting: greetingForHour(new Date().getHours()),
+      greeting: greetingForTime(new Date()),
       isAdmin: user.role === 'admin' || user.role === 'super_admin',
       avatarError: false
     });

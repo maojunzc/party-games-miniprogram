@@ -86,10 +86,11 @@ class PixelRenderer {
     ctx.fillStyle = 'rgba(26,26,46,0)';
 
     const cos = Math.cos(angle), sin = Math.sin(angle);
-    // 按画布尺寸自适应放大并垂直居中，避免像素人在大画布里过小
-    const scale = Math.max(2.4, Math.min(this.w, this.h) / 13.5);
+    // 预留 360° 旋转与方块半径的安全边距，确保任何角度都不被画布裁切
+    const side = Math.min(this.w, this.h);
+    const scale = Math.max(2.4, side / 16);
     const cx = this.w / 2;
-    const cy = this.h / 2 + scale * 0.6;
+    const cy = this.h / 2 + scale * 0.55;
 
     // 投影：绕 Y 轴旋转，用 z 排序实现深度
     const projected = this.voxels.map(v => {
@@ -117,12 +118,7 @@ class PixelRenderer {
       ctx.fillRect(p.sx - size / 2, p.sy - size / 2, size, size);
     });
 
-    // 给脸加个眼睛（正面情绪）
-    if (this.mood !== 'idle') {
-      ctx.fillStyle = '#000';
-      ctx.fillRect(cx - 8, cy - 50, 4, 4);
-      ctx.fillRect(cx + 4, cy - 50, 4, 4);
-    }
+    // 像素人的五官跟随旋转无法稳定贴合，保持纯体素剪影即可
   }
 }
 

@@ -71,7 +71,9 @@
 
 ## 微信平台合规与上线前提
 
-完整规则核对、权限清单与提审自查表见 [`docs/wechat-compliance.md`](docs/wechat-compliance.md)。上线前请先确认以下硬门槛：
+**当前源码是本地可玩版，不能直接提交正式上线。** 从本地版到正式发布的完整准备清单、账号 / 类目判断、云端改造项与发布流程，见独立文档 [`docs/launch-guide.md`](docs/launch-guide.md)；逐条规则、权限矩阵与提审自查表见 [`docs/wechat-compliance.md`](docs/wechat-compliance.md)。
+
+上线前请先确认以下硬门槛：
 
 - **账号类型与类目**：项目包含完整游戏玩法。按微信规则，选择游戏类目的小程序属于小游戏，且游戏类目不可改、不得以其他类目规避管理。提审前先在公众平台确认应注册“普通小程序”还是“小游戏”，避免做完云端后需要迁移运行环境。
 - **主体与手机号**：`getPhoneNumber` 仅对非个人主体且已完成认证的小程序开放，按成功调用 0.03 元 / 次计费（含 1000 次体验额度）。个人主体只能保留本地演示。
@@ -106,10 +108,13 @@ party-games-miniprogram/
 │   ├── undercover/                    # 谁是卧底：home / reveal / describe / vote / result
 │   └── forehead/                      # 脑门贴贴：home / room / game / result
 ├── tests/                             # Node 逻辑测试、页面冒烟、静态校验
+├── LICENSE                            # 个人非商业授权与商用版权声明
 └── docs/
     ├── DESIGN.md                      # 早期产品设计草稿
+    ├── launch-guide.md                # 上线准备清单、改造项与发布流程
     ├── wechat-compliance.md           # 微信平台合规、权限与提审清单
     ├── design-skills/sega/            # Sega 设计 skill 原文与项目落地说明
+    ├── screenshots/                   # 微信开发者工具真实运行截图
     └── stuck-on-me/                   # v0.2 方案、原型与截图资产
 ```
 
@@ -138,8 +143,15 @@ node tests/validate.js       # 页面文件、组件引用、require 路径、�
 - [`docs/design-skills/sega/DESIGN.md`](docs/design-skills/sega/DESIGN.md)
 - [`docs/design-skills/sega/NOTES.md`](docs/design-skills/sega/NOTES.md)
 
+## 授权与商用
+
+- 个人学习、自用、非商业部署**免费**；拉取、修改、部署或分发时，请保留声明：**基于 maojunzc/party-games-miniprogram**（附仓库链接）。
+- **商业用途需另行取得作者书面授权，商业版权保留**：不得未经许可出售源码 / 模板、付费上线、广告变现或作为商业产品交付。
+- 完整条款见 [`LICENSE`](LICENSE)。本项目是源码可见项目，不是 OSI 开源许可证授权。
+
 ## 更新记录
 
+- **2026-12-29 v0.5**：新增独立上线文档 `docs/launch-guide.md`（当前功能、上线前提、改造项、发布流程与权限 / 成本速查）；新增 `LICENSE`，明确个人非商业免费、保留仓库署名、商用版权保留；仓库设为公开。
 - **2026-12-29 v0.4.1**：修复 GitHub 仓库 About 描述乱码；README 新增真实界面截图（来自微信开发者工具模拟器运行画面）。
 - **2026-12-29 v0.4**：引入 awesome-design-skills 的 Sega 街机设计 skill 并落地「暗色街机柜」主题——重写全局 token、按钮按压块、弹层与彩虹描边；重排大厅、登录、脑门贴贴首页 / 对局页，并把同一皮肤覆盖到房间、结算、账号、管理后台和谁是卧底全流程。
 - **2026-12-29 v0.3.2**：修复大厅头图角色显示为残缺色块的问题——替换掉旧 Canvas 3D 头像，改用大号像素半身像 + 光环、虚线圆框、浮动动画与光点装饰。

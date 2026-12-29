@@ -1,0 +1,52 @@
+# 派对玩咖 · 源码授权声明（Source-Available Personal Use License）
+
+Copyright (c) 2026 maojunzc. All rights reserved.
+
+本仓库：https://github.com/maojunzc/party-games-miniprogram
+作者：maojunzc
+适用内容：本仓库内的全部源码、文档、界面设计、像素角色、图片与文案。
+
+本声明不是 OSI 认可的开源许可证。本仓库公开可见，但除本声明明确授予的权利外，全部版权与商业权利由作者保留。
+
+## 1. 允许的免费使用
+
+在保留本声明与仓库署名的前提下，任何人可以：
+
+1. 拉取、克隆、阅读、学习、研究本仓库；
+2. 个人自用、非商业性使用、修改源码并部署为自己的非商业小程序；
+3. 在非商业场景下分享、转载本仓库或基于本仓库的衍生作品；
+4. 为本仓库提交 Issue 或 Pull Request。
+
+上述个人与非商业使用不收费。
+
+## 2. 必须保留的仓库声明
+
+任何复制、修改、部署、分发或基于本仓库制作的衍生作品，必须在以下位置保留清晰可见的署名：
+
+> 基于 maojunzc/party-games-miniprogram
+> https://github.com/maojunzc/party-games-miniprogram
+
+保留位置包括但不限于：项目 README、小程序介绍页或源码中的版权声明。同时必须保留本 LICENSE 文件，不得删除、遮盖或修改版权与来源信息，不得将原作品或其实质部分声称为自己的原创。
+
+## 3. 商业用途保留
+
+未经版权人书面授权，任何人不得将本仓库的全部或部分内容用于商业用途，包括但不限于：
+
+- 出售源码、模板、部署服务或二次分发收费；
+- 将本仓库或衍生作品用于付费小程序、会员收费、广告变现、商业推广；
+- 作为商业产品的生产代码、企业内部商业项目或对外商业交付；
+- 使用作者名称、仓库名称、「派对玩咖」等品牌进行商业宣传、背书或造成关联误导。
+
+商业授权与商业版权由作者保留；如有商业合作需求，请通过本仓库的 Issue 联系作者。
+
+## 4. 不担保声明
+
+本软件按“现状”（AS IS）提供，不附带任何明示或暗示的担保，包括但不限于适销性、特定用途适用性与不侵权担保。因使用、修改或分发本软件产生的任何直接或间接损失，作者不承担责任。
+
+## 5. 终止
+
+如违反本声明，你基于本仓库获得的全部使用许可自动终止，应立即停止使用并删除相关副本与衍生作品。
+
+---
+
+English summary: This repository is source-available. Personal, non-commercial use is free provided you keep the attribution "Based on maojunzc/party-games-miniprogram (https://github.com/maojunzc/party-games-miniprogram)" and this license intact. Commercial use, resale, paid deployment or commercial distribution requires prior written permission from the copyright holder. All commercial rights are reserved.

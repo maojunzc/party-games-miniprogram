@@ -1,0 +1,15 @@
+<view class="container">
+  <view class="card">
+    <view class="title">投票找出卧底</view>
+    <view class="muted" style="margin:16rpx 0;">你怀疑谁？</view>
+    <view class="vote-item {{selected===item.id ? 'active' : ''}}" wx:for="{{players}}" wx:key="id" bindtap="pick" data-id="{{item.id}}">
+      <pixel-avatar size="90" skin="{{item.skin}}" shirt="{{item.shirt}}" pants="{{item.pants}}" />
+      <view style="flex:1;">
+        <view>{{item.name}}</view>
+        <view class="muted" style="font-size:24rpx;">"{{item.desc}}"</view>
+      </view>
+      <text class="tag">投他</text>
+    </view>
+    <button class="btn-danger" bindtap="submit" disabled="{{!selected}}" style="margin-top:24rpx;">确认投票</button>
+  </view>
+</view>

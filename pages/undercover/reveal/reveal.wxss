@@ -1,0 +1,8 @@
+.reveal-card { text-align: center; padding: 64rpx 32rpx; }
+.role-badge {
+  font-size: 56rpx; font-weight: 800; color: #e94560;
+  padding: 24rpx 0; min-height: 80rpx;
+}
+.role-badge.hidden { color: #4a4a5a; letter-spacing: 8rpx; }
+.word-box { margin: 24rpx 0; }
+.word { font-size: 48rpx; font-weight: 700; color: #f5f5f7; }

@@ -1,0 +1,30 @@
+<view class="container">
+  <view class="card" wx:if="{{mode==='create'}}">
+    <view class="title">创建房间</view>
+    <view class="muted" style="margin:16rpx 0;">房间号将生成并由你作为房主主持</view>
+    <view class="room-code" wx:if="{{roomId}}">{{roomId}}</view>
+    <button class="btn-primary" wx:if="{{!roomId}}" bindtap="createRoom">立即创建</button>
+  </view>
+
+  <view class="card" wx:if="{{mode==='join'}}">
+    <view class="title">加入房间</view>
+    <view class="muted" style="margin:16rpx 0;">输入朋友的 6 位房间号</view>
+    <input class="code-input" maxlength="6" type="number" placeholder="房间号" bindinput="onCode" />
+    <button class="btn-primary" bindtap="joinRoom">加入</button>
+  </view>
+
+  <view class="card" wx:if="{{roomId}}">
+    <view class="muted">玩家列表（{{players.length}}/8）</view>
+    <view class="player-row" wx:for="{{players}}" wx:key="id">
+      <pixel-avatar size="80" skin="{{item.skin}}" shirt="{{item.shirt}}" pants="{{item.pants}}" />
+      <text style="margin-left:16rpx;">{{item.name}}</text>
+      <text class="tag" wx:if="{{item.isHost}}">房主</text>
+    </view>
+    <view class="player-row empty" wx:if="{{players.length===0}}">
+      <text class="muted">等待其他玩家加入…</text>
+    </view>
+    <button class="btn-primary" bindtap="startGame" disabled="{{!canStart}}" style="margin-top:24rpx;">
+      开始游戏（需 ≥3 人）
+    </button>
+  </view>
+</view>

@@ -1,0 +1,4 @@
+{
+  "usingComponents": { "pixel-avatar": "/components/pixel-avatar/pixel-avatar" },
+  "navigationBarTitleText": "身份"
+}

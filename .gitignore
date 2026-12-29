@@ -1,0 +1,12 @@
+# 微信开发者工具
+node_modules/
+dist/
+miniprogram_npm/
+project.private.config.json
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log

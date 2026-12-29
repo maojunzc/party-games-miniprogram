@@ -1,0 +1,10 @@
+<view class="container">
+  <view class="card" style="text-align:center;">
+    <pixel-avatar size="300" mood="happy" />
+    <view class="title" style="margin:24rpx 0;">游戏结束</view>
+    <view class="muted">卧底是：<text style="color:#e94560;font-size:36rpx;font-weight:700;">阿黄</text></view>
+    <view class="muted" style="margin-top:16rpx;">平民词「牛奶」 vs 卧底词「酸奶」</view>
+    <button class="btn-primary" bindtap="again" style="margin-top:40rpx;">再来一局</button>
+    <button class="btn-danger" bindtap="home" style="margin-top:20rpx;">返回首页</button>
+  </view>
+</view>

@@ -1,0 +1,60 @@
+/* ===== 全局主题变量（注释形式） =====
+   主背景: #0f0f1a
+   卡片底: #1a1a2e
+   主色:   #4a90d9 / #e94560
+   文字:   #f5f5f7 / #a0a0b0
+=================================== */
+
+page {
+  background: #0f0f1a;
+  color: #f5f5f7;
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+  min-height: 100vh;
+}
+
+.container {
+  padding: 40rpx 32rpx;
+  box-sizing: border-box;
+}
+
+.card {
+  background: #1a1a2e;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.3);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #4a90d9, #357abd);
+  color: #fff;
+  border-radius: 999rpx;
+  padding: 24rpx 0;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.btn-primary[disabled] { opacity: 0.5; }
+
+.btn-danger {
+  background: linear-gradient(135deg, #e94560, #c73650);
+  color: #fff;
+  border-radius: 999rpx;
+  padding: 24rpx 0;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.tag {
+  display: inline-block;
+  background: rgba(74,144,217,0.15);
+  color: #4a90d9;
+  padding: 6rpx 20rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+}
+
+.muted { color: #a0a0b0; font-size: 26rpx; }
+.title { font-size: 44rpx; font-weight: 700; }

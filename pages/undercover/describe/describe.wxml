@@ -1,0 +1,9 @@
+<view class="container">
+  <view class="card">
+    <view class="muted">轮到你描述（不能直接说出词语）</view>
+    <view class="word-hint muted">你的词：{{myWord}}</view>
+    <textarea class="desc-input" placeholder="用一句话描述你的词…" value="{{desc}}" bindinput="onDesc" maxlength="50" />
+    <view class="muted" style="text-align:right;">{{desc.length}}/50</view>
+    <button class="btn-primary" bindtap="submit" disabled="{{!desc}}">提交描述</button>
+  </view>
+</view>

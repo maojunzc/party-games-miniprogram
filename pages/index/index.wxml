@@ -1,0 +1,31 @@
+<view class="container">
+  <!-- 像素人展示区 -->
+  <view class="hero card">
+    <pixel-avatar size="360" mood="happy" skin="{{avatar.skin}}" shirt="{{avatar.shirt}}" pants="{{avatar.pants}}" />
+    <view class="hero-title">派对玩咖</view>
+    <view class="hero-sub muted">线下聚会 · 谁是卧底 · 像素人视角</view>
+  </view>
+
+  <!-- 玩家昵称输入 -->
+  <view class="card">
+    <view class="muted" style="margin-bottom:12rpx;">你的昵称</view>
+    <input class="nick-input" placeholder="输入你的玩家昵称" value="{{playerName}}" bindinput="onNickInput" maxlength="12" />
+  </view>
+
+  <!-- 主操作 -->
+  <button class="btn-primary" bindtap="goCreate" style="margin-bottom:20rpx;">创建房间</button>
+  <button class="btn-primary" bindtap="goJoin">加入房间</button>
+
+  <!-- 玩法入口 -->
+  <view class="card" style="margin-top:32rpx;">
+    <view class="title" style="font-size:32rpx;margin-bottom:20rpx;">选择游戏</view>
+    <view wx:for="{{games}}" wx:key="key" class="game-row" bindtap="pickGame" data-key="{{item.key}}">
+      <text>{{item.icon}}</text>
+      <view style="flex:1;">
+        <view>{{item.name}}</view>
+        <view class="muted" style="font-size:24rpx;">{{item.desc}}</view>
+      </view>
+      <text class="tag" wx:if="{{currentGame===item.key}}">已选</text>
+    </view>
+  </view>
+</view>

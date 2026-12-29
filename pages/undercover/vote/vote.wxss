@@ -1,0 +1,6 @@
+.vote-item {
+  display: flex; align-items: center; gap: 20rpx;
+  background: #0f0f1a; border-radius: 16rpx; padding: 20rpx; margin-bottom: 16rpx;
+  border: 2rpx solid transparent;
+}
+.vote-item.active { border-color: #e94560; background: rgba(233,69,96,0.08); }

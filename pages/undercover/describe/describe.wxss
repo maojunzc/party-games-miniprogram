@@ -1,0 +1,5 @@
+.word-hint { margin: 16rpx 0; }
+.desc-input {
+  background: #0f0f1a; border-radius: 16rpx; padding: 24rpx;
+  font-size: 30rpx; min-height: 160rpx; margin: 16rpx 0;
+}

@@ -13,15 +13,24 @@
       <view class="hub-hi">玩法大厅</view>
       <view class="hub-title">{{greeting}}，<text class="hub-title-accent">{{user.nickname}}</text></view>
       <view class="hub-sub">挑一个玩法，把朋友拉进同一个房间。</view>
-      <view class="hub-badges">
-        <view class="pill pill-mint">● 已登录</view>
-        <view class="pill">{{user.roleLabel}}</view>
-        <view class="pill">手机 {{user.phoneMasked}}</view>
-      </view>
     </view>
     <view class="hub-hero-art">
-      <pixel-avatar size="196" mood="happy" skin="{{avatar.skin}}" shirt="{{avatar.shirt}}" pants="{{avatar.pants}}" />
+      <view class="hub-hero-halo"></view>
+      <view class="hub-hero-avatar">
+        <pixel-avatar size="196" mood="happy" skin="{{avatar.skin}}" shirt="{{avatar.shirt}}" pants="{{avatar.pants}}" />
+      </view>
     </view>
+  </view>
+
+  <view class="hub-badges">
+    <view class="pill pill-mint">● 已登录</view>
+    <view class="pill">{{user.roleLabel}}</view>
+    <view class="pill">手机 {{user.phoneMasked}}</view>
+  </view>
+
+  <view class="hub-section-head">
+    <text class="hub-section-title">选择玩法</text>
+    <text class="hub-section-note">2 个玩法 · 共用账号与房间</text>
   </view>
 
   <view class="game-list">

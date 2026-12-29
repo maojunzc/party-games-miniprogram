@@ -1,14 +1,14 @@
 // 全局静态内容：头像、玩法、卡牌、问题与通用工具
 
 const AVATARS = [
-  { id: 0, key: 'coral', name: '珊瑚红', skin: '#f3c69c', hair: '#2c1b15', shirt: '#ff6b5e', pants: '#3b2f63' },
-  { id: 1, key: 'mint', name: '薄荷绿', skin: '#ffd9b8', hair: '#5b3418', shirt: '#62e6c0', pants: '#2c3e5c' },
-  { id: 2, key: 'sun', name: '元气黄', skin: '#dca878', hair: '#141019', shirt: '#ffd257', pants: '#43325f' },
-  { id: 3, key: 'lilac', name: '香芋紫', skin: '#ffe0c7', hair: '#c1453c', shirt: '#b99cff', pants: '#2b3358' },
-  { id: 4, key: 'sky', name: '天空蓝', skin: '#e9b98f', hair: '#2f2a4d', shirt: '#75baff', pants: '#2f3a57' },
-  { id: 5, key: 'lime', name: '青柠绿', skin: '#f7cfa9', hair: '#4a2b1b', shirt: '#a6e36b', pants: '#3b3154' },
-  { id: 6, key: 'peach', name: '蜜桃粉', skin: '#f2bd9a', hair: '#7a3e2b', shirt: '#ff9d7e', pants: '#3d3358' },
-  { id: 7, key: 'ice', name: '冰川蓝', skin: '#ffe5d2', hair: '#1f2a44', shirt: '#9be7ee', pants: '#2e3954' }
+  { id: 0, key: 'coral', name: '珊瑚红', skin: '#f6c99f', hair: '#34221b', shirt: '#ff6b5e', pants: '#3b2f63', bg1: '#4a2b46', bg2: '#1c1533', hairStyle: 'short', accessory: 'none' },
+  { id: 1, key: 'mint', name: '薄荷绿', skin: '#ffd8b6', hair: '#5e371f', shirt: '#62e6c0', pants: '#2c3e5c', bg1: '#204541', bg2: '#111b2c', hairStyle: 'bob', accessory: 'none' },
+  { id: 2, key: 'sun', name: '元气黄', skin: '#e0aa7d', hair: '#17131f', shirt: '#ffd257', pants: '#43325f', bg1: '#493b22', bg2: '#1c1733', hairStyle: 'spiky', accessory: 'glasses' },
+  { id: 3, key: 'lilac', name: '香芋紫', skin: '#ffe0c7', hair: '#bb443d', shirt: '#b99cff', pants: '#2b3358', bg1: '#46294d', bg2: '#1b1433', hairStyle: 'twin', accessory: 'bow' },
+  { id: 4, key: 'sky', name: '天空蓝', skin: '#eab98f', hair: '#24213f', shirt: '#75baff', pants: '#2f3a57', bg1: '#1e3352', bg2: '#12172a', hairStyle: 'short', accessory: 'headphones' },
+  { id: 5, key: 'lime', name: '青柠绿', skin: '#f8cfa8', hair: '#4a2b1b', shirt: '#a6e36b', pants: '#3b3154', bg1: '#29422e', bg2: '#121d24', hairStyle: 'short', accessory: 'beanie' },
+  { id: 6, key: 'peach', name: '蜜桃粉', skin: '#f5bf9b', hair: '#803f2d', shirt: '#ff9d7e', pants: '#3d3358', bg1: '#522d3b', bg2: '#22152b', hairStyle: 'long', accessory: 'bow' },
+  { id: 7, key: 'ice', name: '冰川蓝', skin: '#ffe5d2', hair: '#26354f', shirt: '#9be7ee', pants: '#2e3954', bg1: '#213a4d', bg2: '#131a2c', hairStyle: 'bob', accessory: 'glasses' }
 ];
 
 const GAMES = [

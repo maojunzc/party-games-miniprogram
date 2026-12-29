@@ -1,18 +1,23 @@
 <view class="game-page">
   <view class="game-nav">
     <view class="icon-btn" bindtap="goBack">←</view>
-    <view class="game-nav-title">第 {{round}} / {{totalRounds}} 回合</view>
+    <view class="game-round-pill">
+      <view class="game-nav-title">第 {{round}} / {{totalRounds}} 回合</view>
+      <view class="game-round-sub">生活万物 · 标准模式</view>
+    </view>
     <view class="icon-btn" bindtap="openRules">?</view>
   </view>
 
-  <view class="score-strip">
-    <view wx:for="{{scoreStrip}}" wx:key="seat" class="score-p {{item.active ? 'score-p-active' : ''}}">
-      <pixel-face avatar-id="{{item.avatarId}}" size="44" radius="14" />
-      <view class="score-meta">
-        <view class="score-name">{{item.name}}</view>
-        <view class="score-num">{{item.score}}</view>
+  <view class="score-card">
+    <view class="score-strip">
+      <view wx:for="{{scoreStrip}}" wx:key="seat" class="score-p {{item.active ? 'score-p-active' : ''}}">
+        <pixel-face avatar-id="{{item.avatarId}}" size="46" radius="15" />
+        <view class="score-meta">
+          <view class="score-name">{{item.name}}</view>
+          <view class="score-num">{{item.score}}</view>
+        </view>
+        <view wx:if="{{item.crowns > 0}}" class="score-crown">👑{{item.crowns}}</view>
       </view>
-      <view wx:if="{{item.crowns > 0}}" class="score-crown">👑{{item.crowns}}</view>
     </view>
   </view>
 

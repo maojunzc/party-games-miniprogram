@@ -86,8 +86,10 @@ class PixelRenderer {
     ctx.fillStyle = 'rgba(26,26,46,0)';
 
     const cos = Math.cos(angle), sin = Math.sin(angle);
-    const cx = this.w / 2, cy = this.h / 2 + 20;
-    const scale = 2.4;
+    // 按画布尺寸自适应放大并垂直居中，避免像素人在大画布里过小
+    const scale = Math.max(2.4, Math.min(this.w, this.h) / 13.5);
+    const cx = this.w / 2;
+    const cy = this.h / 2 + scale * 0.6;
 
     // 投影：绕 Y 轴旋转，用 z 排序实现深度
     const projected = this.voxels.map(v => {

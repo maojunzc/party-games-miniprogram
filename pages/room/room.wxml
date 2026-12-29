@@ -41,8 +41,8 @@
   </view>
 
   <view class="uc-room-cta">
-    <view wx:if="{{isHost}}" class="btn btn-primary btn-lg uc-start-btn" bindtap="startGame">开始游戏 <text class="btn-arrow">→</text></view>
-    <view wx:else class="btn btn-primary btn-lg uc-start-btn" bindtap="startGame">模拟房主开始（本地演示） <text class="btn-arrow">→</text></view>
+    <view wx:if="{{isHost}}" class="btn btn-primary btn-lg uc-start-btn" hover-class="btn-pressed" bindtap="startGame">开始游戏 <text class="btn-arrow">→</text></view>
+    <view wx:else class="btn btn-primary btn-lg uc-start-btn" hover-class="btn-pressed" bindtap="startGame">模拟房主开始（本地演示） <text class="btn-arrow">→</text></view>
     <view class="uc-room-note">本地演示中其他 3 位朋友由脚本扮演；正式版由真人各自手机加入。</view>
   </view>
 

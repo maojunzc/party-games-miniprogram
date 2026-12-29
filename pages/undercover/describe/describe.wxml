@@ -16,7 +16,7 @@
     <textarea class="uc-desc-input" placeholder="用一句话描述你的词…" placeholder-class="uc-desc-ph" value="{{desc}}" maxlength="50" bindinput="onDesc" auto-height="{{false}}"></textarea>
     <view class="uc-desc-count">{{desc.length}} / 50</view>
     <view class="uc-desc-error" wx:if="{{error}}">{{error}}</view>
-    <view class="btn {{desc ? 'btn-primary' : 'btn-primary btn-disabled'}} btn-lg uc-desc-submit" bindtap="submit">提交描述 <text class="btn-arrow">→</text></view>
+    <view class="btn {{desc ? 'btn-primary' : 'btn-primary btn-disabled'}} btn-lg uc-desc-submit" hover-class="btn-pressed" bindtap="submit">提交描述 <text class="btn-arrow">→</text></view>
   </view>
 
   <view class="uc-desc-note">提交后，3 位脚本朋友也会各自给出描述，然后进入投票。</view>

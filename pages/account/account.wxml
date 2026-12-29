@@ -34,7 +34,7 @@
     <view class="field-label field-gap">用户名</view>
     <input class="edit-input" value="{{editNickname}}" maxlength="12" placeholder="2–12 个字符" placeholder-class="input-ph" bindinput="onNickInput" />
     <view class="edit-error" wx:if="{{error}}">{{error}}</view>
-    <view class="btn btn-primary btn-md save-btn" bindtap="onSave">保存资料</view>
+    <view class="btn btn-primary btn-md save-btn" hover-class="btn-pressed" bindtap="onSave">保存资料</view>
   </view>
 
   <view class="info-card">
@@ -73,6 +73,6 @@
     <text class="admin-entry-arrow">→</text>
   </view>
 
-  <view class="btn btn-ghost btn-md logout-btn" bindtap="onLogout">退出登录</view>
+  <view class="btn btn-ghost btn-md logout-btn" hover-class="btn-pressed" bindtap="onLogout">退出登录</view>
   <view class="account-note">本地测试版：账号资料保存在当前设备缓存中，不同手机之间暂不同步。</view>
 </view>

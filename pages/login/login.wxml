@@ -40,7 +40,7 @@
 
     <view class="login-error" wx:if="{{error}}">{{error}}</view>
 
-    <view class="btn btn-primary btn-lg login-submit" bindtap="onLogin">登录，进入玩法大厅 <text class="btn-arrow">→</text></view>
+    <view class="btn btn-primary btn-lg login-submit" hover-class="btn-pressed" bindtap="onLogin">登录，进入玩法大厅 <text class="btn-arrow">→</text></view>
     <view class="login-note">本地测试版：不发送短信，不连接云端；预填了演示资料可直接登录</view>
     <view class="login-note login-note-admin">测试管理员账号：{{adminPhone}}（普通用户可用任意 11 位手机号）</view>
   </view>

@@ -45,7 +45,7 @@
   </view>
 
   <view class="uc-result-actions">
-    <view class="btn btn-primary btn-lg uc-again-btn" bindtap="again">再来一局 <text class="btn-arrow">→</text></view>
-    <view class="btn btn-ghost btn-md uc-home-btn" bindtap="home">返回玩法大厅</view>
+    <view class="btn btn-primary btn-lg uc-again-btn" hover-class="btn-pressed" bindtap="again">再来一局 <text class="btn-arrow">→</text></view>
+    <view class="btn btn-ghost btn-md uc-home-btn" hover-class="btn-pressed" bindtap="home">返回玩法大厅</view>
   </view>
 </view>

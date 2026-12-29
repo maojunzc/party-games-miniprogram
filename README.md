@@ -97,6 +97,7 @@ party-games-miniprogram/
 └── docs/
     ├── DESIGN.md                      # 早期产品设计草稿
     ├── wechat-compliance.md           # 微信平台合规、权限与提审清单
+    ├── design-skills/sega/            # Sega 设计 skill 原文与项目落地说明
     └── stuck-on-me/                   # v0.2 方案、原型与截图资产
 ```
 
@@ -110,8 +111,24 @@ node tests/page-smoke.js     # 页面方法级冒烟：登录 → 大厅 → 账
 node tests/validate.js       # 页面文件、组件引用、require 路径、事件绑定、WXML 标签与 WXSS 括号
 ```
 
+## 设计系统
+
+界面采用 [bergside/awesome-design-skills](https://github.com/bergside/awesome-design-skills) 中的 **Sega** 设计 skill（MIT，author: typeui.sh），做成「暗色街机柜」主题：
+
+- 紫黄高对比（`#4502FF` / `#FFDA14`）配深紫网格底，保留夜场聚会氛围；
+- 硬边卡片 + 黄 / 粉 / 紫三层「街机柜」彩虹描边；
+- 厚实胶囊按钮带实心偏移块，按下时物理下沉（`hover-class="btn-pressed"`）；
+- 数字与标签使用等宽字体，像素角色统一为 10×10 半身像。
+
+原始 skill 与落地说明：
+
+- [`docs/design-skills/sega/SKILL.md`](docs/design-skills/sega/SKILL.md)
+- [`docs/design-skills/sega/DESIGN.md`](docs/design-skills/sega/DESIGN.md)
+- [`docs/design-skills/sega/NOTES.md`](docs/design-skills/sega/NOTES.md)
+
 ## 更新记录
 
+- **2026-12-29 v0.4**：引入 awesome-design-skills 的 Sega 街机设计 skill 并落地「暗色街机柜」主题——重写全局 token、按钮按压块、弹层与彩虹描边；重排大厅、登录、脑门贴贴首页 / 对局页，并把同一皮肤覆盖到房间、结算、账号、管理后台和谁是卧底全流程。
 - **2026-12-29 v0.3.2**：修复大厅头图角色显示为残缺色块的问题——替换掉旧 Canvas 3D 头像，改用大号像素半身像 + 光环、虚线圆框、浮动动画与光点装饰。
 - **2026-12-29 v0.3.1**：问候语细分为夜深了 / 早上好 / 上午好 / 中午好 / 下午好 / 晚上好（12:33 显示“中午好”）；3D 像素人重新计算旋转安全边距与垂直居中，移除不贴合的脸部叠加，保证旋转时不裁切。
 - **2026-12-29 v0.3**：角色头像升级为 10×10 像素半身像（8 套发型 / 配饰）；3D 像素人自适应放大并居中；重排玩法大厅与脑门贴贴对局页的卡片、积分条、对手牌区与按钮层级；新增微信平台合规清单与提审自查文档。
@@ -124,7 +141,8 @@ node tests/validate.js       # 页面文件、组件引用、require 路径、�
 |---|---|---|
 | 框架 | 微信原生小程序 | 零依赖、启动快、Canvas 2D 原生支持好 |
 | 角色渲染 | 10×10 像素半身像组件 | 纯 WXML/WXSS 绘制，不依赖 Canvas；旧 3D 组件保留未启用 |
-| 视觉 | 深色派对底 + 珊瑚红 / 明黄 / 薄荷绿 | 卡牌使用明亮纸质色，对局页一屏看全 24 张候选 |
+| 设计系统 | Sega 街机 skill · 暗色街机柜主题 | 紫黄高对比 + 硬边卡片 + 彩虹柜框 + 可按压胶囊按钮 |
+| 视觉 | 深紫网格底 + 黄 / 粉 / 紫三色描边 | 卡牌使用明亮纸质色，对局页一屏看全 24 张候选 |
 | 状态 | 本地 storage + 纯函数引擎 | 引擎与页面解耦，后续可平移到云函数 |
 
 ## License

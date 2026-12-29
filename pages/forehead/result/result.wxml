@@ -50,8 +50,8 @@
     </view>
 
     <view class="result-cta">
-      <view class="btn btn-primary btn-lg" bindtap="onPrimary">{{primaryText}} <text class="btn-arrow">→</text></view>
-      <view class="btn btn-ghost btn-md result-hub-btn" bindtap="goHub">结束并返回玩法大厅</view>
+      <view class="btn btn-primary btn-lg" hover-class="btn-pressed" bindtap="onPrimary">{{primaryText}} <text class="btn-arrow">→</text></view>
+      <view class="btn btn-ghost btn-md result-hub-btn" hover-class="btn-pressed" bindtap="goHub">结束并返回玩法大厅</view>
     </view>
   </block>
 
@@ -78,8 +78,8 @@
     </view>
 
     <view class="result-cta">
-      <view class="btn btn-primary btn-lg" bindtap="onPlayAgain">再来一局 <text class="btn-arrow">→</text></view>
-      <view class="btn btn-ghost btn-md result-hub-btn" bindtap="goHub">返回玩法大厅</view>
+      <view class="btn btn-primary btn-lg" hover-class="btn-pressed" bindtap="onPlayAgain">再来一局 <text class="btn-arrow">→</text></view>
+      <view class="btn btn-ghost btn-md result-hub-btn" hover-class="btn-pressed" bindtap="goHub">返回玩法大厅</view>
     </view>
   </block>
 </view>

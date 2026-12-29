@@ -41,8 +41,8 @@
   </view>
 
   <view class="room-start-wrap">
-    <view wx:if="{{isHost}}" class="btn btn-primary btn-lg" bindtap="startGame">开始演示对局 <text class="btn-arrow">→</text></view>
-    <view wx:else class="btn btn-primary btn-lg" bindtap="startGame">模拟房主开始（本地演示） <text class="btn-arrow">→</text></view>
+    <view wx:if="{{isHost}}" class="btn btn-primary btn-lg" hover-class="btn-pressed" bindtap="startGame">开始演示对局 <text class="btn-arrow">→</text></view>
+    <view wx:else class="btn btn-primary btn-lg" hover-class="btn-pressed" bindtap="startGame">模拟房主开始（本地演示） <text class="btn-arrow">→</text></view>
     <view class="room-start-note" wx:if="{{isHost}}">你是房主，本地演示中其他 3 位由脚本扮演</view>
     <view class="room-start-note" wx:else>本地演示没有第二个真人客户端，点此模拟房主开始对局</view>
   </view>

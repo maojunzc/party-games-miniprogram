@@ -19,8 +19,8 @@
   </view>
 
   <view class="uc-actions">
-    <view class="btn btn-primary btn-lg uc-create-btn" bindtap="onCreate">创建房间 <text class="btn-arrow">→</text></view>
-    <view class="btn btn-ghost btn-lg uc-join-btn" bindtap="openJoin">加入房间</view>
+    <view class="btn btn-primary btn-lg uc-create-btn" hover-class="btn-pressed" bindtap="onCreate">创建房间 <text class="btn-arrow">→</text></view>
+    <view class="btn btn-ghost btn-lg uc-join-btn" hover-class="btn-pressed" bindtap="openJoin">加入房间</view>
   </view>
 
   <view class="uc-steps">

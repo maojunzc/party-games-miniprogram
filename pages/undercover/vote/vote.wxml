@@ -21,6 +21,6 @@
     </view>
   </view>
 
-  <view class="btn vote-submit btn-lg {{selected ? 'vote-submit-on' : 'btn-disabled'}}" bindtap="submit">确认投票 <text class="btn-arrow">→</text></view>
+  <view class="btn vote-submit btn-lg {{selected ? 'vote-submit-on' : 'btn-disabled'}}" hover-class="btn-pressed" bindtap="submit">确认投票 <text class="btn-arrow">→</text></view>
   <view class="vote-note">票数最高者出局并公布身份；卧底出局则平民获胜。</view>
 </view>

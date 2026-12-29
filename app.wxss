@@ -1,7 +1,28 @@
-/* 派对玩咖 · 全局主题 */
+/* 派对玩咖 · 暗色街机柜主题
+   设计基线：awesome-design-skills / sega（MIT，author: typeui.sh）
+   在保留项目深色派对底的前提下，应用 Sega 的紫黄高对比、硬边卡片、
+   彩虹柜框描边与可按压胶囊按钮。 */
+
 page {
-  background: #0f0b1c;
-  color: #fff8ec;
+  --color-primary: #4502ff;
+  --color-primary-light: #7c58ff;
+  --color-primary-deep: #20007a;
+  --color-secondary: #ffda14;
+  --color-secondary-deep: #8a6600;
+  --color-accent: #ff4d8d;
+  --color-accent-deep: #a5114d;
+  --color-success: #3ddc97;
+  --color-success-deep: #0f6b49;
+  --color-bg: #0e0824;
+  --color-surface: #1b1242;
+  --color-surface-2: #281a62;
+  --color-ink: #170c36;
+  --color-text: #fff9ef;
+  --color-muted: #b9b0d8;
+  --color-line: rgba(255, 255, 255, 0.18);
+
+  background: #0e0824;
+  color: #fff9ef;
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
   font-size: 28rpx;
   line-height: 1.5;
@@ -17,15 +38,19 @@ button::after {
 
 .page {
   min-height: 100vh;
-  padding: 28rpx 32rpx 48rpx;
-  background:
-    radial-gradient(circle at 92% 4%, rgba(185, 156, 255, 0.16), transparent 34%),
-    radial-gradient(circle at 4% 96%, rgba(255, 107, 94, 0.14), transparent 38%),
-    linear-gradient(180deg, #1a142e 0%, #0f0b1c 72%);
+  padding: 28rpx 32rpx 52rpx;
+  background-color: #0e0824;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0, rgba(255, 255, 255, 0.03) 1rpx, transparent 1rpx, transparent 52rpx),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0, rgba(255, 255, 255, 0.03) 1rpx, transparent 1rpx, transparent 52rpx),
+    radial-gradient(circle at 90% 2%, rgba(69, 2, 255, 0.5), transparent 38%),
+    radial-gradient(circle at 4% 98%, rgba(255, 77, 141, 0.24), transparent 36%),
+    linear-gradient(180deg, #1d124c 0%, #0e0824 78%);
 }
 
 .page-plain {
-  background: linear-gradient(180deg, #19132e 0%, #0f0b1c 100%);
+  background-color: #0e0824;
+  background-image: linear-gradient(180deg, #1b1148 0%, #0e0824 78%);
 }
 
 /* 顶部导航行（页面内） */
@@ -34,112 +59,120 @@ button::after {
   align-items: center;
   justify-content: space-between;
   min-height: 68rpx;
-  margin-bottom: 20rpx;
+  margin-bottom: 22rpx;
 }
 
 .icon-btn {
   width: 68rpx;
   height: 68rpx;
-  border-radius: 24rpx;
-  border: 1rpx solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.06);
-  color: #fff;
+  border-radius: 14rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.55);
+  background: #1b1242;
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 32rpx;
-  font-weight: 800;
+  font-weight: 900;
   line-height: 1;
   flex-shrink: 0;
+  box-shadow: 0 6rpx 0 rgba(0, 0, 0, 0.45);
 }
 
 .icon-btn-light {
-  border-color: rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.7);
+  background: #281a62;
 }
 
 .nav-title {
   flex: 1;
   text-align: center;
-  font-size: 28rpx;
-  font-weight: 800;
+  font-size: 29rpx;
+  font-weight: 900;
   padding: 0 12rpx;
+  color: #fff9ef;
 }
 
 .nav-title-sub {
   display: block;
   font-size: 20rpx;
-  font-weight: 500;
-  color: #a79fbe;
+  font-weight: 600;
+  color: #b9b0d8;
   margin-top: 4rpx;
+  letter-spacing: 0.02em;
 }
 
-/* 按钮 */
+/* 按钮：Sega 胶囊 + 实心偏移块，按下时物理下沉 */
 .btn {
+  position: relative;
   min-height: 92rpx;
   padding: 0 32rpx;
-  border-radius: 32rpx;
+  border-radius: 999rpx;
+  border: 2rpx solid #0b061b;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 30rpx;
-  font-weight: 800;
+  font-weight: 900;
   line-height: 1.2;
   letter-spacing: 0.01em;
-  transition: opacity 0.15s, transform 0.1s;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.15s;
 }
 
-.btn:active {
-  transform: scale(0.985);
-  opacity: 0.92;
+.btn:active,
+.btn-pressed {
+  transform: translateY(6rpx);
+  box-shadow: 0 2rpx 0 #07030f !important;
 }
 
 .btn-primary {
-  background: #ff6b5e;
+  background: linear-gradient(180deg, #8a6bff 0%, #4502ff 62%, #3700d6 100%);
   color: #ffffff;
-  box-shadow: 0 18rpx 40rpx -18rpx rgba(255, 107, 94, 0.7);
+  box-shadow: 0 8rpx 0 #20007a, inset 0 2rpx 0 rgba(255, 255, 255, 0.26);
+  text-shadow: 0 2rpx 0 rgba(20, 0, 80, 0.5);
 }
 
 .btn-yellow {
-  background: #ffd257;
-  color: #2a2038;
-  box-shadow: 0 18rpx 40rpx -18rpx rgba(255, 210, 87, 0.55);
+  background: linear-gradient(180deg, #ffe875 0%, #ffda14 68%, #f2c200 100%);
+  color: #1a0e36;
+  box-shadow: 0 8rpx 0 #8a6600, inset 0 2rpx 0 rgba(255, 255, 255, 0.62);
 }
 
 .btn-mint {
-  background: #62e6c0;
-  color: #0f2e27;
+  background: linear-gradient(180deg, #7cf0c0 0%, #3ddc97 100%);
+  color: #08251a;
+  box-shadow: 0 8rpx 0 #0f6b49, inset 0 2rpx 0 rgba(255, 255, 255, 0.45);
 }
 
 .btn-ghost {
   background: rgba(255, 255, 255, 0.07);
-  color: #fff8ec;
-  border: 1rpx solid rgba(255, 255, 255, 0.13);
-  box-shadow: none;
+  color: #fff9ef;
+  border: 2rpx dashed rgba(255, 255, 255, 0.42);
+  box-shadow: 0 8rpx 0 rgba(0, 0, 0, 0.4);
 }
 
 .btn-sm {
   min-height: 68rpx;
-  padding: 0 22rpx;
-  border-radius: 22rpx;
+  padding: 0 24rpx;
+  border-radius: 999rpx;
   font-size: 24rpx;
 }
 
 .btn-md {
   min-height: 84rpx;
-  border-radius: 28rpx;
+  border-radius: 999rpx;
   font-size: 28rpx;
 }
 
 .btn-lg {
   min-height: 104rpx;
-  border-radius: 34rpx;
+  border-radius: 999rpx;
   font-size: 32rpx;
 }
 
 .btn-disabled {
-  opacity: 0.38;
-  box-shadow: none;
+  opacity: 0.36;
+  box-shadow: none !important;
 }
 
 .btn-arrow {
@@ -150,22 +183,23 @@ button::after {
 
 /* 卡片与文字 */
 .card-base {
-  background: rgba(255, 255, 255, 0.055);
-  border: 1rpx solid rgba(255, 255, 255, 0.1);
-  border-radius: 34rpx;
+  background: linear-gradient(180deg, #281a62 0%, #1b1242 100%);
+  border: 2rpx solid #0b061b;
+  border-radius: 14rpx;
   padding: 28rpx;
+  box-shadow: 0 0 0 3rpx #ffda14, 0 0 0 6rpx #4502ff, 0 12rpx 0 6rpx rgba(0, 0, 0, 0.38);
 }
 
 .muted {
-  color: #a79fbe;
+  color: #b9b0d8;
   font-size: 24rpx;
 }
 
 .overline {
   font-size: 20rpx;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.06em;
-  color: #a79fbe;
+  color: #ffda14;
 }
 
 .section-title {
@@ -177,61 +211,67 @@ button::after {
 .pill {
   display: inline-flex;
   align-items: center;
-  padding: 8rpx 16rpx;
-  border-radius: 999rpx;
+  padding: 7rpx 14rpx;
+  border-radius: 8rpx;
   font-size: 20rpx;
-  font-weight: 700;
-  color: #d8d0ea;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1rpx solid rgba(255, 255, 255, 0.1);
+  font-weight: 800;
+  color: #e8e0ff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2rpx solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 3rpx 0 rgba(0, 0, 0, 0.35);
+  line-height: 1.35;
 }
 
 .pill-yellow {
-  background: rgba(255, 210, 87, 0.14);
-  border-color: rgba(255, 210, 87, 0.24);
-  color: #ffd257;
+  background: #ffda14;
+  border-color: #0b061b;
+  color: #1a0e36;
+  box-shadow: 0 3rpx 0 #8a6600;
 }
 
 .pill-mint {
-  background: rgba(98, 230, 192, 0.12);
-  border-color: rgba(98, 230, 192, 0.26);
-  color: #62e6c0;
+  background: #3ddc97;
+  border-color: #0b061b;
+  color: #08251a;
+  box-shadow: 0 3rpx 0 #0f6b49;
 }
 
 .pill-coral {
-  background: rgba(255, 107, 94, 0.14);
-  border-color: rgba(255, 107, 94, 0.28);
-  color: #ff9d94;
+  background: #ff4d8d;
+  border-color: #0b061b;
+  color: #ffffff;
+  box-shadow: 0 3rpx 0 #a5114d;
 }
 
 .brand-row {
   display: inline-flex;
   align-items: center;
   font-size: 24rpx;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: 0.04em;
-  color: #efe8fb;
+  color: #fff9ef;
 }
 
 .brand-mark {
-  width: 28rpx;
-  height: 28rpx;
-  border-radius: 9rpx;
-  background: #ff6b5e;
+  width: 30rpx;
+  height: 30rpx;
+  border-radius: 6rpx;
+  background: #4502ff;
   margin-right: 12rpx;
   position: relative;
+  border: 2rpx solid #ffda14;
+  box-shadow: 0 3rpx 0 #0b061b;
   transform: rotate(-6deg);
 }
 
 .brand-mark::before {
   content: "";
   position: absolute;
-  left: 10rpx;
-  top: 10rpx;
-  width: 9rpx;
-  height: 9rpx;
-  border-radius: 3rpx;
-  background: #ffd257;
+  left: 8rpx;
+  top: 8rpx;
+  width: 10rpx;
+  height: 10rpx;
+  background: #ffda14;
 }
 
 /* 弹层 */
@@ -258,26 +298,28 @@ button::after {
   right: 0;
   top: 0;
   bottom: 0;
-  background: rgba(5, 3, 12, 0.72);
+  background: rgba(5, 3, 12, 0.78);
 }
 
 .sheet {
   position: relative;
   width: 100%;
   max-height: 84vh;
-  background: #1c1633;
-  border-radius: 44rpx 44rpx 0 0;
-  border-top: 1rpx solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, #2a1c68 0%, #170f3b 100%);
+  border-radius: 22rpx 22rpx 0 0;
+  border: 3rpx solid #ffda14;
+  border-bottom: none;
+  box-shadow: 0 -7rpx 0 #4502ff;
   padding: 16rpx 28rpx 36rpx;
   overflow-y: auto;
   z-index: 1;
 }
 
 .sheet-grab {
-  width: 72rpx;
+  width: 80rpx;
   height: 8rpx;
-  border-radius: 999rpx;
-  background: rgba(255, 255, 255, 0.18);
+  border-radius: 0;
+  background: #ffda14;
   margin: 0 auto 18rpx;
 }
 
@@ -285,35 +327,38 @@ button::after {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  margin-bottom: 18rpx;
+  margin-bottom: 20rpx;
 }
 
 .sheet-title {
-  font-size: 36rpx;
+  font-size: 37rpx;
   font-weight: 900;
   letter-spacing: -0.01em;
+  color: #fff9ef;
 }
 
 .sheet-sub {
   font-size: 22rpx;
-  color: #a79fbe;
+  color: #b9b0d8;
   margin-top: 6rpx;
   line-height: 1.55;
 }
 
 .sheet-close {
-  width: 56rpx;
-  height: 56rpx;
-  border-radius: 18rpx;
-  border: 1rpx solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.06);
-  color: #d8d0e8;
+  width: 58rpx;
+  height: 58rpx;
+  border-radius: 12rpx;
+  border: 2rpx solid #0b061b;
+  background: #ffda14;
+  color: #1a0e36;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 28rpx;
+  font-size: 30rpx;
+  font-weight: 900;
   flex-shrink: 0;
   margin-left: 16rpx;
+  box-shadow: 0 5rpx 0 #8a6600;
 }
 
 /* 规则列表 */
@@ -329,26 +374,28 @@ button::after {
 }
 
 .rule-num {
-  width: 36rpx;
-  height: 36rpx;
-  border-radius: 12rpx;
-  background: rgba(255, 210, 87, 0.15);
-  color: #ffd257;
+  width: 38rpx;
+  height: 38rpx;
+  border-radius: 6rpx;
+  background: #ffda14;
+  color: #1a0e36;
   font-size: 20rpx;
   font-weight: 900;
+  font-family: "Courier New", monospace;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   margin-right: 14rpx;
   margin-top: 4rpx;
+  box-shadow: 0 3rpx 0 #8a6600;
 }
 
 .rule-text {
   flex: 1;
   font-size: 24rpx;
   line-height: 1.65;
-  color: #d0c8e1;
+  color: #d8d0f0;
 }
 
 .rule-text .strong {
@@ -357,11 +404,491 @@ button::after {
 }
 
 .divider {
-  height: 1rpx;
-  background: rgba(255, 255, 255, 0.08);
+  height: 2rpx;
+  background: rgba(255, 255, 255, 0.12);
   margin: 20rpx 0;
 }
 
 .safe-bottom {
   height: env(safe-area-inset-bottom);
+}
+
+/* ===== Sega 街机皮肤：兼容未单独重写的旧页面（房间 / 结算 / 账号 / 谁是卧底） ===== */
+
+page .room-page,
+page .uc-room-page,
+page .result-page,
+page .uc-page,
+page .uc-reveal-page,
+page .uc-desc-page,
+page .uc-vote-page,
+page .uc-result-page {
+  background-color: #0e0824;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0, rgba(255, 255, 255, 0.03) 1rpx, transparent 1rpx, transparent 52rpx),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0, rgba(255, 255, 255, 0.03) 1rpx, transparent 1rpx, transparent 52rpx),
+    radial-gradient(circle at 88% 2%, rgba(69, 2, 255, 0.5), transparent 38%),
+    radial-gradient(circle at 4% 98%, rgba(255, 77, 141, 0.24), transparent 36%),
+    linear-gradient(180deg, #1d124c 0%, #0e0824 78%);
+}
+
+/* 房间页 */
+page .room-code-chip,
+page .uc-room-code-chip {
+  height: 64rpx;
+  padding: 0 20rpx;
+  border-radius: 999rpx;
+  border: 2rpx solid #0b061b;
+  background: #ffda14;
+  color: #1a0e36;
+  font-weight: 900;
+  box-shadow: 0 5rpx 0 #8a6600;
+}
+
+page .room-player,
+page .uc-room-player {
+  border-radius: 12rpx;
+  background: #1a1044;
+  border: 2rpx solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 5rpx 0 rgba(0, 0, 0, 0.38);
+}
+
+page .room-player-me,
+page .uc-room-player-me {
+  background: #2a1684;
+  border-color: #ffda14;
+}
+
+page .room-player-status-host,
+page .room-player-status-wait {
+  color: #ffda14;
+}
+
+page .room-invite-link,
+page .room-count-strong,
+page .uc-room-count-strong {
+  color: #ffda14;
+}
+
+page .room-setup,
+page .uc-room-card {
+  border-radius: 14rpx;
+  background: linear-gradient(180deg, #281a62 0%, #1b1242 100%);
+  border: 2rpx solid #0b061b;
+  box-shadow: 0 0 0 3rpx #ffda14, 0 0 0 6rpx #4502ff, 0 12rpx 0 6rpx rgba(0, 0, 0, 0.38);
+}
+
+page .pack-item {
+  border-radius: 8rpx;
+  border: 3rpx solid #0b061b;
+  box-shadow: 0 5rpx 0 rgba(8, 2, 26, 0.42);
+}
+
+page .pack-item:nth-child(4n+2) {
+  background: #ffda14;
+}
+
+page .pack-item:nth-child(4n) {
+  background: #e6fff5;
+}
+
+page .uc-start-btn,
+page .uc-create-btn,
+page .uc-again-btn {
+  background: linear-gradient(180deg, #8a6bff 0%, #4502ff 62%, #3700d6 100%);
+  color: #ffffff;
+  border: 2rpx solid #0b061b;
+  box-shadow: 0 8rpx 0 #20007a, inset 0 2rpx 0 rgba(255, 255, 255, 0.26);
+  text-shadow: 0 2rpx 0 rgba(20, 0, 80, 0.5);
+}
+
+/* 脑门贴贴 + 谁是卧底 结算页 */
+page .result-crown,
+page .final-crown,
+page .uc-result-emoji {
+  text-shadow: 0 5rpx 0 rgba(8, 2, 26, 0.45);
+}
+
+page .winner-card,
+page .dialog-card {
+  border-radius: 10rpx;
+  border: 3rpx solid #0b061b;
+  box-shadow: 0 8rpx 0 rgba(0, 0, 0, 0.45);
+}
+
+page .gain-num {
+  color: #3ddc97;
+  font-family: "Courier New", monospace;
+}
+
+page .result-section-head .overline {
+  color: #ffda14;
+}
+
+page .rv {
+  border-radius: 10rpx;
+  background: #1a1044;
+  border: 2rpx solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 5rpx 0 rgba(0, 0, 0, 0.38);
+}
+
+page .rv-winner {
+  background: #2c1686;
+  border-color: #ffda14;
+}
+
+page .rv-status {
+  border-radius: 5rpx;
+  border: 2rpx solid #0b061b;
+  color: #1a0e36 !important;
+}
+
+page .rv-status-win {
+  background: #ffda14;
+}
+
+page .rv-status-out {
+  background: #ff4d8d;
+}
+
+page .rv-status-miss {
+  background: #8f86b8;
+}
+
+page .scoreboard {
+  border-radius: 14rpx;
+  background: #1a1044;
+  border: 2rpx solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 7rpx 0 rgba(0, 0, 0, 0.4);
+}
+
+page .sb-row-me .sb-name,
+page .sb-row-me .sb-score,
+page .result-sub .final-score,
+page .final-score {
+  color: #ffda14;
+}
+
+/* 谁是卧底：首页 / 身份 / 描述 / 投票 / 结算 */
+page .uc-page .uc-title-accent,
+page .uc-title-accent {
+  color: #ffda14;
+}
+
+page .uc-kicker {
+  display: inline-block;
+  padding: 6rpx 14rpx;
+  border-radius: 6rpx;
+  background: #ffda14;
+  color: #1a0e36;
+  border: 2rpx solid #0b061b;
+  box-shadow: 0 4rpx 0 #8a6600;
+  font-size: 20rpx;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+page .uc-card {
+  border-radius: 10rpx;
+  border: 3rpx solid #0b061b;
+  box-shadow: 0 9rpx 0 rgba(8, 2, 26, 0.5);
+}
+
+page .uc-card-1 {
+  background: linear-gradient(160deg, #4502ff, #2b158c);
+}
+
+page .uc-card-2 {
+  background: linear-gradient(160deg, #ffda14, #f2b400);
+}
+
+page .uc-card-2 .uc-card-tag {
+  color: #1a0e36;
+  background: rgba(26, 14, 54, 0.12);
+}
+
+page .uc-card-3 {
+  background: #7c58ff;
+}
+
+page .uc-card-3 .uc-card-tag {
+  color: #ffffff;
+  background: rgba(8, 2, 26, 0.35);
+}
+
+page .uc-step-num {
+  border-radius: 6rpx;
+  background: #ffda14;
+  color: #1a0e36;
+  box-shadow: 0 3rpx 0 #8a6600;
+}
+
+page .uc-code-input,
+page .uc-desc-input {
+  border-radius: 10rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.26);
+  background: #120a32;
+  box-shadow: inset 0 4rpx 0 rgba(0, 0, 0, 0.3);
+}
+
+page .uc-demo-fill,
+page .uc-desc-word {
+  color: #ffda14;
+}
+
+/* 身份揭示 */
+page .reveal-card {
+  border-radius: 14rpx;
+  border: 3rpx solid #ffda14;
+  background: linear-gradient(180deg, #2c1c70 0%, #170f3e 100%);
+  box-shadow: 0 0 0 4rpx #ff4d8d, 0 0 0 8rpx #4502ff, 0 14rpx 0 8rpx rgba(0, 0, 0, 0.42);
+}
+
+page .reveal-role {
+  color: #ffda14;
+  text-shadow: 0 4rpx 0 rgba(8, 2, 26, 0.5);
+}
+
+page .reveal-role-hidden {
+  color: #4f4677;
+}
+
+page .reveal-word-box,
+page .uc-desc-word-card {
+  border-radius: 10rpx;
+  background: #2b1680;
+  border: 2rpx solid #ffda14;
+  box-shadow: 0 5rpx 0 rgba(0, 0, 0, 0.35);
+}
+
+page .uc-desc-page .card-base,
+page .uc-desc-box {
+  border-radius: 14rpx;
+  background: linear-gradient(180deg, #281a62 0%, #1b1242 100%);
+  border: 2rpx solid #0b061b;
+  box-shadow: 0 0 0 3rpx #ffda14, 0 0 0 6rpx #4502ff, 0 12rpx 0 6rpx rgba(0, 0, 0, 0.38);
+}
+
+/* 投票 */
+page .uc-vote-page .vote-my-desc {
+  border-radius: 10rpx;
+  background: #2b1680;
+  border: 2rpx solid #ffda14;
+  box-shadow: 0 5rpx 0 rgba(0, 0, 0, 0.35);
+}
+
+page .uc-vote-page .vote-item {
+  border-radius: 12rpx;
+  background: #1a1044;
+  border: 2rpx solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 5rpx 0 rgba(0, 0, 0, 0.38);
+}
+
+page .uc-vote-page .vote-item-on {
+  background: #2a1684;
+  border-color: #ffda14;
+}
+
+page .uc-vote-page .vote-check {
+  border-radius: 6rpx;
+}
+
+page .uc-vote-page .vote-check-on {
+  background: #ffda14;
+  border-color: #0b061b;
+  color: #1a0e36;
+}
+
+page .uc-vote-page .vote-submit,
+page .uc-vote-page .vote-submit-on {
+  background: linear-gradient(180deg, #8a6bff 0%, #4502ff 62%, #3700d6 100%);
+  color: #ffffff;
+  border: 2rpx solid #0b061b;
+  box-shadow: 0 8rpx 0 #20007a, inset 0 2rpx 0 rgba(255, 255, 255, 0.26);
+  text-shadow: 0 2rpx 0 rgba(20, 0, 80, 0.5);
+}
+
+/* 谁是卧底结算 */
+page .uc-result-hero {
+  border-radius: 14rpx;
+  border: 3rpx solid #ffda14;
+  background: linear-gradient(180deg, #2c1c70 0%, #170f3e 100%);
+  box-shadow: 0 0 0 4rpx #ff4d8d, 0 0 0 8rpx #4502ff, 0 14rpx 0 8rpx rgba(0, 0, 0, 0.42);
+}
+
+page .uc-result-word {
+  border-radius: 8rpx;
+  background: #103a32;
+  border: 2rpx solid #3ddc97;
+  box-shadow: 0 4rpx 0 rgba(0, 0, 0, 0.35);
+}
+
+page .uc-result-word-under {
+  background: #4a1268;
+  border-color: #ff4d8d;
+}
+
+page .uc-result-word-text {
+  color: #ffffff;
+}
+
+page .uc-reveal-item {
+  border-radius: 10rpx;
+  background: #1a1044;
+  border: 2rpx solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 5rpx 0 rgba(0, 0, 0, 0.38);
+}
+
+page .uc-reveal-under {
+  background: #331268;
+  border-color: #ff4d8d;
+}
+
+page .uc-reveal-chip {
+  border-radius: 5rpx;
+  border: 2rpx solid #0b061b;
+}
+
+page .uc-reveal-chip-civ {
+  background: #3ddc97;
+  color: #08251a;
+}
+
+page .uc-reveal-chip-under {
+  background: #ff4d8d;
+  color: #ffffff;
+}
+
+page .uc-reveal-chip-out {
+  background: #ffda14;
+  color: #1a0e36;
+}
+
+page .uc-vote-summary {
+  border-radius: 14rpx;
+  background: #1a1044;
+  border: 2rpx solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 7rpx 0 rgba(0, 0, 0, 0.4);
+}
+
+/* 账号与权限 */
+page .profile-card {
+  border-radius: 14rpx;
+  border: 3rpx solid #ffda14;
+  background: linear-gradient(180deg, #2c1c70 0%, #1a1044 100%);
+  box-shadow: 0 0 0 4rpx #ff4d8d, 0 0 0 8rpx #4502ff, 0 14rpx 0 8rpx rgba(0, 0, 0, 0.42);
+  margin: 0 8rpx 24rpx;
+}
+
+page .profile-avatar-img {
+  border-radius: 14rpx;
+  border: 3rpx solid #0b061b;
+}
+
+page .role-chip {
+  border-radius: 5rpx;
+  background: #ffda14;
+  color: #1a0e36;
+  border: 2rpx solid #0b061b;
+  box-shadow: 0 3rpx 0 #8a6600;
+}
+
+page .account-page .edit-card,
+page .account-page .info-card,
+page .account-page .perm-card {
+  border-radius: 14rpx;
+  background: linear-gradient(180deg, #281a62 0%, #1b1242 100%);
+  border: 2rpx solid #0b061b;
+  box-shadow: 0 7rpx 0 rgba(0, 0, 0, 0.4);
+}
+
+page .account-page .avatar-opt {
+  border-radius: 12rpx;
+  border: 3rpx solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4rpx 0 rgba(0, 0, 0, 0.38);
+}
+
+page .account-page .avatar-opt-on {
+  border-color: #ffda14;
+  box-shadow: 0 0 0 3rpx #ffda14, 0 7rpx 0 3rpx #8a6600;
+}
+
+page .wechat-avatar-btn {
+  border-radius: 999rpx;
+  border: 2rpx solid #0b061b;
+  background: #ffda14;
+  color: #1a0e36;
+  font-weight: 900;
+  box-shadow: 0 5rpx 0 #8a6600;
+}
+
+page .edit-input {
+  border-radius: 10rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.26);
+  background: #120a32;
+  box-shadow: inset 0 4rpx 0 rgba(0, 0, 0, 0.3);
+}
+
+page .field-label {
+  color: #ffda14;
+  font-weight: 900;
+}
+
+page .perm-icon {
+  color: #3ddc97;
+}
+
+page .admin-entry {
+  border-radius: 14rpx;
+  border: 2rpx solid #ffda14;
+  background: #2b1680;
+  box-shadow: 0 7rpx 0 rgba(0, 0, 0, 0.4);
+}
+
+/* 管理后台 */
+page .admin-page .admin-banner {
+  border-radius: 14rpx;
+  border: 3rpx solid #ffda14;
+  background: linear-gradient(135deg, #2f1b8a 0%, #170f3e 100%);
+  box-shadow: 0 0 0 4rpx #ff4d8d, 0 0 0 8rpx #4502ff, 0 14rpx 0 8rpx rgba(0, 0, 0, 0.42);
+  margin: 0 8rpx 26rpx;
+}
+
+page .admin-page .user-row {
+  border-radius: 12rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.16);
+  background: #1a1044;
+  box-shadow: 0 5rpx 0 rgba(0, 0, 0, 0.38);
+}
+
+page .admin-page .user-chip {
+  border-radius: 5rpx;
+  border: 2rpx solid #0b061b;
+  box-shadow: 0 3rpx 0 rgba(0, 0, 0, 0.35);
+}
+
+page .admin-page .action-btn {
+  border-radius: 999rpx;
+  border: 2rpx solid #0b061b;
+  box-shadow: 0 4rpx 0 rgba(0, 0, 0, 0.35);
+}
+
+page .admin-page .action-role {
+  background: #ffda14;
+  color: #1a0e36;
+}
+
+page .admin-page .action-ban {
+  background: #ff4d8d;
+  color: #ffffff;
+}
+
+page .admin-page .action-unban {
+  background: #3ddc97;
+  color: #08251a;
+}
+
+page .admin-page .admin-foot,
+page .admin-page .admin-tip {
+  border-radius: 10rpx;
 }

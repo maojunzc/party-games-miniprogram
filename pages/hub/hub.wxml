@@ -16,9 +16,13 @@
     </view>
     <view class="hub-hero-art">
       <view class="hub-hero-halo"></view>
+      <view class="hub-hero-ring"></view>
       <view class="hub-hero-avatar">
-        <pixel-avatar size="196" mood="happy" skin="{{avatar.skin}}" shirt="{{avatar.shirt}}" pants="{{avatar.pants}}" />
+        <pixel-face avatar-id="{{user.avatarId}}" size="172" radius="48" />
       </view>
+      <view class="hub-spark hub-spark-1"></view>
+      <view class="hub-spark hub-spark-2"></view>
+      <view class="hub-spark hub-spark-3"></view>
     </view>
   </view>
 

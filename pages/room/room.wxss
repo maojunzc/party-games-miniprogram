@@ -1,11 +1,182 @@
-.room-code {
-  font-size: 64rpx; font-weight: 800; letter-spacing: 12rpx;
-  color: #4a90d9; text-align: center; padding: 32rpx 0;
+.uc-room-page {
+  padding-bottom: 64rpx;
+  background:
+    radial-gradient(circle at 90% 4%, rgba(185, 156, 255, 0.18), transparent 34%),
+    linear-gradient(180deg, #211942 0%, #0f0b1c 74%);
 }
-.code-input {
-  background: #0f0f1a; border-radius: 16rpx; padding: 24rpx;
-  font-size: 44rpx; text-align: center; letter-spacing: 12rpx;
-  margin-bottom: 24rpx;
+
+.uc-room-code-chip {
+  flex-shrink: 0;
+  height: 64rpx;
+  padding: 0 20rpx;
+  border-radius: 22rpx;
+  border: 1rpx solid rgba(185, 156, 255, 0.3);
+  background: rgba(185, 156, 255, 0.14);
+  color: #d8c7ff;
+  font-size: 22rpx;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
 }
-.player-row { display: flex; align-items: center; padding: 16rpx 0; border-bottom: 1rpx solid rgba(255,255,255,0.05); }
-.player-row.empty { justify-content: center; border-bottom: none; padding: 32rpx 0; }
+
+.uc-room-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4rpx 4rpx 16rpx;
+}
+
+.uc-room-count {
+  font-size: 24rpx;
+  color: #a79fbe;
+  font-weight: 700;
+}
+
+.uc-room-count-strong {
+  color: #ffffff;
+  font-size: 28rpx;
+}
+
+.uc-room-count-sub {
+  font-size: 21rpx;
+  color: #8f86a7;
+}
+
+.uc-room-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -8rpx;
+}
+
+.uc-room-player {
+  width: calc(50% - 16rpx);
+  margin: 8rpx;
+  display: flex;
+  align-items: center;
+  padding: 18rpx 16rpx;
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+}
+
+.uc-room-player-me {
+  background: rgba(185, 156, 255, 0.1);
+  border-color: rgba(185, 156, 255, 0.32);
+}
+
+.uc-room-player-info {
+  margin-left: 14rpx;
+  min-width: 0;
+  flex: 1;
+}
+
+.uc-room-player-name {
+  font-size: 24rpx;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.uc-room-player-status {
+  margin-top: 4rpx;
+  font-size: 19rpx;
+  color: #62e6c0;
+  font-weight: 600;
+}
+
+.uc-room-player-status-host {
+  color: #ffd257;
+}
+
+.uc-room-invite {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18rpx 4rpx 8rpx;
+}
+
+.uc-room-invite-text {
+  font-size: 21rpx;
+  color: #a79fbe;
+}
+
+.uc-room-invite-link {
+  font-size: 22rpx;
+  color: #ffd257;
+  font-weight: 800;
+  padding: 8rpx 0 8rpx 16rpx;
+}
+
+.uc-room-card {
+  margin-top: 12rpx;
+  padding: 4rpx 24rpx;
+  border-radius: 34rpx;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+}
+
+.uc-room-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.07);
+}
+
+.uc-room-row:last-child {
+  border-bottom: none;
+}
+
+.uc-room-label {
+  font-size: 24rpx;
+  color: #a79fbe;
+}
+
+.uc-room-value {
+  font-size: 23rpx;
+  font-weight: 700;
+  color: #fff8ec;
+  text-align: right;
+  margin-left: 20rpx;
+}
+
+.uc-room-cta {
+  margin-top: 26rpx;
+}
+
+.uc-start-btn {
+  background: #b99cff;
+  color: #21143d;
+  box-shadow: 0 18rpx 40rpx -18rpx rgba(185, 156, 255, 0.65);
+}
+
+.uc-room-note {
+  margin-top: 14rpx;
+  text-align: center;
+  font-size: 20rpx;
+  color: #837a9d;
+  line-height: 1.5;
+}
+
+.uc-room-role-note {
+  margin-top: 22rpx;
+  padding: 22rpx 24rpx;
+  border-radius: 26rpx;
+  border: 1rpx dashed rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+}
+
+.uc-room-role-title {
+  font-size: 22rpx;
+  font-weight: 800;
+  color: #d8c7ff;
+  margin-bottom: 6rpx;
+}
+
+.uc-room-role-desc {
+  font-size: 20rpx;
+  line-height: 1.65;
+  color: #8f86a7;
+}

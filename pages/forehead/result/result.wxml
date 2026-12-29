@@ -1,0 +1,85 @@
+<view class="result-page">
+  <view class="result-nav">
+    <view class="icon-btn" bindtap="goHub">←</view>
+    <view class="result-nav-title">
+      <block wx:if="{{isFinal}}">本局结算<text class="nav-title-sub">共 {{totalRounds}} 回合</text></block>
+      <block wx:else>第 {{round}} 回合结算<text class="nav-title-sub">{{isMeWinner ? '这一局你拿下皇冠' : '下回合还有机会'}}</text></block>
+    </view>
+    <view class="result-nav-space"></view>
+  </view>
+
+  <!-- 单回合结算 -->
+  <block wx:if="{{!isFinal}}">
+    <view class="result-hero">
+      <view class="result-crown">👑</view>
+      <view class="result-headline">{{roundHeadline}}</view>
+      <view class="result-sub">{{roundSub}}</view>
+      <view class="winner-row">
+        <view class="winner-card {{isMeWinner ? 'winner-card-yellow' : ''}}">
+          <text class="winner-emoji">{{roundWinnerCard.emoji}}</text>
+          <text class="winner-name">{{roundWinnerCard.name}}</text>
+        </view>
+        <view class="gain-box">
+          <view class="gain-num">+{{roundGain}}<text class="gain-unit">分</text></view>
+          <view class="gain-detail">基础 {{roundBase}} 分</view>
+          <view class="gain-detail">效率奖励 +{{roundBonus}}（剩 {{roundRemaining}} 张候选）</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="result-section-head">
+      <text class="overline">翻开所有人的脑门</text>
+      <text class="result-section-note">本回合脑门卡已全部揭晓</text>
+    </view>
+    <view class="reveal-grid">
+      <view wx:for="{{reveal}}" wx:key="seat" class="rv {{item.isWinner ? 'rv-winner' : ''}}">
+        <text class="rv-emoji">{{item.emoji}}</text>
+        <text class="rv-name">{{item.name}}</text>
+        <text class="rv-label">{{item.cardName}}</text>
+        <text class="rv-status rv-status-{{item.statusClass}}">{{item.statusLabel}}</text>
+      </view>
+    </view>
+
+    <view class="scoreboard">
+      <view wx:for="{{leaderboard}}" wx:key="seat" class="sb-row {{item.isMe ? 'sb-row-me' : ''}}">
+        <pixel-face avatar-id="{{item.avatarId}}" size="44" radius="14" />
+        <text class="sb-name">{{item.name}}</text>
+        <text class="sb-crowns">{{item.crowns}}</text>
+        <text class="sb-score">{{item.score}}</text>
+      </view>
+    </view>
+
+    <view class="result-cta">
+      <view class="btn btn-primary btn-lg" bindtap="onPrimary">{{primaryText}} <text class="btn-arrow">→</text></view>
+      <view class="btn btn-ghost btn-md result-hub-btn" bindtap="goHub">结束并返回玩法大厅</view>
+    </view>
+  </block>
+
+  <!-- 本局结算 -->
+  <block wx:else>
+    <view class="final-hero">
+      <view class="final-avatar-wrap">
+        <view class="final-crown">👑</view>
+        <pixel-face avatar-id="{{champion.avatarId}}" size="144" radius="44" />
+      </view>
+      <view class="final-kicker">本局冠军</view>
+      <view class="final-title">{{champion.isMe ? '你赢麻了！' : champion.name + ' 拿下本局'}}</view>
+      <view class="final-sub">{{champion.isMe ? '全桌的信息差都没难住你。' : '输赢不重要，下回合把皇冠抢回来。'}} 积分 <text class="final-score">{{champion.score}}</text></view>
+    </view>
+
+    <view class="scoreboard final-board">
+      <view wx:for="{{leaderboard}}" wx:key="seat" class="sb-row {{item.isMe ? 'sb-row-me' : ''}}">
+        <text class="sb-rank">{{item.rank}}</text>
+        <pixel-face avatar-id="{{item.avatarId}}" size="44" radius="14" />
+        <text class="sb-name">{{item.name}}</text>
+        <text class="sb-crowns">{{item.crowns}}</text>
+        <text class="sb-score">{{item.score}}</text>
+      </view>
+    </view>
+
+    <view class="result-cta">
+      <view class="btn btn-primary btn-lg" bindtap="onPlayAgain">再来一局 <text class="btn-arrow">→</text></view>
+      <view class="btn btn-ghost btn-md result-hub-btn" bindtap="goHub">返回玩法大厅</view>
+    </view>
+  </block>
+</view>

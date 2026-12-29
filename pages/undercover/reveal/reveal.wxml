@@ -1,23 +1,28 @@
-<view class="container">
-  <view class="card reveal-card">
-    <view class="muted">你的身份</view>
-    <view class="role-badge {{revealed ? '' : 'hidden'}}">
-      {{revealed ? roleText : '???'}}
-    </view>
-
-    <view class="word-box" wx:if="{{revealed}}">
-      <view class="muted">你的词语</view>
-      <view class="word">{{myWord}}</view>
-    </view>
-
-    <pixel-avatar size="280" mood="{{revealed ? 'happy' : 'idle'}}" />
-
-    <button class="btn-primary" bindtap="toggleReveal" wx:if="{{!revealed}}" style="margin-top:24rpx;">
-      点击查看我的身份
-    </button>
-    <button class="btn-primary" bindtap="goDescribe" wx:if="{{revealed}}" style="margin-top:24rpx;">
-      我记住了，开始描述
-    </button>
+<view class="page uc-reveal-page">
+  <view class="nav-row">
+    <view class="icon-btn" bindtap="goBack">←</view>
+    <view class="nav-title">查看身份<text class="nav-title-sub">谁是卧底 · 保密</text></view>
+    <view class="uc-nav-space"></view>
   </view>
-  <view class="muted" style="text-align:center;">保密！只有你自己知道身份与词语</view>
+
+  <view class="reveal-card">
+    <view class="reveal-overline">你的身份</view>
+    <view class="reveal-role {{revealed ? '' : 'reveal-role-hidden'}}">{{revealed ? roleText : '???'}}</view>
+
+    <view wx:if="{{revealed}}" class="reveal-word-box">
+      <view class="reveal-word-label">你的词语</view>
+      <view class="reveal-word">{{myWord}}</view>
+      <view class="reveal-tip">{{roleTip}}</view>
+    </view>
+    <view wx:else class="reveal-hidden-tip">点击下方按钮查看身份和词语，小心别让朋友看到屏幕。</view>
+
+    <view class="reveal-avatar-wrap">
+      <pixel-face avatar-id="{{0}}" size="160" radius="48" />
+    </view>
+
+    <view wx:if="{{!revealed}}" class="btn btn-primary btn-lg reveal-btn" bindtap="toggleReveal">点击查看我的身份</view>
+    <view wx:if="{{revealed}}" class="btn btn-primary btn-lg reveal-btn" bindtap="goDescribe">我记住了，开始描述 <text class="btn-arrow">→</text></view>
+  </view>
+
+  <view class="reveal-foot">保密！只有你自己知道身份与词语</view>
 </view>

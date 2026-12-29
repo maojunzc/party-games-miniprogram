@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "pixel-face": "/components/pixel-face/pixel-face"
+  },
+  "navigationBarTitleText": "管理后台"
+}

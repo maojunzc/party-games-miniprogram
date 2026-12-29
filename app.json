@@ -1,19 +1,26 @@
 {
   "pages": [
-    "pages/index/index",
-    "pages/lobby/lobby",
+    "pages/login/login",
+    "pages/hub/hub",
+    "pages/account/account",
+    "pages/admin/admin",
+    "pages/undercover/home/home",
     "pages/room/room",
     "pages/undercover/reveal/reveal",
     "pages/undercover/describe/describe",
     "pages/undercover/vote/vote",
-    "pages/undercover/result/result"
+    "pages/undercover/result/result",
+    "pages/forehead/home/home",
+    "pages/forehead/room/room",
+    "pages/forehead/game/game",
+    "pages/forehead/result/result"
   ],
   "window": {
     "backgroundTextStyle": "light",
-    "navigationBarBackgroundColor": "#1a1a2e",
+    "navigationBarBackgroundColor": "#161128",
     "navigationBarTitleText": "派对玩咖",
     "navigationBarTextStyle": "white",
-    "backgroundColor": "#0f0f1a"
+    "backgroundColor": "#0f0b1c"
   },
   "style": "v2",
   "sitemapLocation": "sitemap.json",

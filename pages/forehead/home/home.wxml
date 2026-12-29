@@ -1,0 +1,82 @@
+<view class="fh-page">
+  <view class="fh-top">
+    <view class="fh-top-left">
+      <view class="icon-btn" bindtap="goBack">←</view>
+      <view class="brand-row"><view class="brand-mark"></view>派对玩咖<view class="pill pill-yellow fh-pill">脑门贴贴</view></view>
+    </view>
+    <view class="icon-btn" bindtap="openRules">?</view>
+  </view>
+
+  <view class="fh-hero">
+    <view class="fh-kicker">2–8 人 · 5 回合 · 约 10 分钟</view>
+    <view class="fh-title">脑门<text class="fh-title-accent">贴贴</text></view>
+    <view class="fh-sub">全桌都知道你是什么，<view>除了你自己。</view></view>
+    <view class="fh-deck">
+      <view class="fh-card fh-card-1"><text class="fh-card-emoji">🐼</text><text class="fh-card-tag">熊猫</text></view>
+      <view class="fh-card fh-card-2"><text class="fh-card-emoji">🍓</text><text class="fh-card-tag">草莓</text></view>
+      <view class="fh-card fh-card-3"><text class="fh-card-emoji">🚀</text><text class="fh-card-tag">火箭</text></view>
+      <view class="fh-card fh-card-4"><text class="fh-card-q">?</text><text class="fh-card-tag fh-card-tag-light">这是你</text></view>
+    </view>
+  </view>
+
+  <view class="fh-actions">
+    <view class="btn btn-primary btn-lg" bindtap="onCreate">创建房间 <text class="btn-arrow">→</text></view>
+    <view class="btn btn-ghost btn-lg fh-join-btn" bindtap="openJoin">加入房间</view>
+  </view>
+
+  <view class="fh-howto">
+    <view class="fh-howto-item"><text class="fh-howto-strong">看别人</text> → 他们脑门上的牌</view>
+    <view class="fh-howto-item"><text class="fh-howto-strong">问问题</text> → 是或否</view>
+    <view class="fh-howto-item"><text class="fh-howto-strong">抢答</text> → 猜自己的牌</view>
+  </view>
+
+  <view class="fh-foot">线下聚会 · 每人一部手机 · 口头问答</view>
+  <view class="fh-sim-note">本地测试版：你是房主，其他 3 位朋友由脚本扮演；正式版为真人各自手机进房。</view>
+
+  <!-- 加入房间 -->
+  <view class="overlay" wx:if="{{showJoin}}">
+    <view class="overlay-backdrop" bindtap="closeJoin"></view>
+    <view class="sheet">
+      <view class="sheet-grab"></view>
+      <view class="sheet-head">
+        <view>
+          <view class="sheet-title">加入房间</view>
+          <view class="sheet-sub">输入朋友屏幕上的 6 位房间号，立刻入座。</view>
+        </view>
+        <view class="sheet-close" bindtap="closeJoin">×</view>
+      </view>
+      <view class="fh-code-row">
+        <input class="fh-code-input" type="number" maxlength="6" placeholder="6 位房间号" placeholder-class="fh-input-ph" value="{{codeInput}}" bindinput="onCodeInput" />
+        <view class="fh-code-btn btn btn-yellow btn-md" bindtap="confirmJoin">加入</view>
+      </view>
+      <view class="fh-join-error" wx:if="{{joinError}}">{{joinError}}</view>
+      <view class="fh-demo-row">
+        <text class="fh-demo-text">演示房间号：{{demoCode}}</text>
+        <text class="fh-demo-fill" bindtap="fillDemoCode">填入 {{demoCode}}</text>
+      </view>
+      <view class="sheet-sub">本地测试版会直接进入同一个模拟房间，其他 3 位朋友由脚本扮演。</view>
+    </view>
+  </view>
+
+  <!-- 玩法规则 -->
+  <view class="overlay" wx:if="{{showRules}}">
+    <view class="overlay-backdrop" bindtap="closeRules"></view>
+    <view class="sheet">
+      <view class="sheet-grab"></view>
+      <view class="sheet-head">
+        <view>
+          <view class="sheet-title">脑门贴贴怎么玩</view>
+          <view class="sheet-sub">2–8 人，每人一张自己看不见的脑门卡，先猜中自己卡的人拿皇冠。</view>
+        </view>
+        <view class="sheet-close" bindtap="closeRules">×</view>
+      </view>
+      <view class="rules-list">
+        <view class="rule-item"><view class="rule-num">1</view><view class="rule-text"><text class="strong">看别人，不看自己。</text>每人从 24 张公共候选里抽 1 张卡；你能看到所有朋友的卡，自己的只显示问号。</view></view>
+        <view class="rule-item"><view class="rule-num">2</view><view class="rule-text"><text class="strong">轮流问一个是非问题。</text>轮到谁，谁口头问一个只能用「是 / 否」回答的问题；每回合限问 1 个。</view></view>
+        <view class="rule-item"><view class="rule-num">3</view><view class="rule-text"><text class="strong">按回答翻牌。</text>把和回答冲突的候选卡翻掉；模板问题会自动标注冲突卡，也可以手动点任意卡翻掉或恢复。</view></view>
+        <view class="rule-item"><view class="rule-num">4</view><view class="rule-text"><text class="strong">锁定答案或结束回合。</text>猜对立即拿下本回合；猜错直接出局，轮到下一位。</view></view>
+        <view class="rule-item"><view class="rule-num">5</view><view class="rule-text"><text class="strong">得分 = 100 +（24 − 剩余候选数）× 5。</text>猜中时最多 215 分；5 回合后累计积分最高者获胜。</view></view>
+      </view>
+    </view>
+  </view>
+</view>

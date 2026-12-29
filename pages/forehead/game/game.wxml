@@ -1,0 +1,206 @@
+<view class="game-page">
+  <view class="game-nav">
+    <view class="icon-btn" bindtap="goBack">←</view>
+    <view class="game-nav-title">第 {{round}} / {{totalRounds}} 回合</view>
+    <view class="icon-btn" bindtap="openRules">?</view>
+  </view>
+
+  <view class="score-strip">
+    <view wx:for="{{scoreStrip}}" wx:key="seat" class="score-p {{item.active ? 'score-p-active' : ''}}">
+      <pixel-face avatar-id="{{item.avatarId}}" size="44" radius="14" />
+      <view class="score-meta">
+        <view class="score-name">{{item.name}}</view>
+        <view class="score-num">{{item.score}}</view>
+      </view>
+      <view wx:if="{{item.crowns > 0}}" class="score-crown">👑{{item.crowns}}</view>
+    </view>
+  </view>
+
+  <view class="prompt-bar prompt-{{prompt.tone}}">
+    <view wx:if="{{prompt.badge}}" class="prompt-badge prompt-badge-{{prompt.badgeClass}}">{{prompt.badge}}</view>
+    <view class="prompt-copy">
+      <view class="prompt-title">{{prompt.title}}</view>
+      <view class="prompt-sub">{{prompt.sub}}</view>
+    </view>
+    <view wx:if="{{prompt.dots}}" class="dots">
+      <view class="dot"></view><view class="dot"></view><view class="dot"></view>
+    </view>
+    <view wx:if="{{prompt.hasSuggest}}" class="prompt-apply" catchtap="onApplySuggest">排除 {{prompt.suggestCount}} 张</view>
+  </view>
+
+  <view class="opp-section">
+    <view class="opp-head">
+      <text class="opp-head-label">别人脑门上的牌 · 你全看得见</text>
+      <text class="opp-head-hint">{{actionMode === 'waiting' ? '观战中' : '别让他们看到你的屏幕'}}</text>
+    </view>
+    <view class="opp-row">
+      <view wx:for="{{opponents}}" wx:key="seat" class="opp {{item.active ? 'opp-active' : ''}}">
+        <pixel-face avatar-id="{{item.avatarId}}" size="44" radius="14" />
+        <view class="opp-meta">
+          <view class="opp-name">{{item.short}}</view>
+          <view class="opp-card"><text class="opp-emoji">{{item.emoji}}</text>{{item.cardName}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="board-panel">
+    <view class="board-head">
+      <view class="my-forehead">
+        <view class="q-card">?</view>
+        <view>
+          <view class="overline">我的脑门</view>
+          <view class="my-forehead-text">全场只有我自己看不到</view>
+        </view>
+      </view>
+      <view class="cand-count">
+        <view class="cand-num">{{remaining}}</view>
+        <view class="cand-label">张候选 / 共 24</view>
+      </view>
+    </view>
+    <view class="board-tip">{{boardTip}}</view>
+
+    <view class="card-grid">
+      <view wx:for="{{cards}}" wx:key="id" class="tile {{item.out ? 'tile-out' : ''}} {{item.suggested ? 'tile-suggest' : ''}}" data-id="{{item.id}}" bindtap="onTapCard">
+        <text class="tile-emoji">{{item.emoji}}</text>
+        <text class="tile-name">{{item.name}}</text>
+        <view wx:if="{{item.suggested}}" class="tile-flag">排除</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="action-bar">
+    <block wx:if="{{actionMode === 'idle'}}">
+      <view class="btn btn-primary action-main" bindtap="openAsk">提问 💬</view>
+      <view class="btn btn-ghost action-sub" bindtap="openGuess">直接猜</view>
+    </block>
+    <block wx:elif="{{actionMode === 'decide'}}">
+      <view class="btn btn-primary action-main" bindtap="openGuess">我猜是… 🔒</view>
+      <view class="btn btn-ghost action-sub" bindtap="onEndTurn">结束回合</view>
+    </block>
+    <block wx:elif="{{actionMode === 'answering'}}">
+      <view class="action-waiting"><view class="dot"></view><view class="dot"></view><view class="dot"></view> 听大家回答中…</view>
+    </block>
+    <block wx:else>
+      <view class="action-waiting">{{waitingName}} 的回合</view>
+    </block>
+  </view>
+
+  <!-- 提问面板 -->
+  <view class="overlay" wx:if="{{sheet === 'ask'}}">
+    <view class="overlay-backdrop" bindtap="closeSheet"></view>
+    <view class="sheet">
+      <view class="sheet-grab"></view>
+      <view class="sheet-head">
+        <view>
+          <view class="sheet-title">选一个问题问大家</view>
+          <view class="sheet-sub">只能用「是 / 否」回答。每回合只能问 1 个，问完可以排除再猜。</view>
+        </view>
+        <view class="sheet-close" bindtap="closeSheet">×</view>
+      </view>
+      <view class="q-list">
+        <view wx:for="{{questions}}" wx:key="id" class="q-item" data-key="{{item.id}}" bindtap="onPickQuestion">
+          <view class="q-ico">{{item.icon}}</view>
+          <view class="q-txt">
+            <view class="q-text">{{item.text}}</view>
+            <view class="q-hint">{{item.hint}}</view>
+          </view>
+          <text class="q-arrow">›</text>
+        </view>
+        <view class="q-item q-item-verbal" data-key="verbal" bindtap="onPickQuestion">
+          <view class="q-ico">💬</view>
+          <view class="q-txt">
+            <view class="q-text">口头自由提问</view>
+            <view class="q-hint">自己组织问题，按回答手动翻牌（不自动标注）</view>
+          </view>
+          <text class="q-arrow">›</text>
+        </view>
+      </view>
+      <view class="sheet-note">面对面玩时直接开口问；系统会按卡牌属性自动标注冲突候选，一键即可排除。</view>
+    </view>
+  </view>
+
+  <!-- 猜答案面板 -->
+  <view class="overlay" wx:if="{{sheet === 'guess'}}">
+    <view class="overlay-backdrop" bindtap="closeSheet"></view>
+    <view class="sheet">
+      <view class="sheet-grab"></view>
+      <view class="sheet-head">
+        <view>
+          <view class="sheet-title">你脑门上是什么？</view>
+          <view class="sheet-sub">还剩 {{guessCards.length || remaining}} 张候选。锁定后不能改；猜错本回合直接出局。</view>
+        </view>
+        <view class="sheet-close" bindtap="closeSheet">×</view>
+      </view>
+
+      <view wx:if="{{guessCards.length > 0}}" class="guess-grid">
+        <view wx:for="{{guessCards}}" wx:key="id" class="guess-item {{item.selected ? 'guess-item-on' : ''}}" data-id="{{item.id}}" bindtap="onSelectGuess">
+          <text class="guess-emoji">{{item.emoji}}</text>
+          <text class="guess-name">{{item.name}}</text>
+          <view wx:if="{{item.selected}}" class="guess-check">✓</view>
+        </view>
+      </view>
+      <view wx:else class="guess-empty">
+        <view class="guess-empty-title">候选已经一张不剩了</view>
+        <view class="guess-empty-desc">可能是你把正确的卡也翻掉了。关闭后点已排除的卡片可以恢复，再回来锁定答案。</view>
+      </view>
+
+      <view class="guess-error" wx:if="{{guessError}}">{{guessError}}</view>
+      <view class="btn {{selectedGuess ? 'btn-primary' : 'btn-primary btn-disabled'}} btn-md guess-confirm" bindtap="onConfirmGuess">
+        {{selectedGuess ? '锁定答案' : '先选一张卡'}}
+      </view>
+      <view class="sheet-note">小提示：剩余候选越少，猜中得分越高。满分 215（100 基础 + 115 效率奖励）。</view>
+    </view>
+  </view>
+
+  <!-- 规则面板 -->
+  <view class="overlay" wx:if="{{sheet === 'rules'}}">
+    <view class="overlay-backdrop" bindtap="closeSheet"></view>
+    <view class="sheet">
+      <view class="sheet-grab"></view>
+      <view class="sheet-head">
+        <view>
+          <view class="sheet-title">脑门贴贴怎么玩</view>
+          <view class="sheet-sub">2–8 人，每人一张自己看不见的脑门卡。</view>
+        </view>
+        <view class="sheet-close" bindtap="closeSheet">×</view>
+      </view>
+      <view class="rules-list">
+        <view class="rule-item"><view class="rule-num">1</view><view class="rule-text"><text class="strong">看别人，不看自己。</text>你能看到其他玩家的脑门卡，自己的只显示问号。</view></view>
+        <view class="rule-item"><view class="rule-num">2</view><view class="rule-text"><text class="strong">每回合问一个是非问题。</text>问完按回答翻掉冲突候选，模板问题可以一键排除。</view></view>
+        <view class="rule-item"><view class="rule-num">3</view><view class="rule-text"><text class="strong">锁定答案或结束回合。</text>猜对立刻拿皇冠；猜错出局，其他玩家继续。</view></view>
+        <view class="rule-item"><view class="rule-num">4</view><view class="rule-text"><text class="strong">得分 = 100 +（24 − 剩余候选数）× 5。</text>5 回合后累计积分最高者获胜。</view></view>
+      </view>
+      <view class="sheet-note">当前为本地模拟：其他玩家由脚本扮演，模板问题的答案按你的脑门卡属性自动给出。</view>
+    </view>
+  </view>
+
+  <!-- 答对 / 答错弹窗 -->
+  <view class="overlay overlay-center" wx:if="{{dialog}}">
+    <view class="overlay-backdrop"></view>
+    <view class="game-dialog">
+      <block wx:if="{{dialog === 'correct'}}">
+        <view class="dialog-emoji">👑</view>
+        <view class="dialog-title">答对了！</view>
+        <view class="dialog-desc">你的脑门卡是「{{dialogCard.emoji}} {{dialogCard.name}}」</view>
+        <view class="dialog-card dialog-card-yellow">
+          <text class="dialog-card-emoji">{{dialogCard.emoji}}</text>
+          <text class="dialog-card-name">{{dialogCard.name}}</text>
+        </view>
+        <view class="dialog-desc dialog-desc-strong">基础 100 + 效率奖励 {{dialogBonus}}（剩 {{dialogRemaining}} 张候选）</view>
+        <view class="btn btn-primary btn-md dialog-btn" bindtap="onDialogCorrect">收下皇冠 +{{dialogGain}}</view>
+      </block>
+      <block wx:else>
+        <view class="dialog-emoji">💥</view>
+        <view class="dialog-title">砰！猜错了</view>
+        <view class="dialog-desc">你锁定了「{{dialogGuessedName}}」，但脑门上其实是「{{dialogCard.emoji}} {{dialogCard.name}}」</view>
+        <view class="dialog-card">
+          <text class="dialog-card-emoji">{{dialogCard.emoji}}</text>
+          <text class="dialog-card-name">{{dialogCard.name}}</text>
+        </view>
+        <view class="dialog-desc">本回合出局，其他玩家继续抢答。</view>
+        <view class="btn btn-primary btn-md dialog-btn" bindtap="onDialogWrong">看看谁赢了</view>
+      </block>
+    </view>
+  </view>
+</view>

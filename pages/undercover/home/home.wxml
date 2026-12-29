@@ -1,0 +1,79 @@
+<view class="uc-page">
+  <view class="uc-top">
+    <view class="uc-top-left">
+      <view class="icon-btn" bindtap="goBack">←</view>
+      <view class="brand-row"><view class="brand-mark"></view>派对玩咖<view class="pill uc-pill">谁是卧底</view></view>
+    </view>
+    <view class="icon-btn" bindtap="openRules">?</view>
+  </view>
+
+  <view class="uc-hero">
+    <view class="uc-kicker">3–8 人 · 描述 + 投票 · 约 8 分钟</view>
+    <view class="uc-title">谁是<text class="uc-title-accent">卧底</text></view>
+    <view class="uc-sub">平民和卧底拿到相近的词，<view>一句话描述，投票找出卧底。</view></view>
+    <view class="uc-cards">
+      <view class="uc-card uc-card-1"><text class="uc-card-emoji">🕵️</text><text class="uc-card-tag">卧底</text></view>
+      <view class="uc-card uc-card-2"><text class="uc-card-emoji">🍵</text><text class="uc-card-tag">平民词</text></view>
+      <view class="uc-card uc-card-3"><text class="uc-card-emoji">❓</text><text class="uc-card-tag">白板</text></view>
+    </view>
+  </view>
+
+  <view class="uc-actions">
+    <view class="btn btn-primary btn-lg uc-create-btn" bindtap="onCreate">创建房间 <text class="btn-arrow">→</text></view>
+    <view class="btn btn-ghost btn-lg uc-join-btn" bindtap="openJoin">加入房间</view>
+  </view>
+
+  <view class="uc-steps">
+    <view class="uc-step"><text class="uc-step-num">1</text>看身份</view>
+    <view class="uc-step"><text class="uc-step-num">2</text>描述词语</view>
+    <view class="uc-step"><text class="uc-step-num">3</text>投票找出卧底</view>
+  </view>
+
+  <view class="uc-foot">本局为 4 人本地演示：你 + 3 位脚本朋友，系统随机分配卧底</view>
+
+  <!-- 加入房间 -->
+  <view class="overlay" wx:if="{{showJoin}}">
+    <view class="overlay-backdrop" bindtap="closeJoin"></view>
+    <view class="sheet">
+      <view class="sheet-grab"></view>
+      <view class="sheet-head">
+        <view>
+          <view class="sheet-title">加入房间</view>
+          <view class="sheet-sub">输入朋友屏幕上的 6 位房间号，立刻入座。</view>
+        </view>
+        <view class="sheet-close" bindtap="closeJoin">×</view>
+      </view>
+      <view class="uc-code-row">
+        <input class="uc-code-input" type="number" maxlength="6" placeholder="6 位房间号" placeholder-class="uc-input-ph" value="{{codeInput}}" bindinput="onCodeInput" />
+        <view class="uc-code-btn btn btn-yellow btn-md" bindtap="confirmJoin">加入</view>
+      </view>
+      <view class="uc-join-error" wx:if="{{joinError}}">{{joinError}}</view>
+      <view class="uc-demo-row">
+        <text class="uc-demo-text">演示房间号：{{demoCode}}</text>
+        <text class="uc-demo-fill" bindtap="fillDemoCode">填入 {{demoCode}}</text>
+      </view>
+      <view class="sheet-sub">本地测试版会直接进入 4 人模拟房间，由你继续操作完成整局。</view>
+    </view>
+  </view>
+
+  <!-- 规则 -->
+  <view class="overlay" wx:if="{{showRules}}">
+    <view class="overlay-backdrop" bindtap="closeRules"></view>
+    <view class="sheet">
+      <view class="sheet-grab"></view>
+      <view class="sheet-head">
+        <view>
+          <view class="sheet-title">谁是卧底怎么玩</view>
+          <view class="sheet-sub">4 人演示局：3 名平民 + 1 名卧底，随机分配。</view>
+        </view>
+        <view class="sheet-close" bindtap="closeRules">×</view>
+      </view>
+      <view class="rules-list">
+        <view class="rule-item"><view class="rule-num">1</view><view class="rule-text"><text class="strong">查看身份：</text>你会拿到自己的身份与词语，不要给别人看到。</view></view>
+        <view class="rule-item"><view class="rule-num">2</view><view class="rule-text"><text class="strong">一句话描述：</text>描述自己的词，不能直接说出词语。其他朋友也会给出描述。</view></view>
+        <view class="rule-item"><view class="rule-num">3</view><view class="rule-text"><text class="strong">投票表决：</text>根据所有人的描述投票给最可疑的人。</view></view>
+        <view class="rule-item"><view class="rule-num">4</view><view class="rule-text"><text class="strong">结算：</text>票数最高者出局；卧底出局则平民获胜，否则卧底获胜。</view></view>
+      </view>
+    </view>
+  </view>
+</view>

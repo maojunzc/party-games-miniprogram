@@ -1,0 +1,3 @@
+<view class="pf" style="width:{{size}}rpx;height:{{size}}rpx;border-radius:{{radius}}rpx;">
+  <view wx:for="{{cells}}" wx:key="id" class="pf-cell" style="background:{{item.color}};"></view>
+</view>

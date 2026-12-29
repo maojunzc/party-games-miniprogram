@@ -1,0 +1,2168 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>脑门贴贴 · 可点击原型</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  :root {
+    --ink: #0c0917;
+    --panel: #161128;
+    --panel-2: #211a3a;
+    --stroke: rgba(255, 255, 255, .11);
+    --cream: #fff4de;
+    --cream-2: #f4e5c7;
+    --paper-ink: #241a33;
+    --text: #fff8ec;
+    --muted: #aaa1c0;
+    --coral: #ff6b5e;
+    --coral-deep: #d9463b;
+    --yellow: #ffd257;
+    --mint: #62e6c0;
+    --violet: #b99cff;
+    --sky: #75baff;
+    --phone-w: 390px;
+    --font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(900px 600px at 12% -10%, rgba(255, 107, 94, .23), transparent 60%),
+      radial-gradient(800px 600px at 95% 105%, rgba(185, 156, 255, .2), transparent 62%),
+      #0b0815;
+    color: var(--text);
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+  .stage {
+    width: min(1180px, 100%);
+    margin: 0 auto;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(300px, 1fr) auto;
+    gap: clamp(24px, 5vw, 72px);
+    align-items: center;
+    padding: 28px 40px;
+  }
+
+  /* ---------- side rail ---------- */
+  .rail { max-width: 430px; }
+  .rail-brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-size: 12px; font-weight: 800; letter-spacing: .14em;
+    color: var(--yellow); text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  .rail-brand i { width: 9px; height: 9px; border-radius: 3px; background: var(--coral); display: inline-block; transform: rotate(12deg); }
+  .rail h1 {
+    margin: 0 0 14px;
+    font-size: clamp(44px, 5.2vw, 68px);
+    line-height: .98; letter-spacing: -.04em; font-weight: 900;
+  }
+  .rail h1 span { color: var(--yellow); }
+  .rail-sub { margin: 0; color: #cfc7e3; font-size: 16px; line-height: 1.75; }
+  .rail-sub b { color: var(--text); }
+  .rail-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 26px; }
+  .rail-tags span {
+    padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: rgba(255, 255, 255, .07); border: 1px solid var(--stroke); color: #d8d0ec;
+  }
+  .rail-steps { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 2px; }
+  .rail-steps li {
+    display: flex; align-items: center; gap: 12px; padding: 8px 11px;
+    border-radius: 12px; color: #7f7698; font-size: 13px; font-weight: 600;
+    transition: background .2s, color .2s;
+  }
+  .rail-steps li .n {
+    width: 22px; height: 22px; display: grid; place-items: center; border-radius: 8px;
+    background: rgba(255, 255, 255, .06); font-size: 11px; font-variant-numeric: tabular-nums;
+  }
+  .rail-steps li.done { color: #b9b0cf; }
+  .rail-steps li.done .n { background: rgba(98, 230, 192, .16); color: var(--mint); }
+  .rail-steps li.current { background: rgba(255, 210, 87, .1); color: var(--text); }
+  .rail-steps li.current .n { background: var(--yellow); color: #221a33; }
+  .rail-note {
+    border-top: 1px solid var(--stroke); padding-top: 18px;
+    font-size: 12px; line-height: 1.75; color: #978dae;
+  }
+  .rail-note b { color: #d9d0eb; font-weight: 700; }
+  .rail-actions { display: flex; gap: 10px; margin-top: 18px; }
+  .rail-btn {
+    border: 1px solid var(--stroke); background: rgba(255, 255, 255, .05);
+    color: #e9e2f6; border-radius: 11px; padding: 9px 14px; font-size: 12px; font-weight: 700;
+    transition: background .15s, transform .15s;
+  }
+  .rail-btn:hover { background: rgba(255, 255, 255, .1); }
+  .rail-btn:active { transform: translateY(1px); }
+
+  /* ---------- device ---------- */
+  .device-area { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .phone {
+    width: calc(var(--phone-w) + 18px);
+    height: min(836px, calc(100vh - 78px));
+    min-height: 620px;
+    padding: 9px;
+    border-radius: 52px;
+    background: linear-gradient(160deg, #342c4e, #06040c 42%, #1a1430);
+    box-shadow:
+      0 50px 100px -30px rgba(0, 0, 0, .85),
+      0 0 0 1px rgba(255, 255, 255, .09),
+      inset 0 0 0 1px rgba(255, 255, 255, .05);
+    position: relative;
+  }
+  .phone::before {
+    content: ""; position: absolute; left: -3px; top: 128px; width: 3px; height: 52px;
+    border-radius: 3px 0 0 3px; background: #2a2340;
+  }
+  .phone::after {
+    content: ""; position: absolute; right: -3px; top: 168px; width: 3px; height: 76px;
+    border-radius: 0 3px 3px 0; background: #2a2340;
+  }
+  .phone-screen {
+    width: 100%; height: 100%; border-radius: 43px; overflow: hidden;
+    background: var(--ink); position: relative; display: flex; flex-direction: column;
+    isolation: isolate;
+  }
+  .statusbar {
+    height: 30px; flex: 0 0 30px; display: flex; align-items: center; justify-content: space-between;
+    padding: 4px 24px 0; font-size: 11px; font-weight: 800; letter-spacing: .02em; color: #fff;
+    position: relative; z-index: 5; background: transparent;
+  }
+  .statusbar .island {
+    position: absolute; left: 50%; top: 7px; transform: translateX(-50%);
+    width: 88px; height: 21px; border-radius: 999px; background: #04030a;
+  }
+  .statusbar .sig { display: flex; gap: 4px; align-items: center; }
+  .statusbar .sig i { width: 4px; height: 4px; border-radius: 50%; background: #fff; display: block; }
+  .statusbar .sig i:nth-child(2) { height: 6px; width: 3px; border-radius: 1px; }
+  .statusbar .sig i:nth-child(3) { height: 8px; width: 3px; border-radius: 1px; }
+  .statusbar .sig i:nth-child(4) { width: 15px; height: 8px; border-radius: 2px; }
+  .app { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+  .screen {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    animation: screenIn .28s ease both;
+  }
+  @keyframes screenIn { from { opacity: .2; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .device-hint { margin: 0; font-size: 11px; color: #7f7698; letter-spacing: .03em; }
+
+  /* ---------- shared controls ---------- */
+  .btn {
+    border: 0; border-radius: 16px; font-weight: 800; display: inline-flex; align-items: center;
+    justify-content: center; gap: 8px; transition: transform .12s, filter .15s, background .15s;
+    background: rgba(255, 255, 255, .08); color: var(--text);
+  }
+  .btn:hover { filter: brightness(1.05); }
+  .btn:active { transform: scale(.985); }
+  .btn:disabled { opacity: .4; cursor: default; filter: none; }
+  .btn.primary { background: var(--coral); color: #fff; box-shadow: 0 12px 26px -10px rgba(255, 107, 94, .65); }
+  .btn.yellow { background: var(--yellow); color: #281f38; box-shadow: 0 12px 26px -12px rgba(255, 210, 87, .55); }
+  .btn.big { height: 54px; font-size: 16px; border-radius: 18px; padding: 0 20px; }
+  .btn.medium { height: 46px; font-size: 14px; padding: 0 16px; width: 100%; }
+  .btn.small { height: 34px; padding: 0 12px; font-size: 12px; border-radius: 11px; }
+  .btn.ghost { background: rgba(255, 255, 255, .08); border: 1px solid var(--stroke); }
+  .btn .arr { margin-left: auto; font-size: 17px; }
+  .icon-btn {
+    width: 34px; height: 34px; border-radius: 12px; border: 1px solid var(--stroke);
+    background: rgba(255, 255, 255, .06); color: #fff; display: inline-grid; place-items: center;
+    font-size: 15px; font-weight: 800; flex: 0 0 auto;
+  }
+  .icon-btn:hover { background: rgba(255, 255, 255, .12); }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 8px 16px 10px; flex: 0 0 auto;
+  }
+  .nav-title { font-size: 14px; font-weight: 800; text-align: center; line-height: 1.2; }
+  .nav-title span { display: block; font-size: 10px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+
+  /* ---------- home ---------- */
+  .home {
+    padding: 8px 20px 18px; overflow-y: auto; scrollbar-width: none;
+    background:
+      radial-gradient(circle at 82% 24%, rgba(255, 210, 87, .18), transparent 34%),
+      radial-gradient(circle at 6% 88%, rgba(255, 107, 94, .17), transparent 40%),
+      linear-gradient(175deg, #1b1532 0%, #0e0a1c 74%);
+  }
+  .home::-webkit-scrollbar { display: none; }
+  .home-top { display: flex; justify-content: space-between; align-items: center; }
+  .brand-row { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .08em; color: #e6dcf5; }
+  .brand-mark { width: 16px; height: 16px; border-radius: 5px; background: var(--coral); display: grid; place-items: center; transform: rotate(-6deg); }
+  .brand-mark::before { content: ""; width: 6px; height: 6px; border-radius: 2px; background: var(--yellow); }
+  .pill { padding: 3px 7px; border-radius: 999px; font-size: 9px; letter-spacing: .04em; background: rgba(255, 210, 87, .15); color: var(--yellow); border: 1px solid rgba(255, 210, 87, .22); }
+  .hero { padding-top: 18px; position: relative; }
+  .hero-kicker { font-size: 11px; font-weight: 700; letter-spacing: .1em; color: var(--yellow); margin-bottom: 8px; }
+  .hero h1 { margin: 0; font-size: 70px; line-height: .92; font-weight: 900; letter-spacing: -.055em; color: #fff8ec; }
+  .hero h1 em { font-style: normal; color: var(--yellow); }
+  .hero p { margin: 14px 0 0; font-size: 15px; line-height: 1.65; color: #c9c0de; font-weight: 500; }
+  .hero-deck { height: 158px; position: relative; margin: 10px -2px 0; }
+  .hero-deck::before {
+    content: ""; position: absolute; left: 10%; right: 10%; bottom: 4px; height: 44px;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, .5), transparent 70%);
+    filter: blur(6px);
+  }
+  .hc {
+    position: absolute; width: 86px; height: 112px; border-radius: 16px; display: grid; place-items: center;
+    font-size: 38px; box-shadow: 0 16px 26px -12px rgba(0, 0, 0, .65);
+    border: 1px solid rgba(36, 26, 51, .12); background: var(--cream); color: var(--paper-ink);
+    transition: transform .2s;
+  }
+  .hc::after {
+    content: ""; position: absolute; inset: 6px; border-radius: 11px; border: 1px dashed rgba(36, 26, 51, .16);
+  }
+  .hc.c1 { left: 6px; top: 36px; transform: rotate(-15deg); background: #ffe9d2; }
+  .hc.c2 { left: 80px; top: 16px; transform: rotate(-5deg); background: #fff4de; }
+  .hc.c3 { left: 156px; top: 20px; transform: rotate(7deg); background: #e9fbf4; }
+  .hc.c4 { left: 238px; top: 28px; transform: rotate(16deg); background: var(--coral); color: #fff; border-color: rgba(255, 255, 255, .25); }
+  .hc.c4::after { border-color: rgba(255, 255, 255, .35); }
+  .hc.c4 > span:first-child { font-size: 44px; font-weight: 900; text-shadow: 0 3px 0 rgba(0, 0, 0, .18); }
+  .hc .tag {
+    position: absolute; bottom: 11px; left: 50%; transform: translateX(-50%);
+    font-size: 8px; font-weight: 800; letter-spacing: .08em; background: rgba(36, 26, 51, .08); padding: 2px 6px; border-radius: 999px; white-space: nowrap;
+  }
+  .hc.c4 .tag { background: rgba(0, 0, 0, .18); color: #fff; }
+  .hero-deck .spark { position: absolute; width: 8px; height: 8px; border-radius: 2px; background: var(--yellow); transform: rotate(24deg); }
+  .hero-deck .spark.s1 { right: 30px; top: 4px; background: var(--mint); }
+  .hero-deck .spark.s2 { left: 36px; top: 8px; width: 6px; height: 6px; background: var(--violet); }
+  .home-actions { display: grid; gap: 9px; margin-top: 4px; }
+  .howto { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 14px; padding: 0 4px; color: #a199b8; font-size: 11px; font-weight: 600; }
+  .howto b { color: #efe8fb; font-weight: 800; }
+  .howto i { font-style: normal; color: #5d5576; }
+  .home-foot { margin-top: auto; padding-top: 12px; text-align: center; font-size: 10px; color: #6f6689; letter-spacing: .04em; }
+
+  /* ---------- login ---------- */
+  .login {
+    padding: 8px 20px 18px; overflow-y: auto; scrollbar-width: none;
+    background:
+      radial-gradient(circle at 88% 12%, rgba(255, 210, 87, .16), transparent 34%),
+      radial-gradient(circle at 4% 92%, rgba(255, 107, 94, .16), transparent 40%),
+      linear-gradient(175deg, #1b1532 0%, #0e0a1c 74%);
+  }
+  .login::-webkit-scrollbar { display: none; }
+  .login-top { display: flex; align-items: center; justify-content: space-between; }
+  .login-hero { padding-top: 18px; }
+  .login-hero .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .12em; color: var(--yellow); margin-bottom: 8px; }
+  .login-hero h1 { margin: 0 0 8px; font-size: 38px; line-height: 1.06; font-weight: 900; letter-spacing: -.04em; }
+  .login-hero h1 em { font-style: normal; color: var(--yellow); }
+  .login-hero p { margin: 0; font-size: 12.5px; line-height: 1.65; color: #b9b0ce; }
+  .login-card {
+    margin-top: 15px; padding: 14px 13px 13px; border-radius: 22px;
+    background: rgba(255, 255, 255, .055); border: 1px solid var(--stroke);
+  }
+  .field-label { display: block; font-size: 10px; font-weight: 700; color: #a299b9; margin: 0 2px 6px; letter-spacing: .03em; }
+  .avatar-picker { display: flex; gap: 8px; margin-bottom: 13px; }
+  .avatar-opt {
+    width: 48px; height: 48px; border-radius: 14px; padding: 0; border: 2px solid transparent;
+    background: #2a2342; overflow: hidden; flex: 0 0 auto; transition: border-color .15s, box-shadow .15s;
+  }
+  .avatar-opt .avatar { width: 100%; height: 100%; border-radius: 0; background: transparent; }
+  .avatar-opt svg { width: 100%; height: 100%; display: block; }
+  .avatar-opt.selected { border-color: var(--yellow); box-shadow: 0 0 0 2px rgba(255, 210, 87, .22); }
+  .login-input {
+    width: 100%; height: 44px; border-radius: 13px; border: 1px solid var(--stroke);
+    background: rgba(255, 255, 255, .06); padding: 0 12px; font-size: 13px; font-weight: 600; color: #fff;
+  }
+  .login-input::placeholder { color: #6d6485; font-weight: 500; }
+  .login-input:focus { outline: none; border-color: var(--yellow); box-shadow: 0 0 0 2px rgba(255, 210, 87, .15); }
+  .field-gap { height: 11px; }
+  .phone-row { display: flex; gap: 6px; }
+  .phone-row .login-input { flex: 1; min-width: 0; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+  .phone-btn {
+    flex: 0 0 auto; height: 44px; border-radius: 13px; border: 1px solid rgba(98, 230, 192, .35);
+    background: rgba(98, 230, 192, .12); color: var(--mint); font-size: 11px; font-weight: 800; padding: 0 10px;
+  }
+  .phone-btn:hover { background: rgba(98, 230, 192, .18); }
+  .agree-row { display: flex; align-items: flex-start; gap: 7px; margin: 12px 2px 8px; font-size: 10.5px; line-height: 1.5; color: #a79ebd; cursor: pointer; }
+  .agree-row input { margin: 2px 0 0; accent-color: var(--coral); width: 14px; height: 14px; flex: 0 0 auto; }
+  .login-error { margin: 0 2px 8px; min-height: 15px; color: #ff988f; font-size: 10.5px; font-weight: 700; }
+  .login-note { margin: 9px 0 0; text-align: center; font-size: 9.5px; line-height: 1.6; color: #776e91; }
+
+  /* ---------- hub ---------- */
+  .hub {
+    padding: 8px 18px 16px; overflow-y: auto; scrollbar-width: none;
+    background:
+      radial-gradient(circle at 86% 0%, rgba(185, 156, 255, .19), transparent 32%),
+      radial-gradient(circle at 0% 92%, rgba(255, 107, 94, .15), transparent 38%),
+      linear-gradient(180deg, #19132e 0%, #0f0b1c 100%);
+  }
+  .hub::-webkit-scrollbar { display: none; }
+  .hub-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .hub-brand { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 900; letter-spacing: -.01em; }
+  .hub-user {
+    display: inline-flex; align-items: center; gap: 6px; border-radius: 999px;
+    border: 1px solid var(--stroke); background: rgba(255, 255, 255, .06); padding: 4px 10px 4px 5px;
+    font-size: 11px; font-weight: 700; color: #efe8fb; max-width: 128px;
+  }
+  .hub-user .hub-user-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hub-hero { padding: 18px 2px 2px; }
+  .hub-hero .hi { font-size: 10px; letter-spacing: .13em; color: var(--yellow); font-weight: 800; margin-bottom: 6px; }
+  .hub-hero h1 { margin: 0 0 6px; font-size: 27px; font-weight: 900; letter-spacing: -.03em; }
+  .hub-hero h1 em { font-style: normal; color: var(--yellow); }
+  .hub-hero p { margin: 0; font-size: 12px; line-height: 1.6; color: #a99fbe; }
+  .hub-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .hub-badges span { font-size: 9.5px; font-weight: 700; padding: 4px 8px; border-radius: 999px; background: rgba(255, 255, 255, .06); border: 1px solid var(--stroke); color: #cfc6e2; }
+  .hub-badges .ok { color: var(--mint); background: rgba(98, 230, 192, .1); border-color: rgba(98, 230, 192, .25); }
+  .game-list { display: grid; gap: 10px; margin-top: 15px; }
+  .game-card {
+    position: relative; display: block; width: 100%; min-height: 148px; text-align: left;
+    border-radius: 22px; border: 1px solid rgba(255, 255, 255, .13); padding: 14px 14px 13px;
+    overflow: hidden; color: #fff; transition: transform .15s, filter .15s;
+  }
+  .game-card:hover { transform: translateY(-2px); filter: brightness(1.04); }
+  .game-card:active { transform: scale(.99); }
+  .game-card.undercover { background: linear-gradient(135deg, #3b2b74 0%, #241b4d 58%, #171334 100%); }
+  .game-card.forehead { background: linear-gradient(135deg, #ff7b5f 0%, #e94f5f 48%, #8b3ec9 118%); }
+  .game-card .g-top { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; position: relative; z-index: 1; }
+  .game-badge { font-size: 8.5px; font-weight: 800; padding: 3px 7px; border-radius: 999px; background: rgba(255, 255, 255, .15); letter-spacing: .04em; }
+  .game-badge.new { background: var(--yellow); color: #2b2038; }
+  .game-card h3 { margin: 0 0 4px; font-size: 21px; font-weight: 900; letter-spacing: -.02em; position: relative; z-index: 1; }
+  .game-card p { margin: 0; font-size: 10.5px; line-height: 1.55; color: rgba(255, 255, 255, .8); max-width: 64%; position: relative; z-index: 1; }
+  .game-meta { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; max-width: 74%; position: relative; z-index: 1; }
+  .game-meta span { font-size: 9px; font-weight: 700; padding: 3px 7px; border-radius: 7px; background: rgba(0, 0, 0, .2); color: rgba(255, 255, 255, .92); }
+  .game-cta { position: absolute; right: 14px; bottom: 13px; z-index: 2; font-size: 11px; font-weight: 900; display: inline-flex; align-items: center; gap: 4px; }
+  .game-art { position: absolute; right: 0; top: 22px; width: 108px; height: 108px; pointer-events: none; }
+  .g-art-emoji { position: absolute; right: 14px; top: 24px; font-size: 56px; filter: drop-shadow(0 10px 15px rgba(0, 0, 0, .3)); transform: rotate(-6deg); }
+  .mini-card {
+    position: absolute; width: 36px; height: 46px; border-radius: 9px; background: var(--cream); color: var(--paper-ink);
+    display: grid; place-items: center; font-size: 10px; font-weight: 900;
+    border: 1px solid rgba(36, 26, 51, .12); box-shadow: 0 8px 12px -6px rgba(0, 0, 0, .45);
+  }
+  .mini-card.m1 { right: 66px; top: 24px; transform: rotate(-13deg); }
+  .mini-card.m2 { right: 38px; top: 14px; transform: rotate(-2deg); }
+  .mini-card.m3 { right: 10px; top: 24px; transform: rotate(11deg); background: var(--coral); color: #fff; font-size: 22px; }
+  .hub-more {
+    margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    border-radius: 15px; border: 1px dashed rgba(255, 255, 255, .15); padding: 11px 12px;
+    font-size: 10.5px; color: #9c93b5; font-weight: 600; line-height: 1.45;
+  }
+  .hub-more button { border: 0; background: none; color: var(--yellow); font-size: 10px; font-weight: 800; padding: 0; flex: 0 0 auto; }
+  .hub-foot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 13px; padding: 0 2px; }
+  .hub-foot div { border-top: 1px solid rgba(255, 255, 255, .1); padding-top: 8px; min-width: 0; }
+  .hub-foot b { display: block; font-size: 10px; font-weight: 800; color: #dcd3ed; }
+  .hub-foot span { display: block; font-size: 8.5px; color: #7f7698; margin-top: 2px; line-height: 1.45; }
+  .home-top-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+
+  /* ---------- profile ---------- */
+  .profile-card { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; background: rgba(255, 255, 255, .055); border: 1px solid var(--stroke); margin-bottom: 10px; }
+  .avatar.profile-av { width: 52px; height: 52px; border-radius: 16px; }
+  .profile-name { font-size: 16px; font-weight: 900; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .role-chip { font-size: 8.5px; font-weight: 800; padding: 2px 6px; border-radius: 5px; background: rgba(255, 210, 87, .16); color: var(--yellow); }
+  .profile-phone { font-size: 11px; color: #a59cbc; margin-top: 3px; }
+  .kv { display: flex; justify-content: space-between; gap: 10px; padding: 9px 2px; border-bottom: 1px solid rgba(255, 255, 255, .07); font-size: 11.5px; }
+  .kv span:first-child { color: #9c93b4; }
+  .kv span:last-child { font-weight: 700; text-align: right; }
+  .perm-box { margin-top: 10px; border-radius: 14px; background: rgba(255, 255, 255, .04); border: 1px solid var(--stroke); padding: 10px 11px; }
+  .perm-box h4 { margin: 0 0 6px; font-size: 11px; font-weight: 800; color: #fff; }
+  .perm-row { display: flex; gap: 7px; font-size: 10.5px; line-height: 1.55; color: #bdb4d2; margin-top: 5px; }
+  .perm-row i { font-style: normal; flex: 0 0 auto; color: var(--mint); font-weight: 900; }
+  .perm-row.off { color: #7e7598; }
+  .perm-row.off i { color: #6b627f; }
+
+  /* ---------- lobby ---------- */
+  .lobby {
+    padding: 0 18px 18px; overflow-y: auto; scrollbar-width: none;
+    background:
+      radial-gradient(circle at 90% 4%, rgba(185, 156, 255, .16), transparent 32%),
+      linear-gradient(180deg, #19132e, #0f0b1c);
+  }
+  .lobby::-webkit-scrollbar { display: none; }
+  .lobby .nav { padding: 6px 0 12px; }
+  .code-chip {
+    border: 1px solid rgba(255, 210, 87, .28); background: rgba(255, 210, 87, .12); color: var(--yellow);
+    height: 32px; padding: 0 10px; border-radius: 11px; font-size: 11px; font-weight: 800; white-space: nowrap;
+  }
+  .lobby-hero { margin-top: 2px; }
+  .lobby-label { font-size: 11px; color: var(--muted); font-weight: 700; margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .lobby-label b { color: var(--text); }
+  .player-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .player-card {
+    display: flex; align-items: center; gap: 9px; padding: 10px 10px;
+    border-radius: 16px; background: rgba(255, 255, 255, .055); border: 1px solid var(--stroke);
+    min-width: 0;
+  }
+  .player-card.me { background: rgba(255, 107, 94, .1); border-color: rgba(255, 107, 94, .32); }
+  .avatar {
+    width: 34px; height: 34px; border-radius: 11px; overflow: hidden; flex: 0 0 auto;
+    background: #2a2342; display: grid; place-items: center;
+  }
+  .avatar svg { width: 100%; height: 100%; display: block; }
+  .avatar.sm { width: 25px; height: 25px; border-radius: 8px; }
+  .avatar.lg { width: 72px; height: 72px; border-radius: 22px; }
+  .player-info { min-width: 0; flex: 1; }
+  .player-name { font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 5px; }
+  .player-name .mini-tag { font-size: 8px; font-weight: 800; padding: 1px 4px; border-radius: 4px; background: var(--yellow); color: #2a2038; }
+  .player-status { font-size: 10px; color: var(--mint); margin-top: 3px; font-weight: 600; }
+  .player-status.wait { color: #9b91b3; }
+  .invite-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 2px 0; font-size: 10px; color: var(--muted); }
+  .link-btn { border: 0; background: none; color: var(--yellow); font-size: 11px; font-weight: 800; padding: 3px 4px; }
+  .setup-card { margin-top: 14px; border-radius: 18px; background: rgba(255, 255, 255, .045); border: 1px solid var(--stroke); padding: 2px 13px; }
+  .setup-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; font-size: 12px; border-bottom: 1px solid rgba(255, 255, 255, .07); }
+  .setup-row:last-child { border-bottom: 0; }
+  .setup-row > span:first-child { color: var(--muted); }
+  .setup-row > span:last-child, .setup-row > button { font-weight: 700; color: var(--text); }
+  .setup-row > button { border: 0; background: none; padding: 0; font-size: 12px; }
+  .setup-row > button:hover { color: var(--yellow); }
+  .lobby-cta { margin-top: 14px; display: grid; gap: 7px; }
+  .lobby-cta p { margin: 0; text-align: center; font-size: 10px; color: #837a9d; }
+
+  /* ---------- game ---------- */
+  .game {
+    background:
+      radial-gradient(circle at 50% -8%, rgba(185, 156, 255, .17), transparent 36%),
+      linear-gradient(180deg, #1a142f 0%, #100c1f 100%);
+    overflow: hidden;
+  }
+  .game .nav { padding: 4px 15px 6px; }
+  .round-title { font-size: 13px; font-weight: 800; letter-spacing: .01em; }
+  .round-title span { color: var(--muted); font-weight: 600; margin-left: 3px; font-size: 11px; }
+  .score-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 2px 14px 8px; flex: 0 0 auto; }
+  .score-p {
+    display: flex; align-items: center; gap: 5px; padding: 4px 6px; border-radius: 11px;
+    background: rgba(255, 255, 255, .045); border: 1px solid transparent; min-width: 0;
+  }
+  .score-p.active { border-color: rgba(255, 210, 87, .55); background: rgba(255, 210, 87, .1); }
+  .score-p .score-meta { min-width: 0; line-height: 1.05; }
+  .score-p .score-name { font-size: 9px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 42px; }
+  .score-p.active .score-name { color: var(--yellow); }
+  .score-p .score-num { font-size: 13px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .score-p .crown-mark { margin-left: auto; font-size: 11px; }
+
+  .prompt-bar {
+    margin: 0 14px 8px; min-height: 40px; flex: 0 0 auto; display: flex; align-items: center; gap: 8px;
+    padding: 7px 10px; border-radius: 13px; background: rgba(255, 255, 255, .055); border: 1px solid var(--stroke);
+    font-size: 11.5px; font-weight: 700; color: #d8d0e9; line-height: 1.35;
+  }
+  .prompt-bar.my { background: rgba(255, 107, 94, .12); border-color: rgba(255, 107, 94, .28); color: #ffe9e5; }
+  .prompt-bar.answered { background: rgba(98, 230, 192, .1); border-color: rgba(98, 230, 192, .28); color: #dbfff5; }
+  .prompt-bar .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--coral); flex: 0 0 auto; box-shadow: 0 0 0 0 rgba(255, 107, 94, .6); animation: dotpulse 1.6s infinite; }
+  .prompt-bar.ai .pulse-dot { background: var(--violet); box-shadow: 0 0 0 0 rgba(185, 156, 255, .6); animation: dotpulse 1s infinite; }
+  @keyframes dotpulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.35); } 70% { box-shadow: 0 0 0 7px rgba(255,255,255,0); } 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); } }
+  .prompt-text { min-width: 0; flex: 1; }
+  .prompt-text b { font-weight: 900; }
+  .prompt-text .sub { display: block; font-size: 9.5px; color: #aca3c1; font-weight: 500; margin-top: 2px; }
+  .prompt-answer-badge {
+    flex: 0 0 auto; padding: 3px 8px; border-radius: 8px; font-size: 12px; font-weight: 900;
+  }
+  .prompt-answer-badge.yes { background: var(--mint); color: #0f2e27; }
+  .prompt-answer-badge.no { background: var(--coral); color: #fff; }
+  .prompt-bar .btn.small { flex: 0 0 auto; }
+  .dots { display: inline-flex; gap: 3px; margin-left: 3px; }
+  .dots i { width: 4px; height: 4px; border-radius: 50%; background: var(--violet); animation: bob 1s infinite; }
+  .dots i:nth-child(2) { animation-delay: .15s; }
+  .dots i:nth-child(3) { animation-delay: .3s; }
+  @keyframes bob { 0%, 60%, 100% { opacity: .3; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+
+  .opp-section { padding: 0 14px 7px; flex: 0 0 auto; }
+  .section-overline { display: flex; align-items: center; justify-content: space-between; font-size: 9.5px; color: #8f86a9; font-weight: 700; letter-spacing: .03em; margin-bottom: 5px; padding: 0 2px; }
+  .opp-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .opp {
+    display: flex; align-items: center; gap: 6px; padding: 6px 7px; border-radius: 13px;
+    background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .07); min-width: 0;
+    position: relative; transition: border-color .2s, background .2s;
+  }
+  .opp.active { border-color: rgba(185, 156, 255, .65); background: rgba(185, 156, 255, .11); }
+  .opp-meta { min-width: 0; line-height: 1.15; }
+  .opp-name { font-size: 9.5px; color: #b7aecb; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 53px; }
+  .opp-card { font-size: 12px; font-weight: 900; color: var(--yellow); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 58px; margin-top: 2px; }
+  .opp-card .em { font-size: 13px; margin-right: 1px; }
+  .opp.active::after { content: "行动中"; position: absolute; right: 5px; top: -6px; font-size: 7.5px; font-weight: 800; padding: 1px 4px; border-radius: 4px; background: var(--violet); color: #1b1230; }
+
+  .board-panel {
+    margin: 0 12px; flex: 1; min-height: 0; display: flex; flex-direction: column;
+    background: linear-gradient(180deg, #261f45 0%, #1a1532 100%);
+    border: 1px solid rgba(255, 255, 255, .1); border-radius: 24px 24px 20px 20px;
+    padding: 11px 10px 10px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+    position: relative;
+  }
+  .board-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 3px 8px; }
+  .my-forehead { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .q-card {
+    width: 38px; height: 46px; border-radius: 10px; flex: 0 0 auto; display: grid; place-items: center;
+    background: repeating-linear-gradient(135deg, #ff6b5e, #ff6b5e 6px, #f25549 6px, #f25549 12px);
+    color: #fff; font-size: 24px; font-weight: 900; border: 1px dashed rgba(255, 255, 255, .55);
+    box-shadow: 0 7px 12px -7px rgba(0, 0, 0, .6); transform: rotate(-3deg);
+  }
+  .my-forehead .overline { font-size: 9px; letter-spacing: .09em; color: #a89fc0; font-weight: 700; margin-bottom: 2px; }
+  .my-forehead b { display: block; font-size: 12.5px; font-weight: 800; color: #fff5e6; white-space: nowrap; }
+  .cand-count { text-align: right; line-height: 1; flex: 0 0 auto; }
+  .cand-count b { display: block; font-size: 25px; font-weight: 900; color: var(--yellow); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+  .cand-count span { display: block; font-size: 9px; color: #9f96b8; font-weight: 700; margin-top: 3px; }
+  .board-tip { margin: 0 3px 7px; font-size: 9.5px; color: #a59cbc; display: flex; align-items: center; gap: 5px; min-height: 13px; }
+  .board-tip b { color: var(--yellow); font-weight: 800; }
+  .card-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(6, 1fr); gap: 5px; }
+  .tile {
+    position: relative; border: 1px solid rgba(36, 26, 51, .1); border-radius: 10px;
+    background: var(--cream); color: var(--paper-ink); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 1px; padding: 2px 2px 3px; min-height: 0;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, .22); transition: transform .12s, opacity .2s, background .2s, border-color .2s;
+    user-select: none; -webkit-tap-highlight-color: transparent;
+  }
+  .tile:nth-child(4n+2) { background: #fff7e8; }
+  .tile:nth-child(4n+3) { background: #f7ecd5; }
+  .tile:nth-child(4n) { background: #edf9f4; }
+  .tile:not(:disabled):hover { transform: translateY(-1px); }
+  .tile:not(:disabled):active { transform: scale(.96); }
+  .tile:disabled { cursor: default; }
+  .tile-emoji { font-size: 19px; line-height: 1.05; transition: filter .2s, opacity .2s; }
+  .tile-name { font-size: 10px; font-weight: 800; line-height: 1.1; white-space: nowrap; }
+  .tile.suggest {
+    border-color: #e7a300; box-shadow: 0 0 0 2px rgba(255, 210, 87, .8), 0 3px 0 rgba(0, 0, 0, .22);
+    animation: suggestPulse 1.5s infinite; z-index: 1;
+  }
+  .tile.suggest::after {
+    content: "排除"; position: absolute; top: -5px; right: -3px; font-size: 7px; font-weight: 900;
+    background: #2a2038; color: var(--yellow); padding: 1px 3px; border-radius: 4px; letter-spacing: .02em;
+  }
+  @keyframes suggestPulse { 0%, 100% { box-shadow: 0 0 0 1px rgba(255, 210, 87, .55), 0 3px 0 rgba(0, 0, 0, .22); } 50% { box-shadow: 0 0 0 3px rgba(255, 210, 87, .85), 0 3px 0 rgba(0, 0, 0, .22); } }
+  .tile.out {
+    background: rgba(255, 255, 255, .025); border: 1px dashed rgba(255, 255, 255, .14);
+    box-shadow: none; color: #6e6688;
+  }
+  .tile.out .tile-emoji { filter: grayscale(1); opacity: .28; }
+  .tile.out .tile-name { text-decoration: line-through; text-decoration-thickness: 1px; opacity: .55; }
+  .tile.out::after { content: "×"; position: absolute; top: 2px; right: 5px; font-size: 10px; font-weight: 900; color: rgba(255, 107, 94, .75); }
+  .tile.out.suggest::after { content: "排除"; }
+
+  .action-bar { flex: 0 0 auto; display: flex; gap: 8px; padding: 9px 14px 12px; position: relative; z-index: 2; }
+  .action-bar .btn.primary { flex: 1.4; height: 48px; border-radius: 16px; font-size: 14px; }
+  .action-bar .btn.ghost { flex: 1; height: 48px; border-radius: 16px; font-size: 13px; }
+  .action-bar .waiting {
+    flex: 1; height: 48px; border-radius: 16px; display: flex; align-items: center; justify-content: center; gap: 7px;
+    background: rgba(255, 255, 255, .045); border: 1px dashed rgba(255, 255, 255, .14); color: #9a91b3; font-size: 12px; font-weight: 700;
+  }
+
+  /* ---------- result / final ---------- */
+  .result, .final { overflow-y: auto; scrollbar-width: none; padding-bottom: 16px; background: radial-gradient(circle at 50% 0%, #2a2048, #100c1e 64%); }
+  .result::-webkit-scrollbar, .final::-webkit-scrollbar { display: none; }
+  .result .nav, .final .nav { padding: 6px 16px 8px; }
+  .result-hero { text-align: center; padding: 4px 20px 10px; }
+  .result-hero .crown-big { font-size: 40px; line-height: 1; display: block; filter: drop-shadow(0 8px 16px rgba(255, 210, 87, .28)); animation: crownIn .5s cubic-bezier(.2, .9, .3, 1.25) both; }
+  @keyframes crownIn { from { transform: translateY(-12px) rotate(-10deg) scale(.7); opacity: 0; } to { transform: none; opacity: 1; } }
+  .result-hero h2 { margin: 5px 0 3px; font-size: 25px; font-weight: 900; letter-spacing: -.02em; }
+  .result-hero h2 em { font-style: normal; color: var(--yellow); }
+  .result-hero .rsub { margin: 0; font-size: 11.5px; color: #b2a9c8; }
+  .winner-card-row { display: flex; align-items: center; justify-content: center; gap: 13px; margin: 10px 0 6px; }
+  .reveal-card {
+    width: 72px; height: 88px; border-radius: 15px; background: var(--cream); color: var(--paper-ink);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    border: 1px solid rgba(36, 26, 51, .12); box-shadow: 0 13px 22px -12px rgba(0, 0, 0, .7);
+  }
+  .reveal-card.me { background: var(--yellow); }
+  .reveal-card .re { font-size: 31px; line-height: 1.1; }
+  .reveal-card .rn { font-size: 11px; font-weight: 900; }
+  .gain-box { text-align: left; }
+  .gain-box .gain-num { font-size: 26px; font-weight: 900; color: var(--mint); line-height: 1; letter-spacing: -.02em; }
+  .gain-box .gain-num small { font-size: 11px; margin-left: 2px; font-weight: 800; }
+  .gain-box .gain-detail { font-size: 9.5px; color: #a79ec0; margin-top: 5px; line-height: 1.5; }
+  .reveal-section { padding: 5px 16px 0; }
+  .reveal-section .section-overline { margin-bottom: 7px; }
+  .reveal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .rv {
+    border-radius: 14px; padding: 8px 4px 7px; background: rgba(255, 255, 255, .05); border: 1px solid var(--stroke);
+    display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; position: relative;
+  }
+  .rv.winner { background: rgba(255, 210, 87, .1); border-color: rgba(255, 210, 87, .42); }
+  .rv .rv-card { font-size: 22px; line-height: 1.1; }
+  .rv .rv-name { font-size: 9.5px; color: #b1a8c7; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .rv .rv-label { font-size: 9.5px; font-weight: 900; color: var(--yellow); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .rv .rv-status { font-size: 8.5px; font-weight: 800; padding: 2px 5px; border-radius: 5px; margin-top: 1px; white-space: nowrap; }
+  .rv .rv-status.win { background: var(--mint); color: #0f2e27; }
+  .rv .rv-status.out { background: rgba(255, 107, 94, .18); color: #ff9d94; }
+  .rv .rv-status.miss { background: rgba(255, 255, 255, .08); color: #a69dbe; }
+  .scoreboard { margin: 12px 16px 0; border-radius: 17px; background: rgba(255, 255, 255, .045); border: 1px solid var(--stroke); padding: 3px 12px; }
+  .sb-row { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid rgba(255, 255, 255, .065); font-size: 12px; }
+  .sb-row:last-child { border-bottom: 0; }
+  .sb-row .sb-name { font-weight: 700; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sb-row .sb-crowns { font-size: 10px; color: var(--muted); }
+  .sb-row .sb-score { font-weight: 900; font-variant-numeric: tabular-nums; min-width: 34px; text-align: right; }
+  .sb-row.me .sb-name, .sb-row.me .sb-score { color: var(--yellow); }
+  .result-cta { padding: 13px 16px 0; display: grid; gap: 8px; }
+  .final-hero { text-align: center; padding: 8px 20px 4px; }
+  .final-avatar { position: relative; display: inline-block; margin-bottom: 7px; }
+  .final-avatar .crown-big { position: absolute; top: -24px; left: 50%; transform: translateX(-50%) rotate(-6deg); font-size: 30px; }
+  .final-hero .kicker-final { font-size: 10px; letter-spacing: .16em; color: var(--yellow); font-weight: 800; }
+  .final-hero h2 { margin: 4px 0 3px; font-size: 27px; font-weight: 900; }
+  .final-hero p { margin: 0; font-size: 11.5px; color: #b1a8c8; }
+  .final-hero p b { color: var(--yellow); font-size: 15px; }
+
+  /* ---------- overlay & sheets ---------- */
+  .sheet-layer { position: absolute; inset: 0; z-index: 20; display: flex; align-items: flex-end; justify-content: center; }
+  .sheet-layer[hidden] { display: none; }
+  .backdrop { position: absolute; inset: 0; background: rgba(5, 3, 12, .68); backdrop-filter: blur(4px); animation: fadeIn .18s ease both; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .sheet {
+    position: relative; width: 100%; max-height: 86%; overflow-y: auto; scrollbar-width: none;
+    background: #1c1633; border-radius: 26px 26px 0 0; border: 1px solid rgba(255, 255, 255, .11); border-bottom: 0;
+    padding: 10px 16px 18px; animation: sheetUp .26s cubic-bezier(.2, .8, .2, 1) both;
+    box-shadow: 0 -24px 50px rgba(0, 0, 0, .5);
+  }
+  .sheet::-webkit-scrollbar { display: none; }
+  @keyframes sheetUp { from { transform: translateY(24px); opacity: .3; } to { transform: none; opacity: 1; } }
+  .sheet-grab { width: 36px; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, .18); margin: 0 auto 10px; }
+  .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 11px; }
+  .sheet-head h3 { margin: 0; font-size: 18px; font-weight: 900; letter-spacing: -.01em; }
+  .sheet-head p { margin: 4px 0 0; font-size: 11px; color: #a39ab9; line-height: 1.5; }
+  .sheet-close { width: 28px; height: 28px; border-radius: 9px; border: 1px solid var(--stroke); background: rgba(255, 255, 255, .06); color: #d6cfe7; font-size: 14px; flex: 0 0 auto; line-height: 1; }
+  .sheet-dialog { width: calc(100% - 34px); max-width: 330px; margin: auto; border-radius: 24px; background: #1c1633; border: 1px solid rgba(255, 255, 255, .13); padding: 20px 18px 17px; text-align: center; animation: dialogIn .26s cubic-bezier(.2, .85, .3, 1.2) both; box-shadow: 0 28px 60px rgba(0, 0, 0, .6); }
+  .sheet-dialog-wrap { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+  @keyframes dialogIn { from { opacity: 0; transform: scale(.9) translateY(10px); } to { opacity: 1; transform: none; } }
+  .dialog-emoji { font-size: 42px; display: block; line-height: 1.2; }
+  .sheet-dialog h3 { margin: 4px 0 5px; font-size: 23px; font-weight: 900; }
+  .sheet-dialog p { margin: 0 0 12px; font-size: 12px; line-height: 1.65; color: #b8b0cc; }
+  .sheet-dialog .dialog-actions { display: grid; gap: 8px; margin-top: 12px; }
+  .confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: 24px; }
+  .confetti i { position: absolute; width: 7px; height: 10px; border-radius: 2px; top: -12px; animation: confettiFall 1.8s linear infinite; }
+  @keyframes confettiFall { to { transform: translateY(420px) rotate(540deg); } }
+
+  .q-list { display: grid; gap: 6px; }
+  .q-item {
+    display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 10px 11px;
+    border-radius: 14px; background: rgba(255, 255, 255, .055); border: 1px solid var(--stroke);
+    transition: background .15s, border-color .15s;
+  }
+  .q-item:hover { background: rgba(255, 255, 255, .1); border-color: rgba(255, 210, 87, .4); }
+  .q-item .q-ico { width: 34px; height: 34px; border-radius: 11px; background: rgba(255, 210, 87, .13); display: grid; place-items: center; font-size: 17px; flex: 0 0 auto; }
+  .q-item .q-txt { flex: 1; min-width: 0; }
+  .q-item .q-txt b { display: block; font-size: 13px; font-weight: 800; }
+  .q-item .q-txt span { display: block; font-size: 10px; color: #9f96b5; margin-top: 2px; }
+  .q-item .q-arrow { color: #8d84a6; font-size: 14px; }
+  .q-verbal { margin-top: 9px; border-top: 1px solid rgba(255, 255, 255, .08); padding-top: 10px; }
+  .sheet-note { font-size: 10px; color: #8f86a7; line-height: 1.6; margin: 10px 2px 0; }
+
+  .pack-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .pack-item { border-radius: 12px; background: var(--cream); color: var(--paper-ink); text-align: center; padding: 7px 2px 6px; border: 1px solid rgba(36, 26, 51, .1); }
+  .pack-item .pe { display: block; font-size: 22px; line-height: 1.15; }
+  .pack-item .pn { display: block; font-size: 10px; font-weight: 800; margin-top: 1px; }
+
+  .guess-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 11px; }
+  .guess-item {
+    position: relative; border: 1px solid rgba(36, 26, 51, .12); border-radius: 12px; background: var(--cream); color: var(--paper-ink);
+    padding: 8px 2px 7px; display: flex; flex-direction: column; align-items: center; gap: 1px;
+    transition: transform .12s, box-shadow .15s;
+  }
+  .guess-item:hover { transform: translateY(-1px); }
+  .guess-item .ge { font-size: 23px; line-height: 1.1; }
+  .guess-item .gn { font-size: 10px; font-weight: 800; white-space: nowrap; }
+  .guess-item.selected { background: var(--yellow); box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--yellow); z-index: 1; }
+  .guess-item.selected::after { content: "✓"; position: absolute; top: -6px; right: -4px; width: 16px; height: 16px; border-radius: 50%; background: #241a33; color: var(--yellow); font-size: 9px; display: grid; place-items: center; font-weight: 900; }
+  .empty-state { text-align: center; padding: 16px 8px 12px; border-radius: 14px; border: 1px dashed rgba(255, 255, 255, .14); margin-bottom: 10px; }
+  .empty-state b { display: block; font-size: 13px; margin-bottom: 4px; }
+  .empty-state span { font-size: 10.5px; color: #9e95b5; line-height: 1.5; }
+
+  .join-field { display: flex; gap: 7px; margin-bottom: 8px; }
+  .join-field input {
+    flex: 1; min-width: 0; height: 48px; border-radius: 14px; border: 1px solid var(--stroke);
+    background: rgba(255, 255, 255, .06); padding: 0 14px; font-size: 19px; font-weight: 900;
+    letter-spacing: .22em; color: #fff; font-variant-numeric: tabular-nums;
+  }
+  .join-field input::placeholder { color: #655d7d; letter-spacing: .06em; font-weight: 600; font-size: 13px; }
+  .join-field.invalid input { border-color: var(--coral); background: rgba(255, 107, 94, .08); }
+  .join-error { color: #ff988f; font-size: 11px; font-weight: 600; margin: 0 2px 9px; min-height: 15px; }
+  .join-hint { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #9f96b5; margin-bottom: 13px; }
+  .join-hint button { border: 0; background: none; color: var(--yellow); font-size: 11px; font-weight: 800; padding: 2px 0; }
+
+  .rules-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .rules-list li { display: flex; gap: 9px; font-size: 12px; line-height: 1.62; color: #d0c8e1; }
+  .rules-list li .rn { width: 20px; height: 20px; flex: 0 0 auto; border-radius: 7px; background: rgba(255, 210, 87, .14); color: var(--yellow); font-size: 10px; font-weight: 900; display: grid; place-items: center; margin-top: 1px; }
+  .rules-list b { color: #fff; }
+  .rules-divider { height: 1px; background: rgba(255, 255, 255, .08); margin: 12px 0; }
+  .rules-foot { font-size: 10.5px; color: #9289aa; line-height: 1.65; }
+
+  .toast {
+    position: absolute; left: 50%; bottom: 88px; transform: translate(-50%, 10px); z-index: 40;
+    background: #fff4de; color: #241a33; font-size: 11.5px; font-weight: 800; padding: 9px 13px;
+    border-radius: 12px; box-shadow: 0 14px 30px rgba(0, 0, 0, .45); opacity: 0; pointer-events: none;
+    transition: opacity .2s, transform .2s; max-width: 82%; text-align: center; line-height: 1.45;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 960px) {
+    .stage { grid-template-columns: 1fr; padding: 16px 12px 20px; gap: 14px; justify-items: center; }
+    .rail { max-width: 420px; width: 100%; text-align: center; }
+    .rail h1 { font-size: 36px; }
+    .rail-sub, .rail-note, .rail-steps, .rail-tags { display: none; }
+    .rail-brand { margin-bottom: 6px; }
+    .rail-actions { display: none; }
+    .device-hint { display: none; }
+    .device-area { width: 100%; }
+    .phone { width: min(412px, 100%); height: min(836px, calc(100vh - 150px)); min-height: 600px; }
+  }
+  @media (max-width: 520px) {
+    html, body { background: #0c0917; }
+    .stage { padding: 0; gap: 0; min-height: 100dvh; }
+    .rail { display: none; }
+    .device-area { width: 100%; gap: 0; }
+    .phone { width: 100%; max-width: none; height: 100dvh; min-height: 0; padding: 0; border-radius: 0; background: #06040c; box-shadow: none; }
+    .phone::before, .phone::after { display: none; }
+    .phone-screen { border-radius: 0; }
+    .statusbar { padding-top: 5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <aside class="rail">
+    <div class="rail-brand"><i></i>派对玩咖 · 新玩法原型 v0.2</div>
+    <h1>脑门<span>贴贴</span></h1>
+    <p class="rail-sub">全桌都知道你是什么，除了你自己。<b>问一个是非问题，翻掉不可能的卡，抢在朋友之前锁定答案。</b></p>
+    <div class="rail-tags">
+      <span>2–8 人</span><span>5 回合</span><span>约 10 分钟</span><span>账号 + 多玩法大厅</span>
+    </div>
+    <ol class="rail-steps" id="railSteps">
+      <li data-step="0"><span class="n">1</span>进房，看清别人的脑门卡</li>
+      <li data-step="1"><span class="n">2</span>轮到你就问一个是非问题</li>
+      <li data-step="2"><span class="n">3</span>按回答翻掉不可能的卡</li>
+      <li data-step="3"><span class="n">4</span>锁定答案，猜错直接出局</li>
+      <li data-step="4"><span class="n">5</span>揭晓脑门卡，累计积分</li>
+    </ol>
+    <div class="rail-note">
+      <b>这是可点击原型 v0.2。</b><br>
+      新增「登录 → 玩法大厅 → 选择玩法」入口与账号权限页：可查看头像、用户名、脱敏手机号及当前角色权限。<br>
+      对局为单机模拟：你是房主，其他 3 位由脚本扮演；答案按「生活万物」卡牌属性自动给出。点牌可以手动翻掉 / 恢复，也可以用「一键排除」。
+    </div>
+    <div class="rail-actions">
+      <button type="button" class="rail-btn" data-action="open-rules">查看完整规则</button>
+      <button type="button" class="rail-btn" data-action="reset-all">重置原型</button>
+    </div>
+  </aside>
+
+  <main class="device-area">
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="statusbar" aria-hidden="true">
+          <span>20:26</span>
+          <span class="island"></span>
+          <span class="sig"><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="app" id="app"></div>
+        <div class="sheet-layer" id="overlay" hidden></div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+    <p class="device-hint">原型 · 390 × 844 · 其他玩家由脚本扮演 · 当前为模拟房间</p>
+  </main>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const CARDS = [
+    { id: "panda", name: "熊猫", emoji: "🐼", attr: { animal: 1, edible: 0, handheld: 0, home: 0, moves: 1, bigger: 1 } },
+    { id: "strawberry", name: "草莓", emoji: "🍓", attr: { animal: 0, edible: 1, handheld: 1, home: 1, moves: 0, bigger: 0 } },
+    { id: "bike", name: "自行车", emoji: "🚲", attr: { animal: 0, edible: 0, handheld: 0, home: 1, moves: 1, bigger: 1 } },
+    { id: "umbrella", name: "雨伞", emoji: "☂️", attr: { animal: 0, edible: 0, handheld: 1, home: 1, moves: 0, bigger: 1 } },
+    { id: "guitar", name: "吉他", emoji: "🎸", attr: { animal: 0, edible: 0, handheld: 0, home: 1, moves: 0, bigger: 1 } },
+    { id: "clock", name: "闹钟", emoji: "⏰", attr: { animal: 0, edible: 0, handheld: 1, home: 1, moves: 0, bigger: 0 } },
+    { id: "pizza", name: "披萨", emoji: "🍕", attr: { animal: 0, edible: 1, handheld: 1, home: 1, moves: 0, bigger: 1 } },
+    { id: "moon", name: "月亮", emoji: "🌙", attr: { animal: 0, edible: 0, handheld: 0, home: 0, moves: 0, bigger: 1 } },
+    { id: "rocket", name: "火箭", emoji: "🚀", attr: { animal: 0, edible: 0, handheld: 0, home: 0, moves: 1, bigger: 1 } },
+    { id: "whale", name: "鲸鱼", emoji: "🐳", attr: { animal: 1, edible: 0, handheld: 0, home: 0, moves: 1, bigger: 1 } },
+    { id: "bee", name: "蜜蜂", emoji: "🐝", attr: { animal: 1, edible: 0, handheld: 1, home: 0, moves: 1, bigger: 0 } },
+    { id: "apple", name: "苹果", emoji: "🍎", attr: { animal: 0, edible: 1, handheld: 1, home: 1, moves: 0, bigger: 0 } },
+    { id: "football", name: "足球", emoji: "⚽", attr: { animal: 0, edible: 0, handheld: 1, home: 1, moves: 1, bigger: 0 } },
+    { id: "coffee", name: "咖啡", emoji: "☕", attr: { animal: 0, edible: 1, handheld: 1, home: 1, moves: 0, bigger: 0 } },
+    { id: "glasses", name: "眼镜", emoji: "👓", attr: { animal: 0, edible: 0, handheld: 1, home: 1, moves: 0, bigger: 0 } },
+    { id: "headphone", name: "耳机", emoji: "🎧", attr: { animal: 0, edible: 0, handheld: 1, home: 1, moves: 0, bigger: 0 } },
+    { id: "key", name: "钥匙", emoji: "🔑", attr: { animal: 0, edible: 0, handheld: 1, home: 1, moves: 0, bigger: 0 } },
+    { id: "candle", name: "蜡烛", emoji: "🕯️", attr: { animal: 0, edible: 0, handheld: 1, home: 1, moves: 0, bigger: 0 } },
+    { id: "icecream", name: "冰淇淋", emoji: "🍦", attr: { animal: 0, edible: 1, handheld: 1, home: 1, moves: 0, bigger: 0 } },
+    { id: "cat", name: "猫", emoji: "🐱", attr: { animal: 1, edible: 0, handheld: 1, home: 1, moves: 1, bigger: 0 } },
+    { id: "dino", name: "恐龙", emoji: "🦕", attr: { animal: 1, edible: 0, handheld: 0, home: 0, moves: 1, bigger: 1 } },
+    { id: "camera", name: "相机", emoji: "📷", attr: { animal: 0, edible: 0, handheld: 1, home: 1, moves: 0, bigger: 0 } },
+    { id: "balloon", name: "气球", emoji: "🎈", attr: { animal: 0, edible: 0, handheld: 1, home: 1, moves: 0, bigger: 0 } },
+    { id: "watermelon", name: "西瓜", emoji: "🍉", attr: { animal: 0, edible: 1, handheld: 0, home: 1, moves: 0, bigger: 1 } }
+  ];
+
+  const QUESTIONS = [
+    { id: "animal", icon: "🐾", text: "是动物吗？", hint: "真的、活的动物", attr: "animal" },
+    { id: "edible", icon: "🍽️", text: "能吃或喝吗？", hint: "食物、饮料都算", attr: "edible" },
+    { id: "handheld", icon: "✋", text: "能轻松拿在手里吗？", hint: "一只手就能拿起", attr: "handheld" },
+    { id: "home", icon: "🏠", text: "家里常见吗？", hint: "普通家庭里常有", attr: "home" },
+    { id: "moves", icon: "🏃", text: "它会动吗？", hint: "自己能移动或被开动", attr: "moves" },
+    { id: "bigger", icon: "📏", text: "比手掌大吗？", hint: "比成年人手掌更大", attr: "bigger" }
+  ];
+
+  const PLAYER_TEMPLATES = [
+    { id: 0, name: "阿满（你）", short: "阿满", skin: "#f3c69c", hair: "#2c1b15", shirt: "#ff6b5e", pants: "#3b2f63" },
+    { id: 1, name: "小满", short: "小满", skin: "#ffd9b8", hair: "#5b3418", shirt: "#62e6c0", pants: "#2c3e5c" },
+    { id: 2, name: "阿澈", short: "阿澈", skin: "#dca878", hair: "#141019", shirt: "#ffd257", pants: "#43325f" },
+    { id: 3, name: "可可", short: "可可", skin: "#ffe0c7", hair: "#c1453c", shirt: "#b99cff", pants: "#2b3358" }
+  ];
+
+  const ROOM_CODE = "482913";
+  const TOTAL_ROUNDS = 5;
+  const CARD_TOTAL = CARDS.length;
+
+  const app = document.getElementById("app");
+  const overlayEl = document.getElementById("overlay");
+  const toastEl = document.getElementById("toast");
+  const railSteps = document.getElementById("railSteps");
+
+  let state = createInitialState();
+  let timers = [];
+  let toastTimer = null;
+
+  function createInitialState() {
+    return {
+      screen: "login",
+      user: { loggedIn: false, nickname: "阿满", phoneRaw: "13800005621", phoneMasked: "138****5621", avatarId: 0, role: "user" },
+      loginDraft: { nickname: "阿满", phone: "13800005621", avatarId: 0, agreed: true, error: "" },
+      round: 1,
+      totalRounds: TOTAL_ROUNDS,
+      active: 0,
+      phase: "idle",
+      question: null,
+      answer: null,
+      suggested: [],
+      aiStage: "",
+      eliminated: new Set(),
+      players: PLAYER_TEMPLATES.map((p) => ({
+        ...p, score: 0, crowns: 0, cardId: null, status: "", reduced: CARD_TOTAL
+      })),
+      overlay: null,
+      selectedGuess: null,
+      joinCode: "",
+      joinError: "",
+      roundData: null
+    };
+  }
+
+  /* ---------- helpers ---------- */
+  const cardById = (id) => CARDS.find((c) => c.id === id);
+  const playerById = (id) => state.players.find((p) => p.id === id);
+  const fmt = (n) => (n > 0 ? `+${n}` : `${n}`);
+  const shuffle = (arr) => {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+
+  function later(fn, ms) {
+    const id = setTimeout(() => {
+      timers = timers.filter((t) => t !== id);
+      fn();
+    }, ms);
+    timers.push(id);
+    return id;
+  }
+  function clearTimers() {
+    timers.forEach((id) => clearTimeout(id));
+    timers = [];
+  }
+  function toast(message) {
+    clearTimeout(toastTimer);
+    toastEl.textContent = message;
+    toastEl.classList.add("show");
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1800);
+  }
+
+  function avatarSvg(p, cls) {
+    return `<span class="avatar ${cls || ""}" aria-hidden="true">
+      <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+        <rect width="16" height="16" fill="#2c2446"/>
+        <rect x="2" y="12" width="12" height="4" fill="${p.shirt}"/>
+        <rect x="5" y="11" width="6" height="2" fill="${p.shirt}"/>
+        <rect x="4" y="5" width="8" height="7" fill="${p.skin}"/>
+        <rect x="4" y="3" width="8" height="3" fill="${p.hair}"/>
+        <rect x="3" y="4" width="1" height="4" fill="${p.hair}"/>
+        <rect x="12" y="4" width="1" height="4" fill="${p.hair}"/>
+        <rect x="6" y="7" width="1" height="1" fill="#1b1426"/>
+        <rect x="9" y="7" width="1" height="1" fill="#1b1426"/>
+        <rect x="7" y="9" width="2" height="1" fill="#b95b50"/>
+        <rect x="5" y="13" width="2" height="3" fill="${p.pants}"/>
+        <rect x="9" y="13" width="2" height="3" fill="${p.pants}"/>
+      </svg>
+    </span>`;
+  }
+
+  function getMyCard() {
+    return cardById(state.players[0].cardId) || null;
+  }
+  function remainingCount() {
+    return CARD_TOTAL - state.eliminated.size;
+  }
+  function nextAliveAfter(id) {
+    for (let step = 1; step <= state.players.length; step++) {
+      const idx = (id + step) % state.players.length;
+      if (state.players[idx].status !== "out") return idx;
+    }
+    return id;
+  }
+  function canAct() {
+    return state.screen === "game" && state.active === 0 && ["idle", "answered", "verbal"].includes(state.phase);
+  }
+  function stepForRail() {
+    if (state.overlay && ["correct", "wrong"].includes(state.overlay.type)) return 3;
+    if (state.overlay && state.overlay.type === "guess") return 3;
+    if (state.screen === "result" || state.screen === "final") return 4;
+    if (["login", "hub", "home", "lobby"].includes(state.screen)) return 0;
+    if (state.phase === "answered" || state.phase === "verbal") return 2;
+    if (state.phase === "answering") return 1;
+    return 1;
+  }
+  function updateRail() {
+    const current = stepForRail();
+    railSteps.querySelectorAll("li").forEach((li) => {
+      const n = Number(li.dataset.step);
+      li.classList.toggle("current", n === current);
+      li.classList.toggle("done", n < current);
+    });
+  }
+
+  /* ---------- flow ---------- */
+  function maskPhone(raw) {
+    const digits = String(raw || "").replace(/\D/g, "");
+    return digits.length === 11 ? `${digits.slice(0, 3)}****${digits.slice(7)}` : raw;
+  }
+
+  function applyUserToMe() {
+    const preset = PLAYER_TEMPLATES[state.user.avatarId] || PLAYER_TEMPLATES[0];
+    const me = state.players[0];
+    const nick = state.user.nickname || "阿满";
+    me.short = nick;
+    me.name = `${nick}（你）`;
+    me.skin = preset.skin;
+    me.hair = preset.hair;
+    me.shirt = preset.shirt;
+    me.pants = preset.pants;
+  }
+
+  function goLogin() {
+    clearTimers();
+    state = createInitialState();
+    render();
+  }
+
+  function resetToHub() {
+    clearTimers();
+    const user = { ...state.user, loggedIn: true };
+    state = createInitialState();
+    state.user = user;
+    state.screen = "hub";
+    state.overlay = null;
+    applyUserToMe();
+    render();
+  }
+
+  function goGameHome() {
+    clearTimers();
+    state.screen = "home";
+    state.overlay = null;
+    render();
+  }
+
+  function submitLogin() {
+    const draft = state.loginDraft;
+    const nickname = draft.nickname.trim();
+    const phone = draft.phone.replace(/\D/g, "");
+    if (!nickname) {
+      state.loginDraft.error = "先给自己起个用户名";
+      render();
+      return;
+    }
+    if (!/^1\d{10}$/.test(phone)) {
+      state.loginDraft.error = "请授权或输入 11 位手机号";
+      render();
+      return;
+    }
+    if (!draft.agreed) {
+      state.loginDraft.error = "请先勾选同意用户协议与隐私政策";
+      render();
+      return;
+    }
+    state.user = {
+      loggedIn: true,
+      nickname,
+      phoneRaw: phone,
+      phoneMasked: maskPhone(phone),
+      avatarId: draft.avatarId,
+      role: "user"
+    };
+    state.loginDraft.error = "";
+    applyUserToMe();
+    state.screen = "hub";
+    state.overlay = null;
+    render();
+    toast(`欢迎，${nickname} · 已登录`);
+  }
+
+  function openLobby() {
+    state.screen = "lobby";
+    state.overlay = null;
+    render();
+  }
+
+  function startRound() {
+    clearTimers();
+    state.overlay = null;
+    state.selectedGuess = null;
+    state.question = null;
+    state.answer = null;
+    state.suggested = [];
+    state.aiStage = "";
+    state.eliminated = new Set();
+    state.roundData = null;
+    state.screen = "game";
+
+    const deck = shuffle(CARDS).slice(0, state.players.length);
+    state.players.forEach((p, idx) => {
+      p.cardId = deck[idx].id;
+      p.status = "";
+      p.reduced = CARD_TOTAL;
+      p._roundRemaining = CARD_TOTAL;
+    });
+
+    const startIdx = (state.round - 1) % state.players.length;
+    state.active = startIdx;
+    if (startIdx === 0) {
+      state.phase = "idle";
+      render();
+    } else {
+      state.phase = "ai";
+      state.aiStage = "thinking";
+      render();
+      later(stepAI, 950);
+    }
+  }
+
+  function beginAITurn(idx) {
+    state.active = idx;
+    state.phase = "ai";
+    state.aiStage = "thinking";
+    state.question = null;
+    state.answer = null;
+    state.suggested = [];
+    render();
+    later(stepAI, 900);
+  }
+
+  function stepAI() {
+    const p = state.players[state.active];
+    p.reduced = Math.max(1, p.reduced - 5);
+    p._roundRemaining = p.reduced;
+    state.aiStage = "acting";
+    render();
+    later(() => {
+      if (p.reduced <= 9) {
+        winRound(p.id, p.reduced);
+      } else {
+        passTurnFromAI();
+      }
+    }, 820);
+  }
+
+  function passTurnFromAI() {
+    const nxt = nextAliveAfter(state.active);
+    if (nxt === 0) {
+      state.active = 0;
+      state.phase = "idle";
+      state.question = null;
+      state.answer = null;
+      state.suggested = [];
+      render();
+    } else {
+      beginAITurn(nxt);
+    }
+  }
+
+  function endTurn() {
+    if (!canAct()) return;
+    state.question = null;
+    state.answer = null;
+    state.suggested = [];
+    const nxt = nextAliveAfter(state.active);
+    if (nxt === 0) {
+      state.phase = "idle";
+      render();
+    } else {
+      beginAITurn(nxt);
+    }
+  }
+
+  function askQuestion(q) {
+    if (state.active !== 0 || state.phase !== "idle") return;
+    state.overlay = null;
+    state.question = q;
+    state.answer = null;
+    state.suggested = [];
+    state.phase = "answering";
+    render();
+    clearTimers();
+    later(() => {
+      const card = getMyCard();
+      const ans = q.attr ? !!card.attr[q.attr] : false;
+      state.answer = q.attr ? ans : null;
+      if (q.attr) {
+        state.suggested = CARDS
+          .filter((c) => !state.eliminated.has(c.id) && !!c.attr[q.attr] !== ans)
+          .map((c) => c.id);
+      }
+      state.phase = "answered";
+      render();
+    }, 1150);
+  }
+
+  function askVerbal() {
+    if (state.active !== 0 || state.phase !== "idle") return;
+    state.overlay = null;
+    state.question = { id: "verbal", icon: "💬", text: "口头自由提问", attr: null };
+    state.answer = null;
+    state.suggested = [];
+    state.phase = "verbal";
+    render();
+  }
+
+  function applySuggest() {
+    if (!canAct() || !state.suggested.length) return;
+    const n = state.suggested.length;
+    state.suggested.forEach((id) => state.eliminated.add(id));
+    state.suggested = [];
+    render();
+    toast(`已排除 ${n} 张，还剩 ${remainingCount()} 张候选`);
+  }
+
+  function toggleCard(id) {
+    if (!canAct()) return;
+    if (state.eliminated.has(id)) state.eliminated.delete(id);
+    else state.eliminated.add(id);
+    state.suggested = state.suggested.filter((s) => s !== id);
+    render();
+  }
+
+  function openGuess() {
+    if (state.active !== 0 || state.phase === "ai" || state.phase === "answering" || state.phase === "reveal" || state.phase === "out") return;
+    state.overlay = { type: "guess" };
+    state.selectedGuess = null;
+    render();
+  }
+
+  function selectGuess(id) {
+    if (!CARDS.some((c) => c.id === id)) return;
+    state.selectedGuess = id;
+    render();
+  }
+
+  function confirmGuess() {
+    if (!state.selectedGuess || state.overlay?.type !== "guess") return;
+    const guessed = state.selectedGuess;
+    const correct = guessed === state.players[0].cardId;
+    state.overlay = null;
+    state.selectedGuess = null;
+    clearTimers();
+
+    if (correct) {
+      const remaining = remainingCount();
+      const bonus = (CARD_TOTAL - remaining) * 5;
+      const gained = 100 + bonus;
+      const me = state.players[0];
+      me.score += gained;
+      me.crowns += 1;
+      me.status = "win";
+      me._roundRemaining = remaining;
+      state.roundData = { winnerId: 0, gained, base: 100, bonus, remaining, guessedId: guessed };
+      state.phase = "reveal";
+      state.overlay = { type: "correct" };
+      render();
+    } else {
+      state.players[0].status = "out";
+      state.phase = "out";
+      state.overlay = { type: "wrong", guessedId: guessed };
+      render();
+    }
+  }
+
+  function acceptCrown() {
+    state.overlay = null;
+    state.screen = "result";
+    render();
+  }
+
+  function continueAfterWrong() {
+    state.overlay = null;
+    const candidates = state.players.filter((p) => p.id !== 0);
+    const winner = candidates.reduce((best, p) => (p.id === 2 ? p : best), candidates[0]);
+    const winIdx = state.players.findIndex((p) => p.id === winner.id);
+    winRound(winIdx, Math.min(winner.reduced, 7));
+  }
+
+  function winRound(winnerIdx, remaining) {
+    clearTimers();
+    const winner = state.players[winnerIdx];
+    const safeRemaining = Math.max(1, Math.min(CARD_TOTAL, remaining));
+    const gained = 100 + (CARD_TOTAL - safeRemaining) * 5;
+    winner.score += gained;
+    winner.crowns += 1;
+    winner._roundRemaining = safeRemaining;
+    state.players.forEach((p) => {
+      if (p.id === winner.id) p.status = "win";
+      else if (p.status !== "out") p.status = "miss";
+    });
+    state.roundData = { winnerId: winner.id, gained, base: 100, bonus: gained - 100, remaining: safeRemaining };
+    state.overlay = null;
+    state.phase = "result";
+    state.screen = "result";
+    render();
+  }
+
+  function nextRound() {
+    if (state.round >= state.totalRounds) {
+      state.screen = "final";
+      state.overlay = null;
+      render();
+      return;
+    }
+    state.round += 1;
+    startRound();
+  }
+
+  function playAgain() {
+    clearTimers();
+    state.round = 1;
+    state.players.forEach((p) => {
+      p.score = 0;
+      p.crowns = 0;
+      p.status = "";
+      p.reduced = CARD_TOTAL;
+      p.cardId = null;
+    });
+    state.eliminated = new Set();
+    state.roundData = null;
+    state.screen = "lobby";
+    state.overlay = null;
+    render();
+  }
+
+  function sortedPlayers() {
+    return state.players.slice().sort((a, b) => b.score - a.score || b.crowns - a.crowns || a.id - b.id);
+  }
+
+  async function copyRoom() {
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(ROOM_CODE);
+      ok = true;
+    } catch (err) {
+      ok = false;
+    }
+    toast(ok ? `房间号 ${ROOM_CODE} 已复制` : `房间号 ${ROOM_CODE}，请手动记下`);
+  }
+
+  /* ---------- render: screens ---------- */
+  function render() {
+    const html =
+      state.screen === "login" ? renderLogin() :
+      state.screen === "hub" ? renderHub() :
+      state.screen === "home" ? renderHome() :
+      state.screen === "lobby" ? renderLobby() :
+      state.screen === "game" ? renderGame() :
+      state.screen === "result" ? renderResult() :
+      renderFinal();
+    app.innerHTML = html;
+    renderOverlay();
+    updateRail();
+
+    if (state.screen === "game" && state.overlay) {
+      const answer = state.overlay.type === "guess" ? document.querySelector(".guess-item.selected") : null;
+      if (answer) answer.focus({ preventScroll: true });
+    }
+  }
+
+  function renderLogin() {
+    const d = state.loginDraft;
+    const avatars = PLAYER_TEMPLATES.map((p, idx) => `
+      <button type="button" class="avatar-opt ${d.avatarId === idx ? "selected" : ""}" data-action="pick-login-avatar" data-avatar="${idx}"
+        aria-label="选择像素头像 ${idx + 1}" aria-pressed="${d.avatarId === idx}">
+        ${avatarSvg(p)}
+      </button>`).join("");
+
+    return `
+      <div class="screen login">
+        <div class="login-top">
+          <div class="brand-row"><span class="brand-mark"></span>派对玩咖 <span class="pill">账号登录</span></div>
+          <button type="button" class="icon-btn" data-action="open-rules" aria-label="查看玩法规则">?</button>
+        </div>
+        <section class="login-hero">
+          <div class="eyebrow">一个账号 · 所有玩法</div>
+          <h1>先登录，<br><em>再开局。</em></h1>
+          <p>微信授权后保存头像、用户名和手机号。进入玩法大厅，任意切换「谁是卧底」和「脑门贴贴」。</p>
+        </section>
+        <section class="login-card" aria-label="登录资料">
+          <span class="field-label">选一个像素头像</span>
+          <div class="avatar-picker" role="group" aria-label="头像选择">${avatars}</div>
+          <label class="field-label" for="loginNick">用户名</label>
+          <input id="loginNick" class="login-input" type="text" maxlength="12" value="${escapeHtml(d.nickname)}" placeholder="2–12 个字符" autocomplete="nickname">
+          <div class="field-gap"></div>
+          <label class="field-label" for="loginPhone">手机号</label>
+          <div class="phone-row">
+            <input id="loginPhone" class="login-input" type="tel" inputmode="numeric" maxlength="11" value="${escapeHtml(d.phone)}" placeholder="11 位手机号" autocomplete="tel">
+            <button type="button" class="phone-btn" data-action="phone-auth">微信授权</button>
+          </div>
+          <label class="agree-row" for="loginAgree">
+            <input id="loginAgree" type="checkbox" data-action="toggle-agree" ${d.agreed ? "checked" : ""}>
+            <span>已阅读并同意《用户协议》和《隐私政策》，手机号仅用于账号识别与找回。</span>
+          </label>
+          <p class="login-error" role="alert">${escapeHtml(d.error)}</p>
+          <button type="button" class="btn primary big" style="width:100%" data-action="login-submit">登录，进入玩法大厅 <span class="arr">→</span></button>
+          <p class="login-note">原型已预填演示资料，不会真的发送或保存手机号</p>
+        </section>
+      </div>`;
+  }
+
+  function renderHub() {
+    const u = state.user;
+    const av = PLAYER_TEMPLATES[u.avatarId] || PLAYER_TEMPLATES[0];
+    return `
+      <div class="screen hub">
+        <div class="hub-top">
+          <div class="hub-brand"><span class="brand-mark"></span>派对玩咖</div>
+          <button type="button" class="hub-user" data-action="open-profile" aria-label="打开账号与权限">
+            ${avatarSvg(av, "sm")}<span class="hub-user-name">${escapeHtml(u.nickname)}</span>
+          </button>
+        </div>
+        <section class="hub-hero">
+          <div class="hi">玩法大厅</div>
+          <h1>晚上好，<em>${escapeHtml(u.nickname)}</em></h1>
+          <p>挑一个玩法，把朋友拉进同一个房间。</p>
+          <div class="hub-badges">
+            <span class="ok">● 已登录</span>
+            <span>普通用户</span>
+            <span>手机 ${escapeHtml(u.phoneMasked)}</span>
+          </div>
+        </section>
+        <div class="game-list">
+          <button type="button" class="game-card undercover" data-action="open-undercover">
+            <div class="g-top"><span class="game-badge">现有玩法</span></div>
+            <h3>谁是卧底</h3>
+            <p>平民、卧底与白板，一句话描述加投票找出卧底。</p>
+            <div class="game-meta"><span>3–8 人</span><span>描述 + 投票</span></div>
+            <div class="game-art" aria-hidden="true"><span class="g-art-emoji">🕵️</span></div>
+            <span class="game-cta">打开玩法 <span aria-hidden="true">→</span></span>
+          </button>
+          <button type="button" class="game-card forehead" data-action="enter-forehead">
+            <div class="g-top"><span class="game-badge new">新玩法 · 有原型</span></div>
+            <h3>脑门贴贴</h3>
+            <p>全桌都知道你是什么，除了你自己。问一个是非问题，抢答你的脑门卡。</p>
+            <div class="game-meta"><span>2–8 人</span><span>5 回合</span><span>口头问答</span></div>
+            <div class="game-art" aria-hidden="true">
+              <span class="mini-card m1">🐼</span>
+              <span class="mini-card m2">🍓</span>
+              <span class="mini-card m3">?</span>
+            </div>
+            <span class="game-cta">进入玩法 <span aria-hidden="true">→</span></span>
+          </button>
+        </div>
+        <div class="hub-more">
+          <span>更多玩法筹备中，共用账号、房间与战绩</span>
+          <button type="button" data-action="more-games">了解接入方式</button>
+        </div>
+        <div class="hub-foot" aria-label="平台能力">
+          <div><b>一个账号</b><span>头像 · 用户名 · 手机号</span></div>
+          <div><b>一套房间</b><span>按玩法加载规则引擎</span></div>
+          <div><b>角色权限</b><span>用户 / 房主 / 管理员</span></div>
+        </div>
+      </div>`;
+  }
+
+  function renderHome() {
+    return `
+      <div class="screen home">
+        <div class="home-top">
+          <div class="home-top-left">
+            <button type="button" class="icon-btn" data-action="hub-back" aria-label="返回玩法大厅">←</button>
+            <div class="brand-row"><span class="brand-mark"></span>派对玩咖 <span class="pill">脑门贴贴</span></div>
+          </div>
+          <button type="button" class="icon-btn" data-action="open-rules" aria-label="查看玩法规则">?</button>
+        </div>
+        <section class="hero">
+          <div class="hero-kicker">2–8 人 · 5 回合 · 约 10 分钟</div>
+          <h1>脑门<em>贴贴</em></h1>
+          <p>全桌都知道你是什么，<br>除了你自己。</p>
+          <div class="hero-deck" aria-hidden="true">
+            <span class="spark s1"></span><span class="spark s2"></span>
+            <div class="hc c1"><span>🐼</span><span class="tag">熊猫</span></div>
+            <div class="hc c2"><span>🍓</span><span class="tag">草莓</span></div>
+            <div class="hc c3"><span>🚀</span><span class="tag">火箭</span></div>
+            <div class="hc c4"><span>?</span><span class="tag">这是你</span></div>
+          </div>
+        </section>
+        <div class="home-actions">
+          <button type="button" class="btn primary big" data-action="home-create">创建房间 <span class="arr">→</span></button>
+          <button type="button" class="btn ghost big" data-action="join-open">加入房间</button>
+        </div>
+        <div class="howto" aria-label="玩法三步">
+          <span><b>看别人</b> <i>→</i> 他们脑门上的牌</span>
+          <span><b>问问题</b> <i>→</i> 是或否</span>
+          <span><b>抢答</b> <i>→</i> 猜自己的牌</span>
+        </div>
+        <div class="home-foot">线下聚会 · 每人一部手机 · 口头问答</div>
+      </div>`;
+  }
+
+  function renderLobby() {
+    const playerCards = state.players.map((p, idx) => `
+      <div class="player-card ${idx === 0 ? "me" : ""}">
+        ${avatarSvg(p)}
+        <div class="player-info">
+          <div class="player-name">${escapeHtml(p.name)} ${idx === 0 ? '<span class="mini-tag">房主</span>' : ""}</div>
+          <div class="player-status ${idx === 0 ? "wait" : ""}">${idx === 0 ? "你 · 等待开局" : "已准备 ✓"}</div>
+        </div>
+      </div>`).join("");
+
+    return `
+      <div class="screen lobby">
+        <header class="nav">
+          <button type="button" class="icon-btn" data-action="game-home" aria-label="返回脑门贴贴首页">←</button>
+          <div class="nav-title">等待开局<span>派对玩咖 · 脑门贴贴</span></div>
+          <button type="button" class="code-chip" data-action="copy-room" aria-label="复制房间号 482913">房间 482 913</button>
+        </header>
+        <section class="lobby-hero">
+          <div class="lobby-label"><span>已到 <b>4</b> / 8 人</span><span>2 人即可开始</span></div>
+          <div class="player-grid">${playerCards}</div>
+          <div class="invite-row">
+            <span>把房间号发到群里，拉朋友进来</span>
+            <button type="button" class="link-btn" data-action="copy-room">复制房间号</button>
+          </div>
+        </section>
+        <section class="setup-card" aria-label="对局设置">
+          <div class="setup-row"><span>卡包</span><button type="button" data-action="open-pack">生活万物 · 24 张 ›</button></div>
+          <div class="setup-row"><span>回合</span><span>共 5 回合</span></div>
+          <div class="setup-row"><span>模式</span><span>标准 · 答错出局</span></div>
+        </section>
+        <div class="lobby-cta">
+          <button type="button" class="btn primary big" data-action="start-game">开始演示对局 <span class="arr">→</span></button>
+          <p>你是房主 · 原型中其他 3 位由脚本扮演</p>
+        </div>
+      </div>`;
+  }
+
+  function promptBarHtml() {
+    if (state.active === 0) {
+      if (state.phase === "idle") {
+        return `<div class="prompt-bar my">
+          <span class="pulse-dot"></span>
+          <div class="prompt-text">轮到你了 · 先问一个「是 / 否」问题<b class="sub">每回合只能问 1 个；也可以直接锁定答案</b></div>
+        </div>`;
+      }
+      if (state.phase === "answering") {
+        return `<div class="prompt-bar my">
+          <span class="pulse-dot"></span>
+          <div class="prompt-text">其他人正在回答：<b>${escapeHtml(state.question.text)}</b><b class="sub">听大家的回答…</b></div>
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>`;
+      }
+      if (state.phase === "answered") {
+        const ans = state.answer;
+        return `<div class="prompt-bar answered">
+          <span class="prompt-answer-badge ${ans ? "yes" : "no"}">${ans ? "是" : "否"}</span>
+          <div class="prompt-text"><b>${escapeHtml(state.question.text)}</b><b class="sub">亮黄边的卡和回答冲突，可以一键翻掉</b></div>
+          ${state.suggested.length ? `<button type="button" class="btn yellow small" data-action="apply-suggest">排除 ${state.suggested.length} 张</button>` : ""}
+        </div>`;
+      }
+      return `<div class="prompt-bar answered">
+        <span class="prompt-answer-badge yes">口头</span>
+        <div class="prompt-text"><b>按大家的回答，自己翻掉不可能的卡</b><b class="sub">点任意卡片翻掉或恢复；锁答案前可以随便改</b></div>
+      </div>`;
+    }
+    const p = state.players[state.active];
+    const detail = state.aiStage === "acting"
+      ? `${p.short} 排除了 5 张 · 还剩 ${p.reduced} 张`
+      : `${p.short} 正在想下一个问题…`;
+    return `<div class="prompt-bar ai">
+      <span class="pulse-dot"></span>
+      <div class="prompt-text"><b>${escapeHtml(detail)}</b><b class="sub">${state.aiStage === "acting" ? "还没猜，轮次马上传回给你" : "稍等一下"}</b></div>
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>`;
+  }
+
+  function renderGame() {
+    const me = state.players[0];
+    const activeP = state.players[state.active];
+    const myTurn = state.active === 0;
+    const interactive = canAct();
+
+    const scoreStrip = state.players.map((p) => `
+      <div class="score-p ${p.id === state.active ? "active" : ""}">
+        ${avatarSvg(p, "sm")}
+        <div class="score-meta">
+          <div class="score-name">${p.id === 0 ? "你" : escapeHtml(p.short)}</div>
+          <div class="score-num">${p.score}</div>
+        </div>
+        ${p.crowns ? `<span class="crown-mark" aria-label="已获得 ${p.crowns} 个皇冠">👑${p.crowns}</span>` : ""}
+      </div>`).join("");
+
+    const opponents = state.players.slice(1).map((p) => {
+      const card = cardById(p.cardId);
+      return `
+        <div class="opp ${p.id === state.active ? "active" : ""}">
+          ${avatarSvg(p, "sm")}
+          <div class="opp-meta">
+            <div class="opp-name">${escapeHtml(p.short)}</div>
+            <div class="opp-card"><span class="em">${card.emoji}</span>${card.name}</div>
+          </div>
+        </div>`;
+    }).join("");
+
+    const tiles = CARDS.map((c) => {
+      const out = state.eliminated.has(c.id);
+      const suggested = !out && state.suggested.includes(c.id);
+      return `<button type="button" class="tile ${out ? "out" : ""} ${suggested ? "suggest" : ""}"
+        data-action="tap-card" data-card="${c.id}" ${interactive ? "" : "disabled"}
+        aria-pressed="${out}" aria-label="${c.name}，${out ? "已排除" : "保留中"}${suggested ? "，建议排除" : ""}">
+        <span class="tile-emoji" aria-hidden="true">${c.emoji}</span>
+        <span class="tile-name">${c.name}</span>
+      </button>`;
+    }).join("");
+
+    let boardTip;
+    if (state.phase === "answered") boardTip = `<b>亮黄边</b> = 与回答冲突的候选，点一下也能单独排除`;
+    else if (state.phase === "verbal") boardTip = `按口头回答手动点卡翻面，再点一次恢复`;
+    else if (state.phase === "answering") boardTip = `先听大家回答，稍后会自动标出可排除的卡`;
+    else if (!myTurn) boardTip = `等 ${escapeHtml(activeP.short)} 行动时，你可以先观察自己的候选`;
+    else boardTip = `点卡片翻掉不可能项，<b>${remainingCount()}</b> 张候选里只有一张属于你`;
+
+    let actions;
+    if (!myTurn) {
+      actions = `<div class="action-bar"><div class="waiting"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>${escapeHtml(activeP.short)} 的回合</div></div>`;
+    } else if (state.phase === "idle") {
+      actions = `<div class="action-bar">
+        <button type="button" class="btn primary" data-action="ask-open">提问 <span aria-hidden="true">💬</span></button>
+        <button type="button" class="btn ghost" data-action="guess-open">直接猜</button>
+      </div>`;
+    } else if (state.phase === "answering") {
+      actions = `<div class="action-bar"><div class="waiting"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>听大家回答中…</div></div>`;
+    } else {
+      actions = `<div class="action-bar">
+        <button type="button" class="btn primary" data-action="guess-open">我猜是… <span aria-hidden="true">🔒</span></button>
+        <button type="button" class="btn ghost" data-action="end-turn">结束回合</button>
+      </div>`;
+    }
+
+    return `
+      <div class="screen game">
+        <header class="nav">
+          <button type="button" class="icon-btn" data-action="leave-open" aria-label="退出本局">←</button>
+          <div class="round-title">第 ${state.round} / ${state.totalRounds} 回合 <span>· 房间 ${ROOM_CODE}</span></div>
+          <button type="button" class="icon-btn" data-action="open-rules" aria-label="查看规则">?</button>
+        </header>
+        <div class="score-strip" aria-label="玩家积分">${scoreStrip}</div>
+        ${promptBarHtml()}
+        <section class="opp-section" aria-label="其他玩家脑门上的卡">
+          <div class="section-overline"><span>别人脑门上的牌 · 你全看得见</span><span>${myTurn ? "别让他们看到你的屏幕" : "观战中"}</span></div>
+          <div class="opp-row">${opponents}</div>
+        </section>
+        <section class="board-panel" aria-label="我的候选卡">
+          <div class="board-head">
+            <div class="my-forehead">
+              <span class="q-card" aria-hidden="true">?</span>
+              <div><div class="overline">我的脑门</div><b>全场只有我自己看不到</b></div>
+            </div>
+            <div class="cand-count"><b>${remainingCount()}</b><span>张候选 / 共 ${CARD_TOTAL}</span></div>
+          </div>
+          <p class="board-tip">${boardTip}</p>
+          <div class="card-grid" role="group" aria-label="24 张候选卡，点击翻掉或恢复">${tiles}</div>
+        </section>
+        ${actions}
+      </div>`;
+  }
+
+  function renderResult() {
+    const rd = state.roundData;
+    const winner = playerById(rd.winnerId);
+    const winCard = cardById(winner.cardId);
+    const me = state.players[0];
+    const iWon = rd.winnerId === 0;
+
+    const reveal = state.players.map((p) => {
+      const c = cardById(p.cardId);
+      const statusLabel = p.status === "win" ? "猜中" : p.status === "out" ? "答错出局" : "未答出";
+      const statusCls = p.status === "win" ? "win" : p.status === "out" ? "out" : "miss";
+      return `<div class="rv ${p.status === "win" ? "winner" : ""}">
+        <div class="rv-card" aria-hidden="true">${c.emoji}</div>
+        <div class="rv-name">${p.id === 0 ? "你" : escapeHtml(p.short)}</div>
+        <div class="rv-label">${c.name}</div>
+        <div class="rv-status ${statusCls}">${statusLabel}</div>
+      </div>`;
+    }).join("");
+
+    const board = sortedPlayers().map((p) => `
+      <div class="sb-row ${p.id === 0 ? "me" : ""}">
+        ${avatarSvg(p, "sm")}
+        <span class="sb-name">${p.id === 0 ? "你" : escapeHtml(p.short)}</span>
+        <span class="sb-crowns">${p.crowns ? "👑".repeat(Math.min(p.crowns, 5)) : "—"}</span>
+        <span class="sb-score">${p.score}</span>
+      </div>`).join("");
+
+    const headline = iWon
+      ? `你抢答成功 <em>+${rd.gained}</em>`
+      : `${escapeHtml(winner.short)} 抢先一步`;
+
+    return `
+      <div class="screen result">
+        <header class="nav">
+          <button type="button" class="icon-btn" data-action="leave-open" aria-label="返回首页">←</button>
+          <div class="nav-title">第 ${state.round} 回合结算<span>${iWon ? "这一局你拿下皇冠" : "下回合还有机会"}</span></div>
+          <span style="width:34px"></span>
+        </header>
+        <div class="result-hero">
+          <span class="crown-big" aria-hidden="true">👑</span>
+          <h2>${headline}</h2>
+          <p class="rsub">${escapeHtml(winner.name)} 的脑门卡是「${winCard.name}」</p>
+          <div class="winner-card-row">
+            <div class="reveal-card ${iWon ? "me" : ""}">
+              <span class="re">${winCard.emoji}</span>
+              <span class="rn">${winCard.name}</span>
+            </div>
+            <div class="gain-box">
+              <div class="gain-num">+${rd.gained}<small>分</small></div>
+              <div class="gain-detail">基础 ${rd.base} 分<br>效率奖励 +${rd.bonus}（剩 ${rd.remaining} 张候选）</div>
+            </div>
+          </div>
+        </div>
+
+        <section class="reveal-section" aria-label="本回合所有脑门卡">
+          <div class="section-overline"><span>翻开所有人的脑门</span><span>本回合脑门卡已全部揭晓</span></div>
+          <div class="reveal-grid">${reveal}</div>
+        </section>
+
+        <div class="scoreboard" aria-label="当前积分">
+          ${board}
+        </div>
+
+        <div class="result-cta">
+          ${state.round >= state.totalRounds
+            ? `<button type="button" class="btn primary big" data-action="go-final">查看最终排名 <span class="arr">→</span></button>`
+            : `<button type="button" class="btn primary big" data-action="next-round">第 ${state.round + 1} 回合 <span class="arr">→</span></button>`}
+          <button type="button" class="btn ghost medium" data-action="exit-to-hub">结束并返回玩法大厅</button>
+        </div>
+      </div>`;
+  }
+
+  function renderFinal() {
+    const ranking = sortedPlayers();
+    const champ = ranking[0];
+    const me = state.players[0];
+    const rows = ranking.map((p, idx) => `
+      <div class="sb-row ${p.id === 0 ? "me" : ""}">
+        <span style="width:17px;font-size:10px;color:#8f86a7;font-weight:800">${idx + 1}</span>
+        ${avatarSvg(p, "sm")}
+        <span class="sb-name">${p.id === 0 ? "你（阿满）" : escapeHtml(p.short)}</span>
+        <span class="sb-crowns">${p.crowns ? "👑".repeat(Math.min(p.crowns, 5)) : "—"}</span>
+        <span class="sb-score">${p.score}</span>
+      </div>`).join("");
+
+    return `
+      <div class="screen final">
+        <header class="nav">
+          <span style="width:34px"></span>
+          <div class="nav-title">本局结算<span>房间 ${ROOM_CODE} · 共 ${state.totalRounds} 回合</span></div>
+          <button type="button" class="icon-btn" data-action="exit-to-hub" aria-label="返回玩法大厅">×</button>
+        </header>
+        <div class="final-hero">
+          <div class="final-avatar">
+            <span class="crown-big" aria-hidden="true">👑</span>
+            ${avatarSvg(champ, "lg")}
+          </div>
+          <div class="kicker-final">本局冠军</div>
+          <h2>${champ.id === 0 ? "你赢麻了！" : `${escapeHtml(champ.short)} 拿下本局`}</h2>
+          <p>${champ.id === 0 ? "全桌的信息差都没难住你。" : "输赢不重要，下回合把皇冠抢回来。"} 积分 <b>${champ.score}</b></p>
+        </div>
+        <div class="scoreboard" aria-label="最终排名">${rows}</div>
+        <div class="result-cta">
+          <button type="button" class="btn primary big" data-action="play-again">再来一局 <span class="arr">→</span></button>
+          <button type="button" class="btn ghost medium" data-action="exit-to-hub">返回玩法大厅</button>
+        </div>
+      </div>`;
+  }
+
+  /* ---------- render: overlay ---------- */
+  function renderOverlay() {
+    const ov = state.overlay;
+    if (!ov) {
+      overlayEl.hidden = true;
+      overlayEl.innerHTML = "";
+      return;
+    }
+    overlayEl.hidden = false;
+
+    if (ov.type === "question") {
+      const items = QUESTIONS.map((q) => `
+        <button type="button" class="q-item" data-action="pick-question" data-q="${q.id}">
+          <span class="q-ico" aria-hidden="true">${q.icon}</span>
+          <span class="q-txt"><b>${q.text}</b><span>${q.hint}</span></span>
+          <span class="q-arrow" aria-hidden="true">›</span>
+        </button>`).join("");
+      overlayEl.innerHTML = `
+        <div class="backdrop" data-action="backdrop-close"></div>
+        <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="qSheetTitle">
+          <div class="sheet-grab"></div>
+          <div class="sheet-head">
+            <div><h3 id="qSheetTitle">选一个问题问大家</h3><p>只能用「是 / 否」回答。每回合只能问 1 个，问完可以排除再猜。</p></div>
+            <button type="button" class="sheet-close" data-action="close-sheet" data-autofocus aria-label="关闭">×</button>
+          </div>
+          <div class="q-list">${items}</div>
+          <div class="q-verbal">
+            <button type="button" class="q-item" data-action="ask-verbal">
+              <span class="q-ico" aria-hidden="true">💬</span>
+              <span class="q-txt"><b>口头自由提问</b><span>自己组织问题，按回答手动翻牌（不自动标注）</span></span>
+              <span class="q-arrow" aria-hidden="true">›</span>
+            </button>
+          </div>
+          <p class="sheet-note">面对面玩时直接开口问；系统会按卡牌属性自动标注冲突候选，一键即可排除。</p>
+        </section>`;
+      return;
+    }
+
+    if (ov.type === "pack") {
+      const items = CARDS.map((c) => `<div class="pack-item"><span class="pe" aria-hidden="true">${c.emoji}</span><span class="pn">${c.name}</span></div>`).join("");
+      overlayEl.innerHTML = `
+        <div class="backdrop" data-action="backdrop-close"></div>
+        <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="packTitle">
+          <div class="sheet-grab"></div>
+          <div class="sheet-head">
+            <div><h3 id="packTitle">生活万物 · 24 张</h3><p>每回合每人随机抽 1 张不同的卡；其他人都看得到，只有本人看不到。</p></div>
+            <button type="button" class="sheet-close" data-action="close-sheet" data-autofocus aria-label="关闭">×</button>
+          </div>
+          <div class="pack-grid">${items}</div>
+          <p class="sheet-note">正式版每包建议 30–40 张，抽取其中 24 张作为本回合公共候选池；原型直接用全部 24 张。</p>
+        </section>`;
+      return;
+    }
+
+    if (ov.type === "guess") {
+      const remainingCards = CARDS.filter((c) => !state.eliminated.has(c.id));
+      const grid = remainingCards.length ? remainingCards.map((c) => `
+        <button type="button" class="guess-item ${state.selectedGuess === c.id ? "selected" : ""}" data-action="pick-guess" data-card="${c.id}" aria-pressed="${state.selectedGuess === c.id}">
+          <span class="ge" aria-hidden="true">${c.emoji}</span><span class="gn">${c.name}</span>
+        </button>`).join("") : "";
+      overlayEl.innerHTML = `
+        <div class="backdrop" data-action="backdrop-close"></div>
+        <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="guessTitle">
+          <div class="sheet-grab"></div>
+          <div class="sheet-head">
+            <div><h3 id="guessTitle">你脑门上是什么？</h3><p>还剩 ${remainingCards.length} 张候选。锁定后不能改；猜错本回合直接出局。</p></div>
+            <button type="button" class="sheet-close" data-action="close-sheet" data-autofocus aria-label="关闭">×</button>
+          </div>
+          ${remainingCards.length ? `<div class="guess-grid" role="group" aria-label="剩余候选">${grid}</div>` : `
+            <div class="empty-state">
+              <b>候选已经一张不剩了</b>
+              <span>可能是你把正确的卡也翻掉了。关闭后点已排除的卡片可以恢复，再回来锁定答案。</span>
+            </div>`}
+          <button type="button" class="btn primary medium" data-action="guess-confirm" ${state.selectedGuess ? "" : "disabled"}>
+            ${state.selectedGuess ? `锁定「${cardById(state.selectedGuess).name}」` : "先选一张卡"}
+          </button>
+          <p class="sheet-note">小提示：剩余候选越少，猜中得分越高。满分 215（100 基础 + 115 效率奖励）。</p>
+        </section>`;
+      return;
+    }
+
+    if (ov.type === "join") {
+      overlayEl.innerHTML = `
+        <div class="backdrop" data-action="backdrop-close"></div>
+        <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="joinTitle">
+          <div class="sheet-grab"></div>
+          <div class="sheet-head">
+            <div><h3 id="joinTitle">加入房间</h3><p>输入朋友屏幕上的 6 位房间号，立刻入座。</p></div>
+            <button type="button" class="sheet-close" data-action="close-sheet" data-autofocus aria-label="关闭">×</button>
+          </div>
+          <div class="join-field ${state.joinError ? "invalid" : ""}">
+            <input id="joinCodeInput" type="text" inputmode="numeric" maxlength="6" placeholder="6 位房间号" value="${escapeHtml(state.joinCode)}" aria-label="6 位房间号" autocomplete="off">
+            <button type="button" class="btn yellow" style="height:48px;border-radius:14px;padding:0 15px;flex:0 0 auto" data-action="join-confirm">加入</button>
+          </div>
+          <p class="join-error" role="alert">${state.joinError ? escapeHtml(state.joinError) : ""}</p>
+          <div class="join-hint">
+            <span>原型演示房间号：<b style="color:#fff;letter-spacing:.08em">482913</b></span>
+            <button type="button" data-action="join-fill">填入 482913</button>
+          </div>
+          <p class="sheet-note" style="margin-top:0">房间里是原型预设的 3 位朋友，加入后你会以房主视角体验对局。</p>
+        </section>`;
+      return;
+    }
+
+    if (ov.type === "rules") {
+      overlayEl.innerHTML = `
+        <div class="backdrop" data-action="backdrop-close"></div>
+        <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+          <div class="sheet-grab"></div>
+          <div class="sheet-head">
+            <div><h3 id="rulesTitle">脑门贴贴怎么玩</h3><p>2–8 人，每人一张自己看不见的脑门卡，先猜中自己卡的人拿皇冠。</p></div>
+            <button type="button" class="sheet-close" data-action="close-sheet" data-autofocus aria-label="关闭">×</button>
+          </div>
+          <ol class="rules-list">
+            <li><span class="rn">1</span><span><b>看别人，不看自己。</b>每人从公共候选池里抽 1 张卡；你能看到所有朋友的卡，但自己的卡只显示「?」。</span></li>
+            <li><span class="rn">2</span><span><b>轮流问一个是非问题。</b>轮到谁，谁口头问一个只能用「是 / 否」回答的问题，比如「是动物吗？」。每回合限问 1 个。</span></li>
+            <li><span class="rn">3</span><span><b>按回答翻牌。</b>把和回答冲突的候选卡翻掉。可以点单张，也可以点「排除 N 张」一键翻掉系统标出的冲突卡。</span></li>
+            <li><span class="rn">4</span><span><b>锁定答案或结束回合。</b>想清楚就「我猜是…」，锁定后不能改。猜对立刻拿下本回合；猜错「砰」地出局，轮到下一位。</span></li>
+            <li><span class="rn">5</span><span><b>得分 = 基础 100 + 效率奖励。</b>猜中时每排除 1 张候选 +5 分（最多 +115）。猜错 0 分，其他未猜中者 0 分。</span></li>
+            <li><span class="rn">6</span><span><b>5 回合定胜负。</b>每回合重新发牌、轮换首位玩家；累计积分最高者获胜，同分看皇冠数。</span></li>
+          </ol>
+          <div class="rules-divider"></div>
+          <p class="rules-foot"><b>原型说明：</b>当前为单机模拟对局，其他 3 位玩家由脚本扮演；系统会按卡牌属性替他们作答。正式版由真人房主建房，每人一部手机加入，回答靠现场口头交流（或外部语音通话）。</p>
+        </section>`;
+      return;
+    }
+
+    if (ov.type === "profile") {
+      const u = state.user;
+      const av = PLAYER_TEMPLATES[u.avatarId] || PLAYER_TEMPLATES[0];
+      overlayEl.innerHTML = `
+        <div class="backdrop" data-action="backdrop-close"></div>
+        <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+          <div class="sheet-grab"></div>
+          <div class="sheet-head">
+            <div><h3 id="profileTitle">账号与权限</h3><p>登录身份、资料与当前获得的权限。</p></div>
+            <button type="button" class="sheet-close" data-action="close-sheet" data-autofocus aria-label="关闭">×</button>
+          </div>
+          <div class="profile-card">
+            ${avatarSvg(av, "profile-av")}
+            <div>
+              <div class="profile-name">${escapeHtml(u.nickname)} <span class="role-chip">普通用户</span></div>
+              <div class="profile-phone">${escapeHtml(u.phoneMasked)} · 已绑定</div>
+            </div>
+          </div>
+          <div class="kv"><span>用户名</span><span>${escapeHtml(u.nickname)}</span></div>
+          <div class="kv"><span>账号角色</span><span>普通用户（player）</span></div>
+          <div class="kv"><span>房间身份</span><span>创建房间时成为房主</span></div>
+          <div class="perm-box">
+            <h4>当前权限</h4>
+            <div class="perm-row"><i>✓</i><span>修改自己的头像、用户名，查看脱敏手机号</span></div>
+            <div class="perm-row"><i>✓</i><span>创建 / 加入房间，进入所有已上线玩法</span></div>
+            <div class="perm-row"><i>✓</i><span>作为房主：设置卡包、开始对局、踢人、转让房主</span></div>
+            <div class="perm-row off"><i>—</i><span>管理后台：仅管理员可见，由超级管理员在后台授予，前台不可自行切换</span></div>
+          </div>
+          <p class="sheet-note">角色与权限在云函数中校验：普通用户不能调用管理接口；房主权限只在当前房间内生效；管理员负责用户与角色管理、卡包审核、内容审核与操作日志。</p>
+          <div class="dialog-actions" style="margin-top:12px;display:grid;gap:8px">
+            <button type="button" class="btn primary medium" data-action="close-sheet">返回玩法大厅</button>
+            <button type="button" class="btn ghost medium" data-action="logout">退出登录</button>
+          </div>
+        </section>`;
+      return;
+    }
+
+    if (ov.type === "undercover") {
+      overlayEl.innerHTML = `
+        <div class="backdrop" data-action="backdrop-close"></div>
+        <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="undercoverTitle">
+          <div class="sheet-grab"></div>
+          <div class="sheet-head">
+            <div><h3 id="undercoverTitle">谁是卧底 · 现有玩法</h3><p>同一个账号、同一套房间与战绩体系，按玩法加载不同规则。</p></div>
+            <button type="button" class="sheet-close" data-action="close-sheet" data-autofocus aria-label="关闭">×</button>
+          </div>
+          <ol class="rules-list">
+            <li><span class="rn">1</span><span><b>身份揭示：</b>3–8 人各自查看平民词 / 卧底词，白板没有词。</span></li>
+            <li><span class="rn">2</span><span><b>轮流描述：</b>每人用一句话描述自己的词，不能直接说出词。</span></li>
+            <li><span class="rn">3</span><span><b>集体投票：</b>票数最高者出局并公布身份；卧底出局则平民胜。</span></li>
+            <li><span class="rn">4</span><span><b>结算与再来一局：</b>公布双方词语，记录本局胜负。</span></li>
+          </ol>
+          <div class="rules-divider"></div>
+          <p class="rules-foot">本原型聚焦新增的「脑门贴贴」流程；「谁是卧底」沿用项目现有页面与交互，接入统一的登录、房间大厅和战绩后，从玩法大厅直接进入。</p>
+          <div class="dialog-actions" style="margin-top:12px">
+            <button type="button" class="btn primary medium" data-action="close-sheet">知道了</button>
+          </div>
+        </section>`;
+      return;
+    }
+
+    if (ov.type === "leave") {
+      overlayEl.innerHTML = `
+        <div class="backdrop" data-action="backdrop-close"></div>
+        <div class="sheet-dialog-wrap">
+          <section class="sheet-dialog" role="dialog" aria-modal="true" aria-labelledby="leaveTitle">
+            <span class="dialog-emoji" aria-hidden="true">🚪</span>
+            <h3 id="leaveTitle">退出本局？</h3>
+            <p>当前对局进度和积分会清空，回到玩法大厅；账号仍保持登录。</p>
+            <div class="dialog-actions">
+              <button type="button" class="btn primary medium" data-action="close-sheet" data-autofocus>继续玩</button>
+              <button type="button" class="btn ghost medium" data-action="exit-to-hub">退出并返回大厅</button>
+            </div>
+          </section>
+        </div>`;
+      return;
+    }
+
+    if (ov.type === "correct") {
+      const rd = state.roundData;
+      const c = getMyCard();
+      overlayEl.innerHTML = `
+        <div class="backdrop"></div>
+        <div class="sheet-dialog-wrap">
+          <section class="sheet-dialog" role="dialog" aria-modal="true" aria-labelledby="correctTitle">
+            <div class="confetti" aria-hidden="true">
+              <i style="left:8%;background:#ffd257;animation-delay:0s"></i>
+              <i style="left:22%;background:#ff6b5e;animation-delay:.35s"></i>
+              <i style="left:37%;background:#62e6c0;animation-delay:.15s"></i>
+              <i style="left:51%;background:#b99cff;animation-delay:.55s"></i>
+              <i style="left:66%;background:#ffd257;animation-delay:.25s"></i>
+              <i style="left:81%;background:#75baff;animation-delay:.48s"></i>
+              <i style="left:92%;background:#ff6b5e;animation-delay:.7s"></i>
+            </div>
+            <span class="dialog-emoji" aria-hidden="true">👑</span>
+            <h3 id="correctTitle">答对了！</h3>
+            <p>你的脑门卡是「${c.emoji} ${c.name}」<br>基础 100 + 效率奖励 ${rd.bonus}，拿走本回合皇冠。</p>
+            <div class="reveal-card me" style="margin:0 auto 4px;width:78px;height:94px">
+              <span class="re">${c.emoji}</span><span class="rn">${c.name}</span>
+            </div>
+            <div class="dialog-actions">
+              <button type="button" class="btn primary medium" data-action="accept-crown" data-autofocus>收下皇冠 +${rd.gained}</button>
+            </div>
+          </section>
+        </div>`;
+      return;
+    }
+
+    if (ov.type === "wrong") {
+      const c = getMyCard();
+      const guessed = cardById(ov.guessedId);
+      overlayEl.innerHTML = `
+        <div class="backdrop"></div>
+        <div class="sheet-dialog-wrap">
+          <section class="sheet-dialog" role="dialog" aria-modal="true" aria-labelledby="wrongTitle">
+            <span class="dialog-emoji" aria-hidden="true">💥</span>
+            <h3 id="wrongTitle">砰！猜错了</h3>
+            <p>你锁定了「${guessed.name}」，但脑门上其实是「${c.emoji} ${c.name}」。<br>本回合出局，其他玩家继续抢答。</p>
+            <div class="reveal-card" style="margin:0 auto 4px;width:78px;height:94px">
+              <span class="re">${c.emoji}</span><span class="rn">${c.name}</span>
+            </div>
+            <div class="dialog-actions">
+              <button type="button" class="btn primary medium" data-action="after-wrong" data-autofocus>看看谁赢了</button>
+            </div>
+          </section>
+        </div>`;
+      return;
+    }
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener("click", (event) => {
+    const el = event.target.closest("[data-action]");
+    if (!el) return;
+    const action = el.dataset.action;
+
+    switch (action) {
+      case "home-create":
+        openLobby();
+        toast("房间已创建 · 演示房间号 482913");
+        break;
+      case "join-open":
+        state.overlay = { type: "join" };
+        state.joinError = "";
+        render();
+        later(() => {
+          const input = document.getElementById("joinCodeInput");
+          if (input) input.focus();
+        }, 60);
+        break;
+      case "join-fill":
+        state.joinCode = ROOM_CODE;
+        state.joinError = "";
+        render();
+        later(() => {
+          const input = document.getElementById("joinCodeInput");
+          if (input) input.focus();
+        }, 30);
+        break;
+      case "join-confirm": {
+        const input = document.getElementById("joinCodeInput");
+        const code = (input ? input.value : state.joinCode).replace(/\D/g, "");
+        state.joinCode = code;
+        if (!code) { state.joinError = "先输入 6 位房间号"; render(); break; }
+        if (code.length !== 6) { state.joinError = `还差 ${6 - code.length} 位数字`; render(); break; }
+        if (code !== ROOM_CODE) { state.joinError = "没找到这个房间，检查一下房间号"; render(); break; }
+        state.overlay = null;
+        openLobby();
+        toast("已加入房间 482913");
+        break;
+      }
+      case "game-home":
+        goGameHome();
+        break;
+      case "hub-back":
+        state.overlay = null;
+        state.screen = "hub";
+        render();
+        break;
+      case "reset-all":
+        goLogin();
+        break;
+      case "pick-login-avatar":
+        state.loginDraft.avatarId = Number(el.dataset.avatar);
+        state.loginDraft.error = "";
+        render();
+        break;
+      case "phone-auth":
+        state.loginDraft.phone = "13800005621";
+        state.loginDraft.error = "";
+        render();
+        break;
+      case "login-submit":
+        submitLogin();
+        break;
+      case "open-profile":
+        state.overlay = { type: "profile" };
+        render();
+        break;
+      case "enter-forehead":
+        goGameHome();
+        break;
+      case "open-undercover":
+        state.overlay = { type: "undercover" };
+        render();
+        break;
+      case "more-games":
+        toast("新玩法复用统一账号、房间大厅与战绩，由玩法注册表接入");
+        break;
+      case "logout":
+        goLogin();
+        break;
+      case "exit-to-hub":
+        resetToHub();
+        break;
+      case "copy-room":
+        copyRoom();
+        break;
+      case "open-pack":
+        state.overlay = { type: "pack" };
+        render();
+        break;
+      case "open-rules":
+        state.overlay = { type: "rules" };
+        render();
+        break;
+      case "start-game":
+        state.round = 1;
+        state.players.forEach((p) => { p.score = 0; p.crowns = 0; });
+        startRound();
+        break;
+      case "ask-open":
+        if (state.active === 0 && state.phase === "idle") {
+          state.overlay = { type: "question" };
+          render();
+        }
+        break;
+      case "pick-question": {
+        const q = QUESTIONS.find((item) => item.id === el.dataset.q);
+        if (q) askQuestion(q);
+        break;
+      }
+      case "ask-verbal":
+        askVerbal();
+        break;
+      case "apply-suggest":
+        applySuggest();
+        break;
+      case "tap-card":
+        if (state.overlay) break;
+        toggleCard(el.dataset.card);
+        break;
+      case "end-turn":
+        endTurn();
+        break;
+      case "guess-open":
+        openGuess();
+        break;
+      case "pick-guess":
+        selectGuess(el.dataset.card);
+        break;
+      case "guess-confirm":
+        confirmGuess();
+        break;
+      case "accept-crown":
+        acceptCrown();
+        break;
+      case "after-wrong":
+        continueAfterWrong();
+        break;
+      case "next-round":
+        nextRound();
+        break;
+      case "go-final":
+        state.screen = "final";
+        state.overlay = null;
+        render();
+        break;
+      case "play-again":
+        playAgain();
+        break;
+      case "leave-open":
+        state.overlay = { type: "leave" };
+        render();
+        break;
+      case "close-sheet":
+        state.overlay = null;
+        render();
+        break;
+      case "backdrop-close":
+        if (event.target === el && state.overlay && !["join"].includes(state.overlay.type)) {
+          state.overlay = null;
+          render();
+        }
+        break;
+      default:
+        break;
+    }
+  });
+
+  document.addEventListener("input", (event) => {
+    if (!event.target) return;
+    if (event.target.id === "loginNick") {
+      state.loginDraft.nickname = event.target.value;
+      return;
+    }
+    if (event.target.id === "loginPhone") {
+      const cleaned = event.target.value.replace(/\D/g, "").slice(0, 11);
+      event.target.value = cleaned;
+      state.loginDraft.phone = cleaned;
+      return;
+    }
+    if (event.target.id === "joinCodeInput") {
+      const cleaned = event.target.value.replace(/\D/g, "").slice(0, 6);
+      event.target.value = cleaned;
+      state.joinCode = cleaned;
+      if (state.joinError) {
+        state.joinError = "";
+        const field = event.target.closest(".join-field");
+        if (field) field.classList.remove("invalid");
+        const err = overlayEl.querySelector(".join-error");
+        if (err) err.textContent = "";
+      }
+    }
+  });
+
+  document.addEventListener("change", (event) => {
+    if (event.target && event.target.id === "loginAgree") {
+      state.loginDraft.agreed = event.target.checked;
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && state.overlay) {
+      const t = state.overlay.type;
+      if (t === "correct") acceptCrown();
+      else if (t === "wrong") continueAfterWrong();
+      else if (t === "leave") { state.overlay = null; render(); }
+      else { state.overlay = null; render(); }
+    }
+    if (event.key === "Enter" && state.screen === "login" && ["loginNick", "loginPhone"].includes(document.activeElement?.id)) {
+      submitLogin();
+    }
+    if (event.key === "Enter" && state.overlay && state.overlay.type === "join") {
+      const btn = overlayEl.querySelector('[data-action="join-confirm"]');
+      if (btn) btn.click();
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

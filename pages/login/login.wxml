@@ -1,0 +1,87 @@
+<view class="login-page">
+  <view class="login-top">
+    <view class="brand-row"><view class="brand-mark"></view>派对玩咖<view class="pill pill-yellow login-pill">账号登录</view></view>
+    <view class="icon-btn" bindtap="openRules">?</view>
+  </view>
+
+  <view class="login-hero">
+    <view class="login-eyebrow">一个账号 · 所有玩法</view>
+    <view class="login-title">先登录，<view class="login-title-yellow">再开局。</view></view>
+    <view class="login-sub">微信授权后保存头像、用户名和手机号。进入玩法大厅，任意切换「谁是卧底」和「脑门贴贴」。</view>
+    <view class="login-deck">
+      <view class="deck-card deck-1"><text class="deck-emoji">🐼</text><text class="deck-tag">熊猫</text></view>
+      <view class="deck-card deck-2"><text class="deck-emoji">🍓</text><text class="deck-tag">草莓</text></view>
+      <view class="deck-card deck-3"><text class="deck-emoji">🚀</text><text class="deck-tag">火箭</text></view>
+      <view class="deck-card deck-4"><text class="deck-q">?</text><text class="deck-tag deck-tag-light">这是你</text></view>
+    </view>
+  </view>
+
+  <view class="login-card">
+    <view class="field-label">选一个像素头像</view>
+    <view class="avatar-picker">
+      <view wx:for="{{avatars}}" wx:key="id" class="avatar-opt {{avatarId === item.id ? 'avatar-opt-on' : ''}}" data-id="{{item.id}}" bindtap="onPickAvatar">
+        <pixel-face avatar-id="{{item.id}}" size="96" radius="28" />
+      </view>
+    </view>
+
+    <view class="field-label">用户名</view>
+    <input class="login-input" placeholder="2–12 个字符" placeholder-class="input-ph" value="{{nickname}}" maxlength="12" bindinput="onNickInput" />
+
+    <view class="field-label field-gap">手机号</view>
+    <view class="phone-row">
+      <input class="login-input phone-input" type="number" placeholder="11 位手机号" placeholder-class="input-ph" value="{{phone}}" maxlength="11" bindinput="onPhoneInput" />
+      <view class="phone-fill" bindtap="onFillPhone">填入演示号</view>
+    </view>
+
+    <view class="agree-row" bindtap="toggleAgree">
+      <view class="agree-box {{agreed ? 'agree-box-on' : ''}}">{{agreed ? '✓' : ''}}</view>
+      <view class="agree-text">已阅读并同意<text class="agree-link" catchtap="openAgreement">《用户协议》与《隐私政策》</text>，手机号仅用于账号识别与找回。</view>
+    </view>
+
+    <view class="login-error" wx:if="{{error}}">{{error}}</view>
+
+    <view class="btn btn-primary btn-lg login-submit" bindtap="onLogin">登录，进入玩法大厅 <text class="btn-arrow">→</text></view>
+    <view class="login-note">本地测试版：不发送短信，不连接云端；预填了演示资料可直接登录</view>
+    <view class="login-note login-note-admin">测试管理员账号：{{adminPhone}}（普通用户可用任意 11 位手机号）</view>
+  </view>
+
+  <!-- 玩法规则 -->
+  <view class="overlay" wx:if="{{showRules}}">
+    <view class="overlay-backdrop" bindtap="closeRules"></view>
+    <view class="sheet">
+      <view class="sheet-grab"></view>
+      <view class="sheet-head">
+        <view>
+          <view class="sheet-title">派对玩咖怎么玩</view>
+          <view class="sheet-sub">一个账号进入玩法大厅，当前有两个玩法。</view>
+        </view>
+        <view class="sheet-close" bindtap="closeRules">×</view>
+      </view>
+      <view class="rules-list">
+        <view class="rule-item"><view class="rule-num">1</view><view class="rule-text"><text class="strong">谁是卧底：</text>平民与卧底拿到相近的词，轮流描述后投票找出卧底。</view></view>
+        <view class="rule-item"><view class="rule-num">2</view><view class="rule-text"><text class="strong">脑门贴贴：</text>每人有一张只有别人看得见的脑门卡，轮流问是非问题、翻掉冲突候选，先猜中自己卡的人拿皇冠。</view></view>
+        <view class="rule-item"><view class="rule-num">3</view><view class="rule-text"><text class="strong">角色与权限：</text>默认是普通用户；创建房间后成为房主；管理员由超级管理员在后台授予。</view></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 协议说明 -->
+  <view class="overlay" wx:if="{{showAgreement}}">
+    <view class="overlay-backdrop" bindtap="closeAgreement"></view>
+    <view class="sheet">
+      <view class="sheet-grab"></view>
+      <view class="sheet-head">
+        <view>
+          <view class="sheet-title">用户协议与隐私政策</view>
+          <view class="sheet-sub">本地测试版说明</view>
+        </view>
+        <view class="sheet-close" bindtap="closeAgreement">×</view>
+      </view>
+      <view class="rules-list">
+        <view class="rule-item"><view class="rule-num">1</view><view class="rule-text">本地测试版把账号资料保存在当前设备的本地缓存中，不会上传服务器，也不会发送短信。</view></view>
+        <view class="rule-item"><view class="rule-num">2</view><view class="rule-text">正式版将通过微信登录与手机号授权完成账号注册，手机号加密存储，界面只展示脱敏号码。</view></view>
+        <view class="rule-item"><view class="rule-num">3</view><view class="rule-text">角色权限由服务端校验；普通用户不能访问管理接口。</view></view>
+      </view>
+    </view>
+  </view>
+</view>

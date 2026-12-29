@@ -1,4 +1,6 @@
 {
-  "usingComponents": { "pixel-avatar": "/components/pixel-avatar/pixel-avatar" },
-  "navigationBarTitleText": "身份"
+  "usingComponents": {
+    "pixel-face": "/components/pixel-face/pixel-face"
+  },
+  "navigationBarTitleText": "查看身份 · 谁是卧底"
 }

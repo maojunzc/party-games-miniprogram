@@ -1,0 +1,87 @@
+<view class="hub-page">
+  <view class="hub-top">
+    <view class="hub-brand"><view class="brand-mark"></view>派对玩咖</view>
+    <view class="hub-user" bindtap="goAccount">
+      <image wx:if="{{user.avatarUrl && !avatarError}}" class="hub-user-avatar" src="{{user.avatarUrl}}" mode="aspectFill" binderror="onAvatarError" />
+      <pixel-face wx:else avatar-id="{{user.avatarId}}" size="52" radius="18" />
+      <text class="hub-user-name">{{user.nickname}}</text>
+    </view>
+  </view>
+
+  <view class="hub-hero">
+    <view class="hub-hero-copy">
+      <view class="hub-hi">玩法大厅</view>
+      <view class="hub-title">{{greeting}}，<text class="hub-title-accent">{{user.nickname}}</text></view>
+      <view class="hub-sub">挑一个玩法，把朋友拉进同一个房间。</view>
+      <view class="hub-badges">
+        <view class="pill pill-mint">● 已登录</view>
+        <view class="pill">{{user.roleLabel}}</view>
+        <view class="pill">手机 {{user.phoneMasked}}</view>
+      </view>
+    </view>
+    <view class="hub-hero-art">
+      <pixel-avatar size="196" mood="happy" skin="{{avatar.skin}}" shirt="{{avatar.shirt}}" pants="{{avatar.pants}}" />
+    </view>
+  </view>
+
+  <view class="game-list">
+    <view wx:for="{{games}}" wx:key="key" class="game-card game-card-{{item.theme}}" data-key="{{item.key}}" bindtap="goGame" hover-class="game-card-hover">
+      <view class="game-top">
+        <view class="game-badge {{item.key === 'forehead' ? 'game-badge-new' : ''}}">{{item.badge}}</view>
+      </view>
+      <view class="game-name">{{item.name}}</view>
+      <view class="game-desc">{{item.desc}}</view>
+      <view class="game-meta">
+        <view wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this" class="game-tag">{{tag}}</view>
+      </view>
+      <view class="game-cta">进入玩法 →</view>
+      <view wx:if="{{item.key === 'undercover'}}" class="game-art game-art-emoji">🕵️</view>
+      <view wx:else class="game-art game-art-cards">
+        <view class="art-card art-card-1">🐼</view>
+        <view class="art-card art-card-2">🍓</view>
+        <view class="art-card art-card-3">?</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="hub-more">
+    <view class="hub-more-text">更多玩法筹备中，共用账号、房间与战绩</view>
+    <view class="hub-more-link" bindtap="openMore">了解接入方式</view>
+  </view>
+
+  <view class="hub-foot">
+    <view class="hub-foot-item">
+      <view class="hub-foot-title">一个账号</view>
+      <view class="hub-foot-desc">头像 · 用户名 · 手机号</view>
+    </view>
+    <view class="hub-foot-item">
+      <view class="hub-foot-title">一套房间</view>
+      <view class="hub-foot-desc">按玩法加载规则引擎</view>
+    </view>
+    <view class="hub-foot-item">
+      <view class="hub-foot-title">角色权限</view>
+      <view class="hub-foot-desc">用户 / 房主 / 管理员</view>
+    </view>
+  </view>
+
+  <view class="hub-helper" bindtap="openRules">查看玩法与角色说明</view>
+
+  <view class="overlay" wx:if="{{showRules}}">
+    <view class="overlay-backdrop" bindtap="closeRules"></view>
+    <view class="sheet">
+      <view class="sheet-grab"></view>
+      <view class="sheet-head">
+        <view>
+          <view class="sheet-title">玩法与角色说明</view>
+          <view class="sheet-sub">当前账号：{{user.nickname}} · {{user.roleLabel}}</view>
+        </view>
+        <view class="sheet-close" bindtap="closeRules">×</view>
+      </view>
+      <view class="rules-list">
+        <view class="rule-item"><view class="rule-num">1</view><view class="rule-text"><text class="strong">谁是卧底：</text>平民与卧底拿到相近的词，轮流描述后投票找出卧底。</view></view>
+        <view class="rule-item"><view class="rule-num">2</view><view class="rule-text"><text class="strong">脑门贴贴：</text>每人有一张只有别人看得见的脑门卡；问是非问题、翻掉冲突候选，先猜中自己卡的人拿皇冠。</view></view>
+        <view class="rule-item"><view class="rule-num">3</view><view class="rule-text"><text class="strong">角色权限：</text>普通用户可以游玩并创建房间；创建房间后成为房主；管理员由超级管理员在「账号与权限」里授予。</view></view>
+      </view>
+    </view>
+  </view>
+</view>

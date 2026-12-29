@@ -1,6 +1,6 @@
 {
   "usingComponents": {
-    "pixel-avatar": "/components/pixel-avatar/pixel-avatar"
+    "pixel-face": "/components/pixel-face/pixel-face"
   },
-  "navigationBarTitleText": "房间"
+  "navigationBarTitleText": "谁是卧底 · 房间"
 }

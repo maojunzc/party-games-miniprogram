@@ -1,0 +1,279 @@
+.account-page {
+  padding-bottom: 64rpx;
+}
+
+.nav-spacer {
+  width: 68rpx;
+  height: 68rpx;
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  border-radius: 32rpx;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 20rpx;
+}
+
+.profile-avatar-img {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 32rpx;
+  background: #2a2342;
+  flex-shrink: 0;
+}
+
+.profile-meta {
+  margin-left: 22rpx;
+  min-width: 0;
+}
+
+.profile-name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 34rpx;
+  font-weight: 900;
+}
+
+.role-chip {
+  margin-left: 12rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 10rpx;
+  background: rgba(255, 210, 87, 0.16);
+  color: #ffd257;
+  font-size: 19rpx;
+  font-weight: 800;
+}
+
+.profile-phone {
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  color: #a59cbc;
+}
+
+.edit-card {
+  margin-bottom: 20rpx;
+}
+
+.edit-title {
+  font-size: 30rpx;
+  font-weight: 900;
+  margin-bottom: 20rpx;
+}
+
+.field-label {
+  font-size: 20rpx;
+  font-weight: 700;
+  color: #a299b9;
+  margin: 0 4rpx 10rpx;
+  letter-spacing: 0.03em;
+}
+
+.field-gap {
+  margin-top: 20rpx;
+}
+
+.avatar-picker {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -6rpx;
+}
+
+.avatar-opt {
+  width: 108rpx;
+  height: 108rpx;
+  margin: 6rpx;
+  border-radius: 28rpx;
+  border: 4rpx solid transparent;
+  background: #2a2342;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.avatar-opt-on {
+  border-color: #ffd257;
+  box-shadow: 0 0 0 4rpx rgba(255, 210, 87, 0.2);
+}
+
+.wechat-avatar-row {
+  display: flex;
+  align-items: center;
+  margin-top: 14rpx;
+}
+
+.wechat-avatar-btn {
+  margin: 0;
+  padding: 0 24rpx;
+  height: 64rpx;
+  line-height: 64rpx;
+  border-radius: 20rpx;
+  border: 1rpx solid rgba(98, 230, 192, 0.35);
+  background: rgba(98, 230, 192, 0.12);
+  color: #62e6c0;
+  font-size: 22rpx;
+  font-weight: 800;
+}
+
+.wechat-avatar-tip {
+  margin-left: 14rpx;
+  font-size: 20rpx;
+  color: #9a91b3;
+  line-height: 1.45;
+}
+
+.edit-input {
+  height: 82rpx;
+  border-radius: 24rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.055);
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.input-ph {
+  color: #6d6485;
+  font-weight: 500;
+}
+
+.edit-error {
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #ff988f;
+}
+
+.save-btn {
+  margin-top: 20rpx;
+}
+
+.info-card,
+.perm-card {
+  padding: 10rpx 24rpx;
+  border-radius: 30rpx;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 20rpx;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.07);
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: 24rpx;
+  color: #9c93b4;
+}
+
+.info-value {
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #fff8ec;
+  text-align: right;
+  margin-left: 20rpx;
+}
+
+.perm-card {
+  padding: 24rpx;
+}
+
+.perm-title {
+  font-size: 28rpx;
+  font-weight: 900;
+  margin-bottom: 14rpx;
+}
+
+.perm-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 12rpx;
+}
+
+.perm-icon {
+  width: 32rpx;
+  color: #62e6c0;
+  font-weight: 900;
+  flex-shrink: 0;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.perm-text {
+  flex: 1;
+  font-size: 23rpx;
+  line-height: 1.6;
+  color: #c9c0dc;
+}
+
+.perm-row-off .perm-icon {
+  color: #6b627f;
+}
+
+.perm-row-off .perm-text {
+  color: #7e7598;
+}
+
+.perm-note {
+  margin-top: 14rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.08);
+  font-size: 20rpx;
+  line-height: 1.65;
+  color: #8f86a7;
+}
+
+.admin-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx;
+  border-radius: 30rpx;
+  border: 1rpx solid rgba(255, 210, 87, 0.3);
+  background: rgba(255, 210, 87, 0.1);
+  margin-bottom: 20rpx;
+}
+
+.admin-entry-title {
+  font-size: 28rpx;
+  font-weight: 900;
+  color: #ffd257;
+}
+
+.admin-entry-desc {
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  color: #c9c0dc;
+}
+
+.admin-entry-arrow {
+  font-size: 34rpx;
+  color: #ffd257;
+  font-weight: 800;
+}
+
+.logout-btn {
+  margin-top: 6rpx;
+}
+
+.account-note {
+  margin-top: 18rpx;
+  text-align: center;
+  font-size: 20rpx;
+  line-height: 1.6;
+  color: #776e91;
+  padding: 0 20rpx;
+}

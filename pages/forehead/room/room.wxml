@@ -1,0 +1,70 @@
+<view class="page room-page">
+  <view class="nav-row">
+    <view class="icon-btn" bindtap="goBack">←</view>
+    <view class="nav-title">等待开局<text class="nav-title-sub">派对玩咖 · 脑门贴贴</text></view>
+    <view class="room-code-chip" bindtap="copyCode">房间 {{roomId}}</view>
+  </view>
+
+  <view class="room-section-head">
+    <view class="room-count">已到 <text class="room-count-strong">4</text> / 8 人</view>
+    <view class="room-count-sub">2 人即可开始</view>
+  </view>
+
+  <view class="room-grid">
+    <view wx:for="{{players}}" wx:key="id" class="room-player {{item.isMe ? 'room-player-me' : ''}}">
+      <pixel-face avatar-id="{{item.avatarId}}" size="72" radius="24" />
+      <view class="room-player-info">
+        <view class="room-player-name">{{item.name}}</view>
+        <view class="room-player-status {{item.isHost ? 'room-player-status-host' : (item.isMe ? 'room-player-status-wait' : '')}}">{{item.status}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="room-invite">
+    <text class="room-invite-text">把房间号发到群里，拉朋友进来</text>
+    <text class="room-invite-link" bindtap="copyCode">复制房间号</text>
+  </view>
+
+  <view class="room-setup">
+    <view class="room-setup-row" bindtap="openPack">
+      <text class="room-setup-label">卡包</text>
+      <text class="room-setup-value">生活万物 · 24 张 ›</text>
+    </view>
+    <view class="room-setup-row" bindtap="toggleRounds">
+      <text class="room-setup-label">回合</text>
+      <text class="room-setup-value">共 {{totalRounds}} 回合 · 点击切换</text>
+    </view>
+    <view class="room-setup-row">
+      <text class="room-setup-label">模式</text>
+      <text class="room-setup-value">标准 · 答错出局</text>
+    </view>
+  </view>
+
+  <view class="room-start-wrap">
+    <view wx:if="{{isHost}}" class="btn btn-primary btn-lg" bindtap="startGame">开始演示对局 <text class="btn-arrow">→</text></view>
+    <view wx:else class="btn btn-primary btn-lg" bindtap="startGame">模拟房主开始（本地演示） <text class="btn-arrow">→</text></view>
+    <view class="room-start-note" wx:if="{{isHost}}">你是房主，本地演示中其他 3 位由脚本扮演</view>
+    <view class="room-start-note" wx:else>本地演示没有第二个真人客户端，点此模拟房主开始对局</view>
+  </view>
+
+  <view class="overlay" wx:if="{{showPack}}">
+    <view class="overlay-backdrop" bindtap="closePack"></view>
+    <view class="sheet">
+      <view class="sheet-grab"></view>
+      <view class="sheet-head">
+        <view>
+          <view class="sheet-title">生活万物 · 24 张</view>
+          <view class="sheet-sub">每回合每人随机抽 1 张不同的卡；其他人都看得到，只有本人看不到。</view>
+        </view>
+        <view class="sheet-close" bindtap="closePack">×</view>
+      </view>
+      <view class="pack-grid">
+        <view wx:for="{{cards}}" wx:key="id" class="pack-item">
+          <text class="pack-emoji">{{item.emoji}}</text>
+          <text class="pack-name">{{item.name}}</text>
+        </view>
+      </view>
+      <view class="pack-note">正式版每包建议 30–40 张，抽取其中 24 张作为本回合公共候选池；当前本地演示直接使用 24 张。</view>
+    </view>
+  </view>
+</view>

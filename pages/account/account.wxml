@@ -1,0 +1,78 @@
+<view class="page account-page">
+  <view class="nav-row">
+    <view class="icon-btn" bindtap="goBack">←</view>
+    <view class="nav-title">账号与权限<text class="nav-title-sub">登录身份、资料与权限边界</text></view>
+    <view class="nav-spacer"></view>
+  </view>
+
+  <view class="profile-card">
+    <image wx:if="{{avatarUrl && !avatarError}}" class="profile-avatar-img" src="{{avatarUrl}}" mode="aspectFill" binderror="onAvatarError" />
+    <pixel-face wx:else avatar-id="{{user.avatarId}}" size="112" radius="32" />
+    <view class="profile-meta">
+      <view class="profile-name">
+        <text>{{user.nickname}}</text>
+        <text class="role-chip">{{user.roleLabel}}</text>
+      </view>
+      <view class="profile-phone">{{user.phoneMasked}} · 已绑定</view>
+    </view>
+  </view>
+
+  <view class="card-base edit-card">
+    <view class="edit-title">编辑资料</view>
+
+    <view class="field-label">头像</view>
+    <view class="avatar-picker">
+      <view wx:for="{{avatars}}" wx:key="id" class="avatar-opt {{editAvatarId === item.id && !avatarUrl ? 'avatar-opt-on' : ''}}" data-id="{{item.id}}" bindtap="onPickAvatar">
+        <pixel-face avatar-id="{{item.id}}" size="82" radius="24" />
+      </view>
+    </view>
+    <view class="wechat-avatar-row">
+      <button class="wechat-avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseWechatAvatar">使用微信头像</button>
+      <text class="wechat-avatar-tip">{{avatarUrl ? '已选择微信头像，保存后生效' : '也可以使用内置像素头像'}}</text>
+    </view>
+
+    <view class="field-label field-gap">用户名</view>
+    <input class="edit-input" value="{{editNickname}}" maxlength="12" placeholder="2–12 个字符" placeholder-class="input-ph" bindinput="onNickInput" />
+    <view class="edit-error" wx:if="{{error}}">{{error}}</view>
+    <view class="btn btn-primary btn-md save-btn" bindtap="onSave">保存资料</view>
+  </view>
+
+  <view class="info-card">
+    <view class="info-row">
+      <text class="info-label">用户名</text>
+      <text class="info-value">{{user.nickname}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">手机号</text>
+      <text class="info-value">{{user.phoneMasked}} · 已绑定</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">账号角色</text>
+      <text class="info-value">{{user.roleLabel}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">房间身份</text>
+      <text class="info-value">创建房间时成为房主</text>
+    </view>
+  </view>
+
+  <view class="perm-card">
+    <view class="perm-title">当前权限</view>
+    <view wx:for="{{permissions}}" wx:key="label" class="perm-row {{item.allowed ? '' : 'perm-row-off'}}">
+      <text class="perm-icon">{{item.allowed ? '✓' : '—'}}</text>
+      <text class="perm-text">{{item.label}}</text>
+    </view>
+    <view class="perm-note">正式版由云函数按 openid 反查角色并校验；前端只负责隐藏入口，不能作为安全边界。角色变更只能在管理后台完成，前台没有角色切换开关。</view>
+  </view>
+
+  <view wx:if="{{isAdmin}}" class="admin-entry" bindtap="goAdmin">
+    <view>
+      <view class="admin-entry-title">进入管理后台</view>
+      <view class="admin-entry-desc">用户、角色分配与封禁管理（本地演示）</view>
+    </view>
+    <text class="admin-entry-arrow">→</text>
+  </view>
+
+  <view class="btn btn-ghost btn-md logout-btn" bindtap="onLogout">退出登录</view>
+  <view class="account-note">本地测试版：账号资料保存在当前设备缓存中，不同手机之间暂不同步。</view>
+</view>

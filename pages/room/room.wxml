@@ -1,30 +1,53 @@
-<view class="container">
-  <view class="card" wx:if="{{mode==='create'}}">
-    <view class="title">创建房间</view>
-    <view class="muted" style="margin:16rpx 0;">房间号将生成并由你作为房主主持</view>
-    <view class="room-code" wx:if="{{roomId}}">{{roomId}}</view>
-    <button class="btn-primary" wx:if="{{!roomId}}" bindtap="createRoom">立即创建</button>
+<view class="page uc-room-page">
+  <view class="nav-row">
+    <view class="icon-btn" bindtap="goBack">←</view>
+    <view class="nav-title">谁是卧底 · 房间<text class="nav-title-sub">等待开局</text></view>
+    <view class="uc-room-code-chip" bindtap="copyCode">房间 {{roomId}}</view>
   </view>
 
-  <view class="card" wx:if="{{mode==='join'}}">
-    <view class="title">加入房间</view>
-    <view class="muted" style="margin:16rpx 0;">输入朋友的 6 位房间号</view>
-    <input class="code-input" maxlength="6" type="number" placeholder="房间号" bindinput="onCode" />
-    <button class="btn-primary" bindtap="joinRoom">加入</button>
+  <view class="uc-room-head">
+    <view class="uc-room-count">已到 <text class="uc-room-count-strong">4</text> / 8 人</view>
+    <view class="uc-room-count-sub">3 人即可开始</view>
   </view>
 
-  <view class="card" wx:if="{{roomId}}">
-    <view class="muted">玩家列表（{{players.length}}/8）</view>
-    <view class="player-row" wx:for="{{players}}" wx:key="id">
-      <pixel-avatar size="80" skin="{{item.skin}}" shirt="{{item.shirt}}" pants="{{item.pants}}" />
-      <text style="margin-left:16rpx;">{{item.name}}</text>
-      <text class="tag" wx:if="{{item.isHost}}">房主</text>
+  <view class="uc-room-grid">
+    <view wx:for="{{players}}" wx:key="id" class="uc-room-player {{item.isMe ? 'uc-room-player-me' : ''}}">
+      <pixel-face avatar-id="{{item.avatarId}}" size="72" radius="24" />
+      <view class="uc-room-player-info">
+        <view class="uc-room-player-name">{{item.name}}</view>
+        <view class="uc-room-player-status {{item.isHost ? 'uc-room-player-status-host' : ''}}">{{item.status}}</view>
+      </view>
     </view>
-    <view class="player-row empty" wx:if="{{players.length===0}}">
-      <text class="muted">等待其他玩家加入…</text>
+  </view>
+
+  <view class="uc-room-invite">
+    <text class="uc-room-invite-text">把房间号发到群里，拉朋友进来</text>
+    <text class="uc-room-invite-link" bindtap="copyCode">复制房间号</text>
+  </view>
+
+  <view class="uc-room-card">
+    <view class="uc-room-row">
+      <text class="uc-room-label">玩法</text>
+      <text class="uc-room-value">谁是卧底 · 4 人本地演示</text>
     </view>
-    <button class="btn-primary" bindtap="startGame" disabled="{{!canStart}}" style="margin-top:24rpx;">
-      开始游戏（需 ≥3 人）
-    </button>
+    <view class="uc-room-row">
+      <text class="uc-room-label">配置</text>
+      <text class="uc-room-value">3 名平民 + 1 名卧底</text>
+    </view>
+    <view class="uc-room-row">
+      <text class="uc-room-label">流程</text>
+      <text class="uc-room-value">身份 → 描述 → 投票 → 结算</text>
+    </view>
+  </view>
+
+  <view class="uc-room-cta">
+    <view wx:if="{{isHost}}" class="btn btn-primary btn-lg uc-start-btn" bindtap="startGame">开始游戏 <text class="btn-arrow">→</text></view>
+    <view wx:else class="btn btn-primary btn-lg uc-start-btn" bindtap="startGame">模拟房主开始（本地演示） <text class="btn-arrow">→</text></view>
+    <view class="uc-room-note">本地演示中其他 3 位朋友由脚本扮演；正式版由真人各自手机加入。</view>
+  </view>
+
+  <view class="uc-room-role-note">
+    <text class="uc-room-role-title">房间权限提示</text>
+    <text class="uc-room-role-desc">只有房主可以开始对局、修改设置或移除玩家。你以房主身份创建房间时获得该权限；本地演示为了走通流程，加入模式也提供“模拟房主开始”。</text>
   </view>
 </view>

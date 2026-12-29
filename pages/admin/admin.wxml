@@ -1,0 +1,48 @@
+<view class="page admin-page">
+  <view class="nav-row">
+    <view class="icon-btn" bindtap="goBack">←</view>
+    <view class="nav-title">管理后台<text class="nav-title-sub">本地演示 · 角色与账号状态</text></view>
+    <view class="nav-spacer"></view>
+  </view>
+
+  <view class="admin-banner">
+    <view class="admin-banner-kicker">当前身份</view>
+    <view class="admin-banner-name">{{actor.roleLabel}}</view>
+    <view class="admin-banner-desc" wx:if="{{isSuper}}">超级管理员可以授予 / 撤销管理员，并封禁普通用户与管理员。不能修改自己的角色，也不能处理其他超级管理员。</view>
+    <view class="admin-banner-desc" wx:else>管理员可以查询用户并封禁 / 解封普通账号；角色分配只有超级管理员可以操作。</view>
+    <view class="admin-stats">
+      <view class="admin-stat"><text class="admin-stat-num">{{stats.total}}</text><text class="admin-stat-label">账号总数</text></view>
+      <view class="admin-stat"><text class="admin-stat-num">{{stats.admins}}</text><text class="admin-stat-label">管理角色</text></view>
+      <view class="admin-stat"><text class="admin-stat-num">{{stats.disabled}}</text><text class="admin-stat-label">已封禁</text></view>
+    </view>
+  </view>
+
+  <view class="admin-tip">本地测试版在设备缓存中模拟用户与角色；正式版这些操作会走独立云函数并写入审计日志。</view>
+
+  <view class="user-list">
+    <view wx:for="{{users}}" wx:key="userId" class="user-row">
+      <view class="user-main">
+        <pixel-face avatar-id="{{item.avatarId}}" size="76" radius="24" />
+        <view class="user-info">
+          <view class="user-name">
+            <text>{{item.nickname}}</text>
+            <text wx:if="{{item.isSelf}}" class="user-tag user-tag-self">自己</text>
+          </view>
+          <view class="user-phone">{{item.phoneMasked}}</view>
+        </view>
+      </view>
+      <view class="user-chips">
+        <text class="user-chip {{item.role === 'super_admin' ? 'chip-super' : (item.role === 'admin' ? 'chip-admin' : '')}}">{{item.roleLabel}}</text>
+        <text class="user-chip {{item.status === 'disabled' ? 'chip-disabled' : 'chip-active'}}">{{item.statusLabel}}</text>
+      </view>
+      <view class="user-actions" wx:if="{{!item.isSelf && !item.isSuper}}">
+        <view wx:if="{{isSuper}}" class="action-btn action-role" data-id="{{item.userId}}" data-name="{{item.nickname}}" data-role="{{item.role}}" bindtap="onToggleRole">{{item.role === 'admin' ? '撤销管理员' : '设为管理员'}}</view>
+        <view wx:if="{{isSuper || (actor.role === 'admin' && item.role === 'user')}}" class="action-btn {{item.status === 'disabled' ? 'action-unban' : 'action-ban'}}" data-id="{{item.userId}}" data-name="{{item.nickname}}" data-status="{{item.status}}" bindtap="onToggleStatus">{{item.status === 'disabled' ? '解除封禁' : '封禁账号'}}</view>
+      </view>
+      <view class="user-protected" wx:elif="{{item.isSelf}}">当前登录账号</view>
+      <view class="user-protected" wx:else>超级管理员受保护</view>
+    </view>
+  </view>
+
+  <view class="admin-foot">切换测试账号：退出登录后，用 13800000001 登录为超级管理员；用 13800005621 登录为普通用户，再回来体验角色分配与封禁。</view>
+</view>

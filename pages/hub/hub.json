@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "pixel-face": "/components/pixel-face/pixel-face",
+    "pixel-avatar": "/components/pixel-avatar/pixel-avatar"
+  },
+  "navigationBarTitleText": "玩法大厅"
+}

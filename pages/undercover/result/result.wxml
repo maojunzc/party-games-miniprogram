@@ -1,10 +1,51 @@
-<view class="container">
-  <view class="card" style="text-align:center;">
-    <pixel-avatar size="300" mood="happy" />
-    <view class="title" style="margin:24rpx 0;">游戏结束</view>
-    <view class="muted">卧底是：<text style="color:#e94560;font-size:36rpx;font-weight:700;">阿黄</text></view>
-    <view class="muted" style="margin-top:16rpx;">平民词「牛奶」 vs 卧底词「酸奶」</view>
-    <button class="btn-primary" bindtap="again" style="margin-top:40rpx;">再来一局</button>
-    <button class="btn-danger" bindtap="home" style="margin-top:20rpx;">返回首页</button>
+<view class="page uc-result-page">
+  <view class="uc-result-hero {{civilianWon ? 'uc-result-hero-civilian' : 'uc-result-hero-under'}}">
+    <view class="uc-result-emoji">{{civilianWon ? '🎉' : '🕵️'}}</view>
+    <view class="uc-result-kicker">本局结算</view>
+    <view class="uc-result-title">{{winnerLabel}}</view>
+    <view class="uc-result-desc">卧底是 <text class="uc-result-strong">{{undercoverName}}</text>，被投出的是 <text class="uc-result-strong">{{ejectedName}}</text>（{{ejectedRoleLabel}}）。</view>
+    <view wx:if="{{ejectedIsMe}}" class="uc-result-mine">你被投出了，下局记得把描述说得更模糊一点。</view>
+    <view class="uc-result-words">
+      <view class="uc-result-word">
+        <view class="uc-result-word-label">平民词</view>
+        <view class="uc-result-word-text">{{pair.civilian}}</view>
+      </view>
+      <view class="uc-result-word-divider">VS</view>
+      <view class="uc-result-word uc-result-word-under">
+        <view class="uc-result-word-label">卧底词</view>
+        <view class="uc-result-word-text">{{pair.undercover}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="uc-result-section-title">所有人身份公开</view>
+  <view class="uc-reveal-list">
+    <view wx:for="{{reveal}}" wx:key="seat" class="uc-reveal-item {{item.isUndercover ? 'uc-reveal-under' : ''}} {{item.ejected ? 'uc-reveal-ejected' : ''}}">
+      <pixel-face avatar-id="{{item.avatarId}}" size="68" radius="22" />
+      <view class="uc-reveal-info">
+        <view class="uc-reveal-name">
+          <text>{{item.name}}</text>
+          <text class="uc-reveal-chip {{item.isUndercover ? 'uc-reveal-chip-under' : 'uc-reveal-chip-civ'}}">{{item.roleLabel}}</text>
+          <text wx:if="{{item.ejected}}" class="uc-reveal-chip uc-reveal-chip-out">已出局</text>
+        </view>
+        <view class="uc-reveal-desc">词：{{item.word}} · “{{item.desc}}”</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="uc-result-section-title">投票明细</view>
+  <view class="uc-vote-summary">
+    <view wx:for="{{summary}}" wx:key="seat" class="uc-vote-row {{item.ejected ? 'uc-vote-row-out' : ''}}">
+      <view class="uc-vote-left">
+        <text class="uc-vote-name">{{item.name}}</text>
+        <text class="uc-vote-voters">{{item.votersText}}</text>
+      </view>
+      <text class="uc-vote-count">{{item.count}} 票{{item.ejected ? ' · 出局' : ''}}</text>
+    </view>
+  </view>
+
+  <view class="uc-result-actions">
+    <view class="btn btn-primary btn-lg uc-again-btn" bindtap="again">再来一局 <text class="btn-arrow">→</text></view>
+    <view class="btn btn-ghost btn-md uc-home-btn" bindtap="home">返回玩法大厅</view>
   </view>
 </view>

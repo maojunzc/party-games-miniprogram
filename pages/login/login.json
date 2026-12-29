@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "pixel-face": "/components/pixel-face/pixel-face"
+  },
+  "navigationBarTitleText": "登录 · 派对玩咖"
+}

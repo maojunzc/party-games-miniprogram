@@ -1,0 +1,202 @@
+.nav-spacer {
+  width: 68rpx;
+  height: 68rpx;
+}
+
+.admin-banner {
+  padding: 28rpx;
+  border-radius: 34rpx;
+  background: linear-gradient(135deg, rgba(255, 210, 87, 0.16), rgba(185, 156, 255, 0.13));
+  border: 1rpx solid rgba(255, 210, 87, 0.25);
+  margin-bottom: 18rpx;
+}
+
+.admin-banner-kicker {
+  font-size: 20rpx;
+  letter-spacing: 0.1em;
+  color: #ffd257;
+  font-weight: 800;
+}
+
+.admin-banner-name {
+  font-size: 42rpx;
+  font-weight: 900;
+  margin-top: 6rpx;
+}
+
+.admin-banner-desc {
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  line-height: 1.65;
+  color: #cfc6e2;
+}
+
+.admin-stats {
+  display: flex;
+  margin-top: 22rpx;
+}
+
+.admin-stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-stat-num {
+  font-size: 40rpx;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.admin-stat-label {
+  font-size: 20rpx;
+  color: #a79fbe;
+  margin-top: 4rpx;
+}
+
+.admin-tip {
+  font-size: 21rpx;
+  line-height: 1.6;
+  color: #9a91b3;
+  margin: 0 4rpx 20rpx;
+}
+
+.user-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-row {
+  padding: 22rpx;
+  border-radius: 30rpx;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 14rpx;
+}
+
+.user-main {
+  display: flex;
+  align-items: center;
+}
+
+.user-info {
+  margin-left: 16rpx;
+  min-width: 0;
+  flex: 1;
+}
+
+.user-name {
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+  font-weight: 800;
+}
+
+.user-tag {
+  margin-left: 10rpx;
+  padding: 2rpx 10rpx;
+  border-radius: 8rpx;
+  font-size: 18rpx;
+  font-weight: 800;
+}
+
+.user-tag-self {
+  background: rgba(98, 230, 192, 0.16);
+  color: #62e6c0;
+}
+
+.user-phone {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: #a59cbc;
+}
+
+.user-chips {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 14rpx;
+}
+
+.user-chip {
+  margin-right: 10rpx;
+  padding: 5rpx 14rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.08);
+  color: #cfc6e2;
+  font-size: 19rpx;
+  font-weight: 700;
+}
+
+.chip-admin {
+  background: rgba(255, 210, 87, 0.16);
+  color: #ffd257;
+}
+
+.chip-super {
+  background: rgba(185, 156, 255, 0.2);
+  color: #d8c7ff;
+}
+
+.chip-disabled {
+  background: rgba(255, 107, 94, 0.18);
+  color: #ff9d94;
+}
+
+.chip-active {
+  background: rgba(98, 230, 192, 0.13);
+  color: #62e6c0;
+}
+
+.user-actions {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 16rpx;
+}
+
+.action-btn {
+  height: 64rpx;
+  padding: 0 22rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  font-weight: 800;
+  margin-right: 12rpx;
+  margin-top: 4rpx;
+}
+
+.action-role {
+  background: rgba(255, 210, 87, 0.14);
+  border: 1rpx solid rgba(255, 210, 87, 0.28);
+  color: #ffd257;
+}
+
+.action-ban {
+  background: rgba(255, 107, 94, 0.14);
+  border: 1rpx solid rgba(255, 107, 94, 0.28);
+  color: #ff9d94;
+}
+
+.action-unban {
+  background: rgba(98, 230, 192, 0.12);
+  border: 1rpx solid rgba(98, 230, 192, 0.26);
+  color: #62e6c0;
+}
+
+.user-protected {
+  margin-top: 14rpx;
+  font-size: 21rpx;
+  color: #7e7598;
+}
+
+.admin-foot {
+  margin-top: 16rpx;
+  padding: 20rpx 22rpx;
+  border-radius: 24rpx;
+  border: 1rpx dashed rgba(255, 255, 255, 0.14);
+  font-size: 21rpx;
+  line-height: 1.65;
+  color: #9289aa;
+}

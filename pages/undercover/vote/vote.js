@@ -1,14 +1,72 @@
+const app = getApp();
+const account = require('../../../utils/account.js');
+const engine = require('../../../utils/undercover-engine.js');
+
+const MATCH_KEY = 'undercover_match_v1';
+
 Page({
   data: {
-    selected: '',
-    players: [
-      { id: '1', name: '阿猫', desc: '白色的饮品', skin: '#f0c08a', shirt: '#e94560', pants: '#2c3e50' },
-      { id: '2', name: '阿狗', desc: '早上常喝', skin: '#d9a066', shirt: '#4a90d9', pants: '#34495e' },
-      { id: '3', name: '阿黄', desc: '甜甜的凉的', skin: '#f0c08a', shirt: '#f1c40f', pants: '#2c3e50' }
-    ]
+    players: [],
+    selected: 0,
+    myDesc: '',
+    myRoleLabel: ''
   },
-  pick(e) { this.setData({ selected: e.currentTarget.dataset.id }); },
+
+  onLoad() {
+    const user = account.getSession();
+    if (!user) {
+      wx.reLaunch({ url: '/pages/login/login' });
+      return;
+    }
+    app.refreshSession();
+    let match = null;
+    try {
+      match = wx.getStorageSync(MATCH_KEY);
+    } catch (e) {
+      match = null;
+    }
+    if (!match || !match.players) {
+      wx.redirectTo({ url: '/pages/undercover/reveal/reveal?new=1' });
+      return;
+    }
+    const me = match.players[0];
+    if (!me.desc) {
+      wx.redirectTo({ url: '/pages/undercover/describe/describe' });
+      return;
+    }
+    this._match = match;
+    const players = engine.getVotable(match).map(function (p) {
+      return { seat: p.seat, name: p.short, avatarId: p.avatarId, desc: p.desc };
+    });
+    this.setData({
+      players: players,
+      selected: 0,
+      myDesc: me.desc,
+      myRoleLabel: me.roleLabel
+    });
+  },
+
+  pick(e) {
+    this.setData({ selected: Number(e.currentTarget.dataset.seat) });
+  },
+
   submit() {
-    wx.navigateTo({ url: '/pages/undercover/result/result' });
+    const match = this._match;
+    if (!match) return;
+    if (!this.data.selected) {
+      wx.showToast({ title: '先选一位你怀疑的玩家', icon: 'none' });
+      return;
+    }
+    const result = engine.submitVote(match, this.data.selected);
+    if (!result.ok) {
+      wx.showToast({ title: result.error || '投票失败', icon: 'none' });
+      return;
+    }
+    try {
+      wx.setStorageSync(MATCH_KEY, result.match);
+    } catch (e) {
+      // ignore
+    }
+    wx.redirectTo({ url: '/pages/undercover/result/result' });
   }
 });

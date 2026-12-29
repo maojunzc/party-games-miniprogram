@@ -1,15 +1,26 @@
-<view class="container">
-  <view class="card">
-    <view class="title">投票找出卧底</view>
-    <view class="muted" style="margin:16rpx 0;">你怀疑谁？</view>
-    <view class="vote-item {{selected===item.id ? 'active' : ''}}" wx:for="{{players}}" wx:key="id" bindtap="pick" data-id="{{item.id}}">
-      <pixel-avatar size="90" skin="{{item.skin}}" shirt="{{item.shirt}}" pants="{{item.pants}}" />
-      <view style="flex:1;">
-        <view>{{item.name}}</view>
-        <view class="muted" style="font-size:24rpx;">"{{item.desc}}"</view>
-      </view>
-      <text class="tag">投他</text>
-    </view>
-    <button class="btn-danger" bindtap="submit" disabled="{{!selected}}" style="margin-top:24rpx;">确认投票</button>
+<view class="page uc-vote-page">
+  <view class="vote-head">
+    <view class="vote-kicker">投票时间</view>
+    <view class="vote-title">谁最像卧底？</view>
+    <view class="vote-sub">看完所有人的描述，选出你最怀疑的一位。</view>
   </view>
+
+  <view class="vote-my-desc">
+    <view class="vote-my-desc-label">你的描述 · {{myRoleLabel}}</view>
+    <view class="vote-my-desc-text">“{{myDesc}}”</view>
+  </view>
+
+  <view class="vote-list">
+    <view wx:for="{{players}}" wx:key="seat" class="vote-item {{selected === item.seat ? 'vote-item-on' : ''}}" data-seat="{{item.seat}}" bindtap="pick">
+      <pixel-face avatar-id="{{item.avatarId}}" size="78" radius="24" />
+      <view class="vote-info">
+        <view class="vote-name">{{item.name}}</view>
+        <view class="vote-desc">“{{item.desc}}”</view>
+      </view>
+      <view class="vote-check {{selected === item.seat ? 'vote-check-on' : ''}}">{{selected === item.seat ? '✓' : ''}}</view>
+    </view>
+  </view>
+
+  <view class="btn vote-submit btn-lg {{selected ? 'vote-submit-on' : 'btn-disabled'}}" bindtap="submit">确认投票 <text class="btn-arrow">→</text></view>
+  <view class="vote-note">票数最高者出局并公布身份；卧底出局则平民获胜。</view>
 </view>

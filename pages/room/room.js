@@ -1,49 +1,82 @@
 const app = getApp();
+const account = require('../../utils/account.js');
+
+const BOT_SEEDS = [
+  { id: 'uc_bot_1', name: '小满', avatarId: 1 },
+  { id: 'uc_bot_2', name: '阿澈', avatarId: 2 },
+  { id: 'uc_bot_3', name: '可可', avatarId: 5 }
+];
 
 Page({
   data: {
-    mode: 'create',      // create | join
+    mode: 'create',
     roomId: '',
-    codeInput: '',
     players: [],
-    canStart: false
+    isHost: true,
+    showPlayers: false
   },
 
   onLoad(query) {
-    this.setData({ mode: query.mode || 'create' });
-    this._me = {
-      id: app.globalData.playerId,
-      name: app.globalData.playerName,
-      skin: app.globalData.avatar.skin,
-      shirt: app.globalData.avatar.shirt,
-      pants: app.globalData.avatar.pants,
-      isHost: false
-    };
-  },
-
-  // === 本地模拟：后续替换为云函数 ===
-  createRoom() {
-    const roomId = String(Math.floor(100000 + Math.random() * 900000));
-    this._me.isHost = true;
-    this.setData({ roomId, players: [this._me] });
-    app.globalData.roomId = roomId;
-    wx.showToast({ title: '房间已创建', icon: 'none' });
-  },
-
-  onCode(e) { this.setData({ codeInput: e.detail.value }); },
-
-  joinRoom() {
-    if (this.data.codeInput.length !== 6) {
-      wx.showToast({ title: '房间号为6位', icon: 'none' });
+    const user = account.getSession();
+    if (!user) {
+      wx.reLaunch({ url: '/pages/login/login' });
       return;
     }
-    // 模拟加入（真实环境走云函数订阅/推送）
-    this.setData({ roomId: this.data.codeInput, players: [this._me] });
-    app.globalData.roomId = this.data.codeInput;
+    app.refreshSession();
+
+    const mode = query && query.mode === 'join' ? 'join' : 'create';
+    let roomId = query && query.code ? String(query.code).slice(0, 6) : '';
+    if (mode === 'create' || !roomId || roomId.length !== 6) {
+      roomId = String(Math.floor(100000 + Math.random() * 900000));
+    }
+
+    const players = [{
+      id: user.userId,
+      name: user.nickname + '（你）',
+      short: user.nickname,
+      avatarId: user.avatarId,
+      isMe: true,
+      isHost: mode === 'create',
+      status: mode === 'create' ? '你 · 房主' : '你 · 已准备'
+    }].concat(BOT_SEEDS.map(function (b, idx) {
+      const isHost = mode === 'join' && idx === 0;
+      return {
+        id: b.id,
+        name: b.name,
+        short: b.name,
+        avatarId: b.avatarId,
+        isMe: false,
+        isHost: isHost,
+        status: isHost ? '房主 · 已准备' : '已准备 ✓'
+      };
+    }));
+
+    this.setData({
+      mode: mode,
+      roomId: roomId,
+      players: players,
+      isHost: mode === 'create'
+    });
+  },
+
+  goBack() {
+    wx.navigateBack({
+      fail() {
+        wx.reLaunch({ url: '/pages/undercover/home/home' });
+      }
+    });
+  },
+
+  copyCode() {
+    wx.setClipboardData({
+      data: this.data.roomId,
+      success() {
+        wx.showToast({ title: '房间号已复制', icon: 'none' });
+      }
+    });
   },
 
   startGame() {
-    if (this.data.players.length < 3) return;
-    wx.navigateTo({ url: '/pages/undercover/reveal/reveal' });
+    wx.navigateTo({ url: '/pages/undercover/reveal/reveal?new=1' });
   }
 });
